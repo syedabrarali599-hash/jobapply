@@ -146,6 +146,10 @@ Two kinds of approved job:
   Copy steps (a prompt for Claude in Chrome that stops before Submit) and a Submitted button
   (writes decision `applied`). Never ask for or store Abrar's passwords, and don't create
   accounts for him.
+  **Night run** (local Mac task `night-login-applications`, 12:30 am IST): fills approved browser
+  jobs in Abrar's Chrome with Claude in Chrome, asks him before each final Submit, then marks
+  them `applied`. Everything else (decisions, no-login submits, search, prepare, publish) stays in
+  the 7:45 am cloud run.
 
 Prefer auto jobs: when two jobs score close, keep the auto one, and say in `why` when a job
 needs his browser. Final reply adds "K submitted for you" when the run submitted any.
