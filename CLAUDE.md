@@ -97,3 +97,29 @@ Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (p
 
 Commit `data/jobs.csv` and new `applications/` folders with a message like
 `Daily run 2026-12-09: 14 found, 6 shortlisted`.
+
+## Daily automated run (scheduled task, fresh session each morning)
+
+Abrar only taps Approve/Skip on the review page. Keep everything else off his plate.
+
+1. Setup: `cd` into the repo, `npm install`.
+2. **Collect decisions**: `db_list` slug `a114e46b-3e14-4b47-b076-7a8f1ff9a742`, collection `decisions`.
+   Write them into `data/jobs.csv`: `approved` → status `approved`, `skipped` → `skipped`,
+   `prepare` → prepare that job in step 4. Apply any `note` to that job's files.
+3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3`, plus web search for the
+   target titles + Hyderabad on company career pages / Greenhouse / Lever / Ashby / Workable.
+   Skip anything already in `data/jobs.csv` (same company + similar title).
+4. **Verify, score, prepare** as in "Daily run" above: only live postings, score ≥ 70, at most 10
+   new per day, every one with `meta.yaml` (incl. a `why` line under ~80 chars), tailored
+   resume, cover letter, answers. One page per resume. Never invent facts.
+5. **Publish**: upload new PDFs with `upload_asset`, add urls to `data/review_assets.json`,
+   `python3 scripts/build_review.py data/review_assets.json`, `get_artifact` for the live
+   version, `publish_files` `out/review/index.html`. The page shows only `prepared` jobs.
+6. **Commit and push** to `main`: `Daily run YYYY-MM-DD: X found, Y to approve`.
+7. **Final reply = the notification Abrar reads on his phone.** At most 4 short lines:
+   "N new applications to approve: https://claude.ai/artifact/LtgUNdWjHiLerbnQSwb74m",
+   then the top 1-3 as "Company - Role (score)", then "M approved, waiting to be submitted"
+   if any. If nothing new: "No new strong matches today." Nothing else.
+
+Submitting approved applications needs Abrar's own logged-in browser (Claude in Chrome);
+the scheduled run never submits. Approved jobs wait with status `approved`.
