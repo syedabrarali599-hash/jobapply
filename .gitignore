@@ -1,0 +1,5 @@
+node_modules/
+out/
+.DS_Store
+# Pay details: kept out of git until the repository is private.
+profile/answers.yaml

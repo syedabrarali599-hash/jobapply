@@ -1,0 +1,57 @@
+# Job-search preferences. Used to find, score and filter jobs.
+
+candidate:
+  name: Syed Abrar Ali
+  experience_years: 3          # Nov 2023 - present, plus earlier work counted on the resume
+  current_role: UI/UX Designer at Enspirit (formerly Enterpi)
+  portfolio: https://syedabrar.framer.website
+
+target_roles:                  # any of these titles (or close variants) count as a role match
+  - Product Designer
+  - Product Designer II
+  - Product Designer, Design Systems
+  - Design Systems Designer
+  - Product Designer, Dashboards and Data-Heavy Products
+  - Product Designer, Internal Tools and Admin Platforms
+  - UX Designer
+  - UI/UX Designer
+  - UI Designer
+  - User Interface Designer
+  - Enterprise UX Designer
+  - Framer / No-Code Web Designer
+  - Design Engineer (no-code)
+  - AI / Claude product designer roles
+
+seniority:
+  ideal: [mid-level, "II", "2-5 years", "3-5 years", "3+ years"]
+  stretch: ["Senior" when the posting asks for 4-5 years or less]
+  skip: [Lead, Principal, Staff, Director, Manager, intern, fresher, "6+ years"]
+
+location:
+  city: Hyderabad
+  accept: [onsite in Hyderabad, hybrid in Hyderabad, remote roles open to Hyderabad/India]
+  skip: [roles that require being based in another city]
+
+job_type: full-time only        # no internships, contracts or freelance
+
+compensation_lpa:
+  target_min: 8
+  target_max: 12
+  floor: 7                      # skip postings that clearly pay below this
+
+exclude_companies:
+  - Enspirit
+  - Enterpi
+
+daily_volume:
+  shortlist: 5-10               # strong matches only
+
+# Scoring weights (total 100) — see CLAUDE.md for how each is judged.
+scoring:
+  role_fit: 30
+  skills_and_domain: 25         # dashboards, enterprise/B2B, admin tools, design systems, Figma, Framer
+  seniority_fit: 15
+  location_fit: 10
+  pay_fit: 10
+  company_and_freshness: 10     # posting age, company quality, odds of a callback
+  shortlist_threshold: 70

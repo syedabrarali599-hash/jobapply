@@ -1,0 +1,82 @@
+# jobapply: Claude's runbook
+
+This repo is Syed Abrar Ali's job-search assistant. Claude finds jobs, shortlists the best,
+prepares tailored applications, and applies **only after Abrar approves each one**.
+
+## Files
+
+| Path | What |
+|---|---|
+| `profile/resume.yaml` | Master resume. Source of truth for every fact. |
+| `profile/profile.yaml` | Target roles, location, pay range, exclusions, scoring weights. |
+| `profile/answers.yaml` | Standard form answers (CTC, notice, relocation...). Private: not committed while the repo is public. |
+| `data/jobs.csv` | Every job ever found, one row each, with score and status. Never delete rows. |
+| `applications/<id>/` | One folder per shortlisted job (see below). |
+| `scripts/render.js` | `node scripts/render.js resume|cover <in.yaml> <out.pdf>` |
+| `docs/job-sites.md` | Sites Abrar logs in to. |
+
+Setup in a fresh session: `npm install` (Lato font, js-yaml; Playwright + Chromium are preinstalled).
+
+## Job id
+
+`YYYY-MM-DD-<company-slug>-<role-slug>`, e.g. `2026-12-09-optmyzr-pd2`.
+
+## Status values (data/jobs.csv)
+
+`unverified` (found in search, page not read) → `found` (posting read, live) →
+`shortlisted` (score ≥ threshold) → `prepared` (folder ready, awaiting review) →
+`approved` → `applied` → `interview` / `rejected` / `offer`.
+Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (posting gone).
+
+## Daily run
+
+1. **Find.** Search every source in `docs/job-sites.md` plus web search for each title in
+   `profile.yaml > target_roles` + "Hyderabad". Prefer the company's own posting
+   (career page or Greenhouse/Lever/Ashby/Workable/Keka) over aggregator copies.
+   Dedupe against `data/jobs.csv` by company + title.
+2. **Verify.** Open each posting. Record location, work mode, years, salary, date.
+   Mark `closed` if it's gone, `skipped` if it fails a hard filter:
+   not Hyderabad/remote-India · not full-time · Lead/Principal/Staff/Manager or 6+ yrs ·
+   pay clearly below 7 LPA · excluded company (Enspirit/Enterpi).
+3. **Score** (0–100, weights in `profile.yaml`):
+   - role_fit 30: title and core work match a target role
+   - skills_and_domain 25: dashboards/data-heavy, enterprise/B2B, admin/internal tools,
+     design systems/tokens, Figma, Framer, AI-assisted design
+   - seniority_fit 15: 2–5 yrs ideal; 4–5 yrs stretch (lose points); 6+ skip
+   - location_fit 10, pay_fit 10, company_and_freshness 10 (posted < 30 days scores high)
+   Write a one-line reason in notes. ≥ 70 → `shortlisted`. Keep the best 5–10 per day.
+4. **Prepare** each shortlisted job in `applications/<id>/`:
+   - `job.md`: posting URL, apply URL, platform, key requirements (near-verbatim), score
+     breakdown, and *why Abrar fits* (3 bullets mapping requirements to resume evidence).
+   - `resume.yaml`: copy of master, tailored (rules below) → render `resume.pdf` (must be 1 page).
+   - `cover_letter.yaml` → render `cover_letter.pdf`. 3–4 short paragraphs, specific to the
+     company and role, citing 2 real projects. No clichés, no flattery, under 300 words.
+   - `answers.yaml`: every form question the posting/platform asks, with the answer, taken
+     from `profile/answers.yaml`. Unknowns marked `ASK`.
+   Set status `prepared`.
+5. **Review.** Publish/update the review page so Abrar can Approve / Skip each prepared job.
+6. **Apply** (only `approved` jobs, only in Abrar's own browser): open the apply URL, fill
+   every field from `answers.yaml`, upload that job's `resume.pdf` and cover letter,
+   then submit. Record date and confirmation in `job.md`; set status `applied`.
+
+## Tailoring rules (non-negotiable)
+
+- Only facts in `profile/resume.yaml`. Never invent tools, clients, metrics, titles, years,
+  degrees or responsibilities. If a JD asks for something Abrar lacks, leave it out.
+- Allowed: rewrite the summary for the role, change the headline to the posting's title
+  (if it truthfully describes his work), reorder bullets/projects/skills so the most
+  relevant come first, mirror the JD's wording for skills he really has, drop weak bullets.
+- Keep to one page. Check the rendered PDF.
+
+## Applying rules
+
+- Never submit without Abrar's explicit approval for that specific job.
+- Never pay fees, never accept terms beyond a normal application, never share passwords.
+- Stop and ask on captchas, OTPs, assessments, or questions not covered by `answers.yaml`.
+- Pace applications like a person (a few minutes apart); don't bulk-apply on LinkedIn.
+- Expected CTC on forms: 10 LPA if one number is required; "8–12 LPA" where free text is allowed.
+
+## Commit after every run
+
+Commit `data/jobs.csv` and new `applications/` folders with a message like
+`Daily run 2026-12-09: 14 found, 6 shortlisted`.
