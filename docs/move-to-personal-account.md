@@ -17,8 +17,8 @@ rebuild it in a **personal** account. GitHub, the repo and the files on the Mac 
 
 ## Abrar's steps (about 15 minutes)
 
-1. **Before switching:** in the old (work) session, say **"pause the work run"**. Claude turns off
-   the old morning run so the two runs don't both push.
+1. **Done 2026-12-09:** the work account's morning run is paused. Use only the personal account,
+   syedabrarali599@gmail.com, from now on.
 2. **Personal Claude account:** sign up or sign in at claude.ai with a personal email, on a paid
    plan (Claude Code, cloud runs and pages like the review page need one).
 3. **Claude desktop app:** profile menu → **Log out**, then log in with the personal account.
