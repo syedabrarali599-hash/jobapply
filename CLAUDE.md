@@ -48,13 +48,25 @@ Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (p
 4. **Prepare** each shortlisted job in `applications/<id>/`:
    - `job.md`: posting URL, apply URL, platform, key requirements (near-verbatim), score
      breakdown, and *why Abrar fits* (3 bullets mapping requirements to resume evidence).
-   - `resume.yaml`: copy of master, tailored (rules below) → render `resume.pdf` (must be 1 page).
+   - `meta.yaml`: company, title, location, posted, url, platform, score + breakdown, fit, gaps
+     (the review page is built from this).
+   - `tailoring.yaml` → `python3 scripts/tailor.py applications/<id>/tailoring.yaml` writes
+     `resume.yaml` and `resume.pdf` (must be 1 page). Only headline/summary are free text.
    - `cover_letter.yaml` → render `cover_letter.pdf`. 3–4 short paragraphs, specific to the
      company and role, citing 2 real projects. No clichés, no flattery, under 300 words.
    - `answers.yaml`: every form question the posting/platform asks, with the answer, taken
      from `profile/answers.yaml`. Unknowns marked `ASK`.
    Set status `prepared`.
-5. **Review.** Publish/update the review page so Abrar can Approve / Skip each prepared job.
+5. **Review page** (artifact slug `a114e46b-3e14-4b47-b076-7a8f1ff9a742`,
+   https://claude.ai/artifact/LtgUNdWjHiLerbnQSwb74m):
+   - Upload new PDFs with `upload_asset`; add their `/_blob/` urls to `data/review_assets.json`.
+   - `python3 scripts/build_review.py data/review_assets.json`, then `publish_files` with
+     slug + base_version (`get_artifact` gives the live version), file `out/review/index.html`.
+   - Read decisions with `db_list` collection `decisions`: one doc per job id,
+     `{decision: approved|skipped|prepare, note, at}`. Copy them into `data/jobs.csv`
+     (`approved` / `skipped`; `prepare` = prepare that "also found" job next run).
+     Apply any note before applying. Remove applied/skipped jobs from the page next run
+     (move their folders' status on, keep folders).
 6. **Apply** (only `approved` jobs, only in Abrar's own browser): open the apply URL, fill
    every field from `answers.yaml`, upload that job's `resume.pdf` and cover letter,
    then submit. Record date and confirmation in `job.md`; set status `applied`.

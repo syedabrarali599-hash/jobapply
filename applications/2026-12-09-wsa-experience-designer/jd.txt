@@ -1,0 +1,49 @@
+status: open
+apply: external site
+Seniority level: Not Applicable
+Employment type: Full-time
+Industries: Medical Equipment Manufacturing
+---
+Driven by the passion to improve quality of people’s lives, WSA continues to grow as market leader in the hearing aid industry. With our commitment to increase penetration in an underserved hearing care market, we want to accelerate our business transformation in order to reach more people, more effectively.
+We are looking for a UX Designer to create meaningful, user-centered digital experiences from discovery through delivery. You will translate customer needs and business goals into intuitive product solutions, collaborate closely with cross-functional teams, and use AI-powered tools to enhance the speed and quality of design work.
+What You Will Do
+- Design user-centered experiences across the end-to-end product lifecycle, from discovery and ideation to delivery and iteration, simplifying complex medical-grade capabilities into intuitive experiences for Hearing Care Professionals and consumers.
+- Conduct user research, stakeholder interviews, usability testing, and insight synthesis to inform design decisions.
+- Create workflows, wireframes, interactive prototypes, journey maps, service blueprints, and other design artefacts that guide product development.
+- Partner with product managers, engineers, researchers, and business stakeholders to balance customer needs, business objectives, and technical constraints.
+- Apply UX, service design, and systems-thinking methodologies to solve complex customer and business challenges.
+- Advocate for the needs of Hearing Care Professionals and consumers throughout the product lifecycle.
+- Contribute to design systems, UI standards, and best practices that promote consistency, usability, accessibility, and scalability.
+- Collaborate with front-end developers to ensure designs are feasible, responsive, accessible, and aligned with UI component libraries and design tokens.
+- Understand the software development process, including Agile ceremonies, sprint planning, backlog refinement, developer handoff, QA, and continuous improvement.
+- Leverage AI-powered tools and techniques to enhance research synthesis, ideation, content generation, prototyping, usability analysis, and overall design effectiveness.
+What You'll Bring
+- 3+ years of experience in UX Design, Product Design, Experience Design, Service Design, or a related discipline.
+- Experience designing digital products, software applications, or service experiences.
+- Strong skills in interaction design, workflow design, information architecture, visual communication, and prototyping.
+- Experience conducting research and translating insights into effective, actionable design solutions.
+- Understanding of customer journeys, service design, systems thinking, and experience strategy.
+- Experience working in Agile, cross-functional product teams.
+- Proficiency with Figma, including modern design, prototyping, and collaboration workflows.
+- Hands-on experience using Figma AI to accelerate design exploration, component creation, layout generation, or design-system workflows.
+- Experience using enterprise AI tools such as Claude or ChatGPT Enterprise for research synthesis, user-story creation, journey mapping, content ideation, usability-test planning, and design documentation.
+- Working knowledge of UI design principles, responsive layouts, accessibility standards, and front-end implementation considerations such as HTML/CSS structure, component-based design, and design handoff.
+- Familiarity with development processes and tools commonly used in Agile product teams, including Jira, Confluence, version-controlled design handoffs, and collaboration with engineering teams.
+- Strong communication, collaboration, and stakeholder-management skills.
+- A portfolio demonstrating end-to-end product design work, research-led decision-making, and measurable impact.
+Nice to have
+- Experience in healthcare, medical devices, B2B SaaS, or regulated digital products.
+- Familiarity with accessibility standards such as WCAG and inclusive-design practices.
+- Experience contributing to or maintaining a design system.
+- Exposure to front-end frameworks or low-code platforms, with the ability to communicate effectively with developers.
+- Experience using AI responsibly, including validating AI-generated outputs and protecting sensitive customer or business data.
+Preferred AI-tool Experience
+- Figma AI: Rapid ideation, UI exploration, prototyping, design-system support, and production-ready design workflows.
+- Claude: Research synthesis, stakeholder-input analysis, user-story refinement, journey mapping, and structured design documentation.
+- ChatGPT Enterprise: Ideation, usability-test planning, content design, insight clustering, and cross-functional collaboration support.
+Who we are
+At WSA, we provide innovative hearing aids and hearing health services.
+Together with our 12,000 colleagues in 130 countries, we invite you to help unlock human potential by bringing back hearing for millions of people around the world.
+With us, you will become part of a truly global company where we care for one another, welcome diversity and celebrate our successes.
+Sounds wonderful? We can't wait to hear from you.
+WSA is an equal-opportunity employer and committed to creating an inclusive employee experience for all. Regardless of race, color, religion, national origin, age, sex, gender, gender identity, gender expression, sexual orientation, marital status, medical condition, ancestry, disability, military or veteran status we firmly believe that our work is at its best when everyone feels free to be their most authentic self.

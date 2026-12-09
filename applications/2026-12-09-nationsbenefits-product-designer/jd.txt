@@ -1,0 +1,45 @@
+status: open
+apply: LinkedIn Easy Apply or unknown
+Seniority level: Mid-Senior level
+Employment type: Full-time
+Industries: Software Development
+---
+Role: Product Designer I
+Location: Hyderabad, India
+Experience: 2-4 Years
+Employment Type: Full-Time
+About the Role
+We are looking for a Product Designer I with 2-4 years of experience in UX/UI and Product Design to create intuitive, user-centered digital experiences. You will collaborate with Product Managers, Engineers, and stakeholders to transform business requirements into engaging product solutions.
+Key Responsibilities
+Product & Experience Design
+- Contribute to end-to-end product design activities across discovery, design, validation, and delivery.
+- Translate business requirements, user needs, and feedback into intuitive user experiences.
+- Create user flows, wireframes, interactive prototypes, and high-fidelity designs.
+- Design solutions that balance usability, accessibility, technical feasibility, and business goals.
+Collaboration & Execution
+- Partner closely with Product Managers, Engineers, and Senior Designers to deliver high-quality user experiences.
+- Participate in design reviews and iterate based on feedback.
+- Collaborate across teams to maintain consistency and alignment throughout the product development lifecycle.
+Design Systems & Quality
+- Apply and contribute to established design systems and reusable components.
+- Maintain consistency across interfaces and interaction patterns.
+- Advocate for accessibility and usability best practices throughout the design process.
+Continuous Learning & AI-Enabled Design
+- Stay current with evolving design practices, emerging technologies, and industry trends.
+- Leverage AI-assisted design tools and workflows to enhance ideation, research synthesis, prototyping, and design execution.
+- Bring curiosity, experimentation, and a continuous learning mindset to everyday work.
+Key Evaluation Criteria
+- Strong portfolio demonstrating end-to-end product design thinking and execution.
+- Proficiency in Figma and modern UX/UI design practices.
+- Strong user-centered design process and problem-solving capabilities.
+- Product thinking with the ability to translate business requirements into effective user experiences.
+- Experience collaborating with Product, Engineering, and cross-functional stakeholders.
+- Excellent communication and presentation skills.
+- High attention to detail, design quality, and craftsmanship.
+- Strong ownership mindset, learning agility, and growth potential.
+Nice to Have
+- Experience designing Enterprise, Marketplace, Healthcare, FinTech, or Platform products.
+- Exposure to design systems and scalable design practices.
+- Familiarity with accessibility standards and inclusive design principles.
+- Basic understanding of analytics and data-informed design decisions.
+- Bachelor's degree in Design, HCI, or a related field (preferred but not mandatory).

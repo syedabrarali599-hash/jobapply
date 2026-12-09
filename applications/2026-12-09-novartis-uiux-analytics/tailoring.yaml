@@ -1,0 +1,28 @@
+headline: UI/UX Designer | Product Designer
+summary: "UI/UX and Product Designer with 3 years of experience designing enterprise dashboards and data-heavy\n      products, including BMI's royalty analytics dashboard, where dense earnings and track-level\
+  \ data became a clear\n      hierarchy of overview metrics and detail views. Owns design end to end, from user flows and information\n      architecture to high-fidelity UI and developer handoff, and\
+  \ builds design systems (semantic tokens, Figma\n      Variables, reusable component libraries) that keep products consistent across light and dark themes."
+experience_bullet_order:
+- 0
+- 2
+- 3
+- 1
+project_order:
+- bmi
+- nike
+- encore
+- website
+project_bullet_order:
+  bmi:
+  - 2
+  - 0
+  - 1
+skills_order:
+  Design:
+  - Dashboard Design
+  - Information Architecture
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Prototyping
+  - Wireframing

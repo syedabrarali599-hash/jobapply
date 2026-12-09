@@ -1,0 +1,22 @@
+headline: Product Designer | UI/UX Designer
+summary: "Product Designer with 3 years of end-to-end experience across enterprise platforms and customer-facing\n      products, for clients including Nike and BMI. Takes products from requirements and\
+  \ user flows through wireframes,\n      prototypes and high-fidelity UI to developer handoff, and builds reusable design systems with design tokens,\n      Figma Variables and component libraries. Experienced\
+  \ with two-sided platforms: the admin tools that control a\n      product and the end-user experiences built on them."
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- bmi
+- encore
+- website
+skills_order:
+  Design:
+  - Product Design
+  - UI/UX Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Usability Testing
