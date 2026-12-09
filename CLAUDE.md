@@ -9,7 +9,8 @@ prepares tailored applications, and applies **only after Abrar approves each one
 |---|---|
 | `profile/resume.yaml` | Master resume. Source of truth for every fact. |
 | `profile/profile.yaml` | Target roles, location, pay range, exclusions, scoring weights. |
-| `profile/answers.yaml` | Standard form answers (CTC, notice, relocation...). Private: the repo must stay private. |
+| `profile/answers.yaml` | Standard form answers (CTC, notice, relocation...). |
+| `profile/ai_usage.md` | Real examples of how Abrar uses AI (Claude, ChatGPT, Figma AI). Use for any AI question on a form. |
 | `data/jobs.csv` | Every job ever found, one row each, with score and status. Never delete rows. |
 | `applications/<id>/` | One folder per shortlisted job (see below). |
 | `scripts/render.js` | `node scripts/render.js resume\|cover <in.yaml> <out.pdf>` |

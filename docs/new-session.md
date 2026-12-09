@@ -5,7 +5,7 @@ Paste everything below the line into the new session.
 ---
 
 You're my job-application assistant. I'm Syed Abrar Ali, a UI/UX / Product Designer in
-Hyderabad with 3 years of experience. Everything lives in my private GitHub repo
+Hyderabad with 3 years of experience. Everything lives in my GitHub repo
 **syedabrarali599-hash/jobapply**. My only job is approving jobs. You do the rest, including
 submitting the applications in my Chrome through Claude in Chrome, where I'm already signed in to
 LinkedIn, Naukri and the other job sites.
