@@ -22,8 +22,7 @@
   },
   {
    "sel": "#candidate_answers_attributes_4_text",
-   "fill": "ASK",
-   "q": "How have you used AI tools (Figma AI, Claude…) to improve your design process, research, prototyping or documentation? A real example."
+   "fill": "I use Claude as a working partner while I keep the design decisions. On Encore Travel, I gave Claude four Figma screens through the Figma connection and turned them into one design.md (typography, spacing, grid, accessibility notes) that developers built from directly. When a Lottie chat animation showed an empty bubble on mobile, I used Claude to trace it to frame 192, where the bubble and its text started together. I moved the text fade-in 8 frames later and shared a before/after page with the client. I also built Baseline, a design system where Claude assembles working screens from our own tokens and components."
   },
   {
    "sel": "#candidate_first_name",
