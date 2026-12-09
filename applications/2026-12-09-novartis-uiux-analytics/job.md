@@ -23,3 +23,9 @@
 
 ## Application log
 - 2026-12-09: approved by Abrar on the review page
+
+## Not submitted (2026-12-09)
+
+- Workday says "You've already applied for this job." Candidate Home > Inactive lists
+  REQ-10088128, submitted **October 12, 2026**, status "Application no longer under consideration".
+- Workday does not allow a second application to the same requisition. Nothing was sent today.

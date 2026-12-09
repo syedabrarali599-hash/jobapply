@@ -23,3 +23,10 @@
 
 ## Application log
 - 2026-12-09: approved by Abrar on the review page
+
+## Not submitted (2026-12-09)
+
+- The posting (job ID 10618912) was live in the morning, but by the afternoon amazon.jobs
+  (now atoz.amazon) showed "Sorry, the job you're looking for is not available", and a search for
+  the ID or title found only a US Senior UX Designer role. Treated as closed; nothing was sent.
+- If it is reposted under a new ID, re-prepare it (the resume and cover letter here can be reused).
