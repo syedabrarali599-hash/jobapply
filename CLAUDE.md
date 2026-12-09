@@ -12,7 +12,11 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `profile/answers.yaml` | Standard form answers (CTC, notice, relocation...). Private: the repo must stay private. |
 | `data/jobs.csv` | Every job ever found, one row each, with score and status. Never delete rows. |
 | `applications/<id>/` | One folder per shortlisted job (see below). |
-| `scripts/render.js` | `node scripts/render.js resume|cover <in.yaml> <out.pdf>` |
+| `scripts/render.js` | `node scripts/render.js resume\|cover <in.yaml> <out.pdf>` |
+| `scripts/search_linkedin.py` | LinkedIn public listings: `search --days 14 --pages 3`, `detail <id>` |
+| `scripts/fetch_page.js` | Visible text of any job page: `node scripts/fetch_page.js <url>` |
+| `scripts/tailor.py`, `scripts/build_review.py` | Tailored resume; review page |
+| `data/review_assets.json` | PDF urls on the review page |
 | `docs/job-sites.md` | Sites Abrar logs in to. |
 
 Setup in a fresh session: `npm install` (Lato font, js-yaml; Playwright + Chromium are preinstalled).
@@ -30,10 +34,11 @@ Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (p
 
 ## Daily run
 
-1. **Find.** Search every source in `docs/job-sites.md` plus web search for each title in
+1. **Find.** Run `scripts/search_linkedin.py search`, then search every source in `docs/job-sites.md` plus web search for each title in
    `profile.yaml > target_roles` + "Hyderabad". Prefer the company's own posting
    (career page or Greenhouse/Lever/Ashby/Workable/Keka) over aggregator copies.
-   Dedupe against `data/jobs.csv` by company + title.
+   Dedupe against `data/jobs.csv` by company + title. Don't call sites' private/internal
+   APIs (e.g. Naukri's) from here; search those in Abrar's logged-in browser instead.
 2. **Verify.** Open each posting. Record location, work mode, years, salary, date.
    Mark `closed` if it's gone, `skipped` if it fails a hard filter:
    not Hyderabad/remote-India · not full-time · Lead/Principal/Staff/Manager or 6+ yrs ·
