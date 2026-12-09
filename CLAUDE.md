@@ -104,7 +104,8 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
 
 1. Setup: `cd` into the repo, `npm install`.
 2. **Collect decisions**: `db_list` slug `a114e46b-3e14-4b47-b076-7a8f1ff9a742`, collection `decisions`.
-   Write them into `data/jobs.csv`: `approved` → status `approved`, `skipped` → `skipped`,
+   Write them into `data/jobs.csv`: `approved` → status `approved`, `applied` → `applied`
+   (log the date in job.md), `skipped` → `skipped`,
    `prepare` → prepare that job in step 4. Apply any `note` to that job's files.
 3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3`, plus web search for the
    target titles + Hyderabad on company career pages / Greenhouse / Lever / Ashby / Workable.
@@ -121,5 +122,7 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
    then the top 1-3 as "Company - Role (score)", then "M approved, waiting to be submitted"
    if any. If nothing new: "No new strong matches today." Nothing else.
 
-Submitting approved applications needs Abrar's own logged-in browser (Claude in Chrome);
-the scheduled run never submits. Approved jobs wait with status `approved`.
+Submitting: Abrar uses the Claude in Chrome extension (no desktop app). For each approved job the
+review page offers Save resume / Save cover letter (correctly named downloads), Copy steps (a ready
+prompt for Claude in Chrome with the apply URL and all answers; it stops before Submit), and a
+Submitted button that writes decision `applied`. The scheduled run never submits.

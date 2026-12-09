@@ -36,7 +36,33 @@ jobs.sort(key=lambda j: -j["score"])
 
 others = [dict(id=r["id"], company=r["company"], title=r["title"], score=r["score"], url=r["url"], why=r["notes"])
           for r in rows if r["status"] == "found"]
-approved = [f'{r["company"]} · {r["title"]}' for r in rows if r["status"] == "approved"]
+def steps(m, ans):
+    keep = ["current_ctc", "expected_ctc", "notice_period", "willing_to_relocate", "authorized_to_work_in_india",
+            "requires_sponsorship", "gender", "total_experience", "current_employer", "current_title",
+            "current_location", "portfolio", "linkedin", "ai_tools_used"]
+    lines = [f"- {k.replace('_', ' ')}: {ans[k]}" for k in keep if k in ans]
+    co = m["company"].split(" (")[0].split()[0]
+    return (f"Fill in my job application for {m['company']} - {m['title']}: {m['url']}\n"
+            f"I'm already logged in. Click Apply and fill every field using my details below and my profile.\n"
+            f"Name: Syed Abrar Ali. Phone: {ans.get('phone', '')}. Email: the one already on my account.\n"
+            + "\n".join(lines) +
+            f"\nAttach my resume Syed_Abrar_Ali_Resume_{co}.pdf and cover letter Syed_Abrar_Ali_Cover_Letter_{co}.pdf "
+            "from my Downloads folder (if you can't attach files, stop and tell me so I attach them).\n"
+            "For any question not covered here, ask me. Do NOT click the final Submit: stop and show me the filled form first.")
+
+approved = []
+for r in rows:
+    if r["status"] != "approved":
+        continue
+    d = ROOT / "applications" / r["id"]
+    if (d / "meta.yaml").exists():
+        m = yaml.safe_load((d / "meta.yaml").read_text()); a = yaml.safe_load((d / "answers.yaml").read_text())
+        co = m["company"].split(" (")[0].split()[0]
+        approved.append(dict(id=r["id"], name=f'{m["company"]} · {m["title"]}', url=m["url"], co=co,
+                             resume=assets.get(f"{r['id']}/resume.pdf", ""), cover=assets.get(f"{r['id']}/cover_letter.pdf", ""),
+                             steps=steps(m, a)))
+    else:
+        approved.append(dict(id=r["id"], name=f'{r["company"]} · {r["title"]}', url=r["url"], co="", resume="", cover="", steps=""))
 date = max((r["found_on"] for r in rows), default="")
 data = json.dumps(dict(jobs=jobs, others=others, approved=approved, total=len(rows), date=date), ensure_ascii=False).replace("<", "\\u003c")
 
@@ -89,7 +115,7 @@ h2{font-size:18px;margin:28px 0 8px;font-weight:600}
 <p class="sub">Tap Approve to send, Skip to drop. Claude applies only to approved jobs.</p>
 <div class="note" id="dbnote" hidden></div>
 <div class="list" id="jobs"></div>
-<h2 id="ah" hidden>Approved, waiting to be submitted</h2>
+<h2 id="ah" hidden>Approved: submit with Claude in Chrome</h2>
 <div class="list" id="appr" hidden></div>
 <h2 id="oh" hidden>Also found (weaker fit)</h2>
 <div class="list" id="others" hidden></div>
@@ -102,7 +128,7 @@ const D = JSON.parse(document.getElementById('data').textContent);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okUrl = u => /^https:\/\//.test(u || '') || /^\/_blob\//.test(u || '');
 const link = (u, t) => okUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
-let decisions = {}, db = null, busy = {}, open = {};
+let decisions = {}, db = null, busy = {}, open = {}, copied = -1, dl = null, saved = {};
 
 function btns(id, d, labels) {
   if (d.decision === 'approved') return `<span class="done">Approved</span><button class="b" data-id="${esc(id)}" data-d="">Undo</button>`;
@@ -140,7 +166,16 @@ function render() {
   const o = document.getElementById('others');
   o.innerHTML = D.others.map(other).join(''); o.hidden = document.getElementById('oh').hidden = !D.others.length;
   const ap = document.getElementById('appr');
-  ap.innerHTML = (D.approved || []).map(a => `<div class="row"><div class="sc">✓</div><div class="who">${esc(a)}</div></div>`).join('');
+  ap.innerHTML = (D.approved || []).map((a, i) => {
+    const rn = `Syed_Abrar_Ali_Resume_${a.co}.pdf`, cn = `Syed_Abrar_Ali_Cover_Letter_${a.co}.pdf`;
+    const files = dl
+      ? `${a.resume ? `<button class="b" data-dl="${i}" data-k="resume">${saved[i + 'resume'] ? 'Resume saved ✓' : 'Save resume'}</button>` : ''}${a.cover ? `<button class="b" data-dl="${i}" data-k="cover">${saved[i + 'cover'] ? 'Letter saved ✓' : 'Save cover letter'}</button>` : ''}`
+      : `${link(a.resume, 'Resume')}<span class="why">save as ${esc(rn)}</span>${link(a.cover, 'Cover letter')}<span class="why">save as ${esc(cn)}</span>`;
+    return `<div class="row"><div class="sc">✓</div><div><div class="who">${esc(a.name)}</div>
+      <div class="why">1. Save both files  2. Copy steps  3. Paste into Claude in Chrome, check, submit  4. Tap Submitted.</div>
+      <div class="links">${dl ? '' : files}${link(a.url, 'Job post')}</div></div>
+      <div class="btns" style="flex-wrap:wrap">${dl ? files : ''}${a.steps ? `<button class="b ok" data-copy="${i}">${copied === i ? 'Copied ✓' : 'Copy steps'}</button>` : ''}${(decisions[a.id] || {}).decision === 'applied' ? `<span class="done">Submitted ✓</span><button class="b" data-id="${esc(a.id)}" data-d="approved">Undo</button>` : `<button class="b" data-id="${esc(a.id)}" data-d="applied">Submitted</button>`}</div></div>`;
+  }).join('');
   ap.hidden = document.getElementById('ah').hidden = !(D.approved || []).length;
   document.getElementById('foot').textContent = `Batch of ${D.date} · ${D.total} jobs checked so far. Only strong Hyderabad matches are listed.`;
 }
@@ -164,6 +199,18 @@ async function decide(id, decision) {
 }
 
 document.addEventListener('click', e => {
+  const f = e.target.closest('[data-dl]');
+  if (f && dl) { const a = D.approved[+f.dataset.dl], k = f.dataset.k;
+    const url = k === 'resume' ? a.resume : a.cover;
+    const filename = k === 'resume' ? `Syed_Abrar_Ali_Resume_${a.co}.pdf` : `Syed_Abrar_Ali_Cover_Letter_${a.co}.pdf`;
+    fetch(url).then(r => { if (!r.ok) throw new Error(); return r.blob(); })
+      .then(data => dl.save({filename, data}))
+      .then(() => { saved[f.dataset.dl + k] = 1; render(); }, () => showNote('The file was not saved. Tap again, or open it from Job post links.'));
+    return; }
+  const c = e.target.closest('[data-copy]');
+  if (c) { const t = D.approved[+c.dataset.copy].steps;
+    navigator.clipboard.writeText(t).then(() => { copied = +c.dataset.copy; render(); }, () => showNote('Copy was blocked here. Open Details on claude.ai and try again.'));
+    return; }
   const m = e.target.closest('[data-more]');
   if (m) { open[m.dataset.more] = !open[m.dataset.more]; render(); return; }
   const b = e.target.closest('button[data-id]');
@@ -174,6 +221,7 @@ render();
 
 (async () => {
   const timer = setTimeout(() => { if (!db) showNote('Connecting… If this stays, open the page on claude.ai while signed in.'); }, 10000);
+  try { dl = await claude.use('downloads'); if (dl) render(); } catch (e) { dl = null; }
   try { db = await claude.use('db'); } catch (e) { db = null; }
   if (!db) { clearTimeout(timer); showNote('Saving is not available in this view. Open this page on claude.ai while signed in.'); return; }
   db.collection('decisions').onSnapshot(snap => {
