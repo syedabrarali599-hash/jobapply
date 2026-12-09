@@ -9,7 +9,8 @@
 //     {"sel": "#first_name", "fill": "Syed"},
 //     {"sel": "#notice_30", "check": true},     // radio or checkbox
 //     {"sel": "#country", "select": "India"},   // <select> option label
-//     {"sel": "#resume", "file": "resume.pdf"}  // path relative to the plan's folder
+//     {"sel": "#resume", "file": "resume.pdf"}, // path relative to the plan's folder
+//     {"sel": "button:has-text('India')", "click": true}  // custom dropdowns (e.g. phone country)
 //   ],
 //   "submit": "input[type=submit][name=commit]",
 //   "success": "thank you|application (has been )?(received|submitted)"
@@ -53,7 +54,8 @@ const { chromium } = require('playwright');
     } else if ('check' in f) await el.check({ force: true });
     else if ('select' in f) await el.selectOption({ label: f.select });
     else if ('file' in f) await el.setInputFiles(path.resolve(dir, f.file));
-    await page.waitForTimeout(f.file ? 2500 : 150);
+    else if ('click' in f) await el.click();
+    await page.waitForTimeout(f.file ? 2500 : f.click ? 700 : 150);
   }
   await page.screenshot({ path: path.join(dir, 'form_filled.png'), fullPage: true });
   const invalid = await page.evaluate(() => [...document.querySelectorAll('input,textarea,select')]

@@ -1,0 +1,15 @@
+headline: UI/UX Designer | Design Systems
+summary: >-
+  UI/UX Designer with 3 years of experience designing enterprise dashboards, admin platforms and
+  customer-facing web and mobile products for clients including Nike and BMI. Builds and maintains
+  design systems with design tokens, Figma Variables and component libraries, validated across light
+  and dark themes, and works closely with developers so components ship as designed. Validates
+  designs through usability testing.
+experience_bullet_order: [2, 0, 1, 3]
+project_order: [bmi, nike, encore, website]
+project_bullet_order:
+  bmi: [0, 1, 2]
+  nike: [1, 2, 0]
+skills_order:
+  Systems: [Design Systems, Design Tokens, Figma Variables, Component Libraries, Light/Dark Theming, MUI]
+  Design: [UI/UX Design, UI Design, Visual Design, Responsive Design, Prototyping, Wireframing, Usability Testing]

@@ -1,0 +1,10 @@
+platform: Company careers form (no login)
+apply_url: https://www.appitsoftware.com/careers/ui-ux-designer-figma-design-systems-hyderabad
+full_name: Syed Abrar Ali
+email: from profile/resume.yaml
+phone: +91 9121478439 (country set to India)
+previous_company: Enspirit (formerly Enterpi)
+experience: 3 - 5 Years   # total_experience_years 3
+resume_file: resume.pdf (this folder)
+cover_letter: not asked by the form
+website: left blank (hidden spam-trap field)

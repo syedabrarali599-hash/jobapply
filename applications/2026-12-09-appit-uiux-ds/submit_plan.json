@@ -1,0 +1,40 @@
+{
+ "url": "https://www.appitsoftware.com/careers/ui-ux-designer-figma-design-systems-hyderabad",
+ "open": [],
+ "fields": [
+  {
+   "sel": "#fullName",
+   "fill": "Syed Abrar Ali"
+  },
+  {
+   "sel": "#email",
+   "fill": "syedabrarali599@gmail.com"
+  },
+  {
+   "sel": "button:has-text('+1')",
+   "click": true
+  },
+  {
+   "sel": "button:has-text('India')",
+   "click": true
+  },
+  {
+   "sel": "#phone",
+   "fill": "9121478439"
+  },
+  {
+   "sel": "#previousCompany",
+   "fill": "Enspirit (formerly Enterpi)"
+  },
+  {
+   "sel": "#experience",
+   "select": "3 - 5 Years"
+  },
+  {
+   "sel": "#resume-upload",
+   "file": "resume.pdf"
+  }
+ ],
+ "submit": "button:has-text('Submit Application')",
+ "success": "thank you|application (has been )?(received|submitted|sent)|we have received|success"
+}

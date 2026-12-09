@@ -1,0 +1,7 @@
+company: APPIT Software Solutions
+role: UI/UX Designer (Figma & Design Systems)
+paragraphs:
+- I'm applying for the UI/UX Designer (Figma & Design Systems) role in Hyderabad. Your posting asks for someone who designs enterprise SaaS interfaces in Figma and also maintains the shared design system behind them. That combination is most of what I've done for the last three years at Enspirit.
+- For BMI I built a hybrid design system that combined their Tonic design language with an in-progress MUI codebase. I extracted colors into semantic tokens, mapped them to MUI's palette, validated them across light and dark themes, and applied the system to a royalty analytics dashboard full of dense earnings data. I worked with developers throughout so components shipped as designed, which is the token and handoff work your requirements describe.
+- I also test what I design. For Nike's Equipment Builder I designed both the admin platform and the athlete-facing customization flow. Usability testing with real athletes led to a mobile-first, step-by-step redesign that cut completion time from over six minutes to about two. On the nice-to-have side, I designed and built the Enspirit website myself in Framer, including the CMS setup.
+- I'd welcome a conversation about your products and design system. My portfolio, with these projects in more detail, is at syedabrar.framer.website.

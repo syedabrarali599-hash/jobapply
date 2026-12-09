@@ -1,0 +1,37 @@
+Back to all positions
+Design
+Full-time
+Remote
+UI/UX Designer (Figma & Design Systems)
+Design intuitive, accessible user interfaces for enterprise SaaS products at APPIT Software in Hyderabad, collaborating closely with engineering and product teams to deliver delightful user experiences.
+Hyderabad, India
+Full-time
+Design
+Responsibilities
+Design end-to-end user interfaces for web and mobile applications using Figma
+Create wireframes, prototypes, and high-fidelity mockups for new product features
+Conduct usability testing and iterate on designs based on user feedback and analytics
+Maintain and contribute to the shared design system and component library
+Collaborate with frontend developers to ensure pixel-perfect implementation of designs
+Present design concepts and rationale to stakeholders and cross-functional teams
+Requirements
+3-5 years of professional UI/UX design experience for web applications
+Expert proficiency in Figma including auto-layout, components, and variables
+Strong understanding of responsive design, accessibility (WCAG 2.1), and design tokens
+Experience building and maintaining design systems at scale
+Portfolio demonstrating user-centered design process from research to final deliverables
+Excellent visual design skills with a keen eye for typography, color, and layout
+Nice to Have
+Experience with Framer or Principle for advanced prototyping
+Familiarity with frontend technologies (HTML, CSS, Tailwind CSS)
+Experience designing for B2B SaaS or enterprise products
+Skills
+Figma
+UI Design
+UX Design
+Design Systems
+Prototyping
+Wireframing
+Accessibility
+Responsive Design
+Apply for this position

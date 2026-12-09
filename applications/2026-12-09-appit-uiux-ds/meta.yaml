@@ -1,0 +1,27 @@
+id: 2026-12-09-appit-uiux-ds
+company: APPIT Software Solutions
+title: UI/UX Designer (Figma & Design Systems)
+location: Hyderabad
+mode: Page says both "Remote" and "Hyderabad, India"
+posted: Not shown on page (found 2026-12-09)
+url: https://www.appitsoftware.com/careers/ui-ux-designer-figma-design-systems-hyderabad
+platform: Company careers form (no login)
+experience: 3-5 years
+salary: Not listed
+score: 81
+breakdown:
+  role_fit: 27
+  skills_and_domain: 23
+  seniority_fit: 14
+  location_fit: 10
+  pay_fit: 5
+  company_and_freshness: 2
+fit:
+- 'Posting: maintain the shared design system, design tokens, Figma variables -> BMI semantic tokens mapped to MUI, Figma Variables, light/dark themes.'
+- 'Posting: enterprise SaaS web apps, dashboards, collaborate with frontend devs -> Nike admin platform, BMI royalty dashboard, components shipped as designed.'
+- 'Posting: usability testing and iteration -> Nike usability testing with real athletes, 6+ min to ~2 min.'
+- 'Nice to have: Framer, B2B/enterprise -> built the Enspirit website in Framer; enterprise dashboards and admin tools.'
+gaps:
+- WCAG 2.1 accessibility and HTML/CSS/Tailwind aren't on your resume.
+- No posting date on the page and no salary; APPIT is a smaller IT services/product firm.
+why: Design systems + tokens for enterprise SaaS · 3-5 yrs · no-login form
