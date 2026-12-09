@@ -1,6 +1,6 @@
 # NationsBenefits India: Product Designer I
 
-- **Status:** prepared, awaiting approval
+- **Status:** approved 2026-12-09, waiting to be submitted
 - **Score:** 78/100 (role_fit 28, skills_and_domain 20, seniority_fit 15, location_fit 10, pay_fit 3, company_and_freshness 2)
 - **Location:** Hyderabad · Not stated
 - **Posted:** 2026-12-02 · **Experience asked:** 2-4 years · **Salary:** Not listed
@@ -22,4 +22,4 @@
 - `jd.txt`: the job description as captured
 
 ## Application log
-- (not applied yet)
+- 2026-12-09: approved by Abrar on the review page

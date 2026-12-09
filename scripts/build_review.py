@@ -36,8 +36,9 @@ jobs.sort(key=lambda j: -j["score"])
 
 others = [dict(id=r["id"], company=r["company"], title=r["title"], score=r["score"], url=r["url"], why=r["notes"])
           for r in rows if r["status"] == "found"]
+approved = [f'{r["company"]} · {r["title"]}' for r in rows if r["status"] == "approved"]
 date = max((r["found_on"] for r in rows), default="")
-data = json.dumps(dict(jobs=jobs, others=others, total=len(rows), date=date), ensure_ascii=False).replace("<", "\\u003c")
+data = json.dumps(dict(jobs=jobs, others=others, approved=approved, total=len(rows), date=date), ensure_ascii=False).replace("<", "\\u003c")
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -88,6 +89,8 @@ h2{font-size:18px;margin:28px 0 8px;font-weight:600}
 <p class="sub">Tap Approve to send, Skip to drop. Claude applies only to approved jobs.</p>
 <div class="note" id="dbnote" hidden></div>
 <div class="list" id="jobs"></div>
+<h2 id="ah" hidden>Approved, waiting to be submitted</h2>
+<div class="list" id="appr" hidden></div>
 <h2 id="oh" hidden>Also found (weaker fit)</h2>
 <div class="list" id="others" hidden></div>
 <p class="foot" id="foot"></p>
@@ -136,6 +139,9 @@ function render() {
   document.getElementById('jobs').innerHTML = D.jobs.map(row).join('') || '<div class="empty">New matches will appear here after the next daily run.</div>';
   const o = document.getElementById('others');
   o.innerHTML = D.others.map(other).join(''); o.hidden = document.getElementById('oh').hidden = !D.others.length;
+  const ap = document.getElementById('appr');
+  ap.innerHTML = (D.approved || []).map(a => `<div class="row"><div class="sc">✓</div><div class="who">${esc(a)}</div></div>`).join('');
+  ap.hidden = document.getElementById('ah').hidden = !(D.approved || []).length;
   document.getElementById('foot').textContent = `Batch of ${D.date} · ${D.total} jobs checked so far. Only strong Hyderabad matches are listed.`;
 }
 

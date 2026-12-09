@@ -1,6 +1,6 @@
 # Amazon: UX Designer, Amazon Customer Service
 
-- **Status:** prepared, awaiting approval
+- **Status:** approved 2026-12-09, waiting to be submitted
 - **Score:** 86/100 (role_fit 27, skills_and_domain 21, seniority_fit 15, location_fit 10, pay_fit 8, company_and_freshness 5)
 - **Location:** Hyderabad (ADCI HYD 13 SEZ) · Office (not stated)
 - **Posted:** 2026-12-03 · **Experience asked:** 3+ years of design experience · **Salary:** Not listed
@@ -22,4 +22,4 @@
 - `jd.txt`: the job description as captured
 
 ## Application log
-- (not applied yet)
+- 2026-12-09: approved by Abrar on the review page

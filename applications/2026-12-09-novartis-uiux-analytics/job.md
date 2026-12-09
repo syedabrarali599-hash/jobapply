@@ -1,6 +1,6 @@
 # Novartis: UI/ UX Expert - Performance Analytics & Reporting
 
-- **Status:** prepared, awaiting approval
+- **Status:** approved 2026-12-09, waiting to be submitted
 - **Score:** 82/100 (role_fit 27, skills_and_domain 23, seniority_fit 12, location_fit 10, pay_fit 6, company_and_freshness 4)
 - **Location:** Hyderabad (Office) · Office
 - **Posted:** 2026-11-29 · **Experience asked:** Not stated (Senior Analyst level) · **Salary:** Not listed
@@ -22,4 +22,4 @@
 - `jd.txt`: the job description as captured
 
 ## Application log
-- (not applied yet)
+- 2026-12-09: approved by Abrar on the review page

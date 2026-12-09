@@ -1,6 +1,6 @@
 # WSA (Wonderful Sound for All): Experience Designer
 
-- **Status:** prepared, awaiting approval
+- **Status:** approved 2026-12-09, waiting to be submitted
 - **Score:** 84/100 (role_fit 27, skills_and_domain 22, seniority_fit 15, location_fit 10, pay_fit 6, company_and_freshness 4)
 - **Location:** Hyderabad · Not stated (Hyderabad hub)
 - **Posted:** 2026-11-23 · **Experience asked:** 3+ years · **Salary:** Not listed
@@ -23,4 +23,4 @@
 - `jd.txt`: the job description as captured
 
 ## Application log
-- (not applied yet)
+- 2026-12-09: approved by Abrar on the review page
