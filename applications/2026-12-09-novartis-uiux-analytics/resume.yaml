@@ -55,7 +55,6 @@ projects:
   subtitle: Design, Branding & Development
   bullets:
   - Redesigned and built the Enspirit website solo in Framer, covering brand direction, CMS setup, and development.
-  - Replaced generic agency messaging with project-first case studies and a CMS-driven content model, so new work ships without redesigning pages.
 skills:
 - group: Design
   items:
@@ -98,6 +97,10 @@ skills:
   - Photoshop
   - Illustrator
   - Lottie
+- group: AI Tools
+  items:
+  - Claude
+  - Figma AI
 education:
 - degree: Bachelor of Engineering, Mechanical Engineering
   school: MLR Institute of Technology, Hyderabad

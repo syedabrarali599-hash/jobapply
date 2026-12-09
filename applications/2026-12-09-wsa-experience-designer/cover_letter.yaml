@@ -6,5 +6,6 @@ paragraphs:
 - At Enspirit I design both sides of two-sided products. For Nike's Equipment Builder I designed the admin platform where administrators manage leagues, glove types, materials and releases, and the athlete-facing
   customization flow built on it. Usability testing with real athletes shaped a mobile-first, step-by-step redesign that cut completion time from over six minutes to about two.
 - I also care about how designs reach production. For BMI I built a hybrid design system that combined their Tonic design language with an in-progress MUI codebase. I extracted colors into semantic tokens,
-  validated them across light and dark themes, and worked with developers so components shipped as designed. That is the token and component-library work your posting describes.
+  validated them across light and dark themes, and worked with developers so components shipped as designed. That is the token and component-library work your posting describes. I also use Claude and Figma
+  AI in my day-to-day design work, both of which your posting lists among its preferred tools.
 - Helping people hear better is work I'd be proud of, and I'd value a conversation about how I could contribute to the CXD team. My portfolio, with these projects in more detail, is at syedabrar.framer.website.

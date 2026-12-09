@@ -20,3 +20,4 @@ resume_file: resume.pdf (this folder)
 cover_letter_file: cover_letter.pdf (this folder)
 amazon_account: 'ASK: do you already have an amazon.jobs account? If not, you''ll create one when we apply.'
 previously_worked_at_amazon: 'No'
+ai_tools_used: Claude, Figma AI

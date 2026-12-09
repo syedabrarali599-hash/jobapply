@@ -17,7 +17,7 @@ links:
   text: dribbble.com/designerabrar
 summary: 'Product Designer with 3 years of end-to-end experience across enterprise platforms and customer-facing products, for clients including Nike and BMI. Takes products from requirements and user flows
   through wireframes, prototypes and high-fidelity UI to developer handoff, and builds reusable design systems with design tokens, Figma Variables and component libraries. Experienced with two-sided platforms:
-  the admin tools that control a product and the end-user experiences built on them.'
+  the admin tools that control a product and the end-user experiences built on them. Uses Claude and Figma AI in day-to-day design work.'
 experience:
 - title: UI/UX Designer
   company: Enspirit (formerly Enterpi)
@@ -55,7 +55,6 @@ projects:
   subtitle: Design, Branding & Development
   bullets:
   - Redesigned and built the Enspirit website solo in Framer, covering brand direction, CMS setup, and development.
-  - Replaced generic agency messaging with project-first case studies and a CMS-driven content model, so new work ships without redesigning pages.
 skills:
 - group: Design
   items:
@@ -98,6 +97,10 @@ skills:
   - Photoshop
   - Illustrator
   - Lottie
+- group: AI Tools
+  items:
+  - Claude
+  - Figma AI
 education:
 - degree: Bachelor of Engineering, Mechanical Engineering
   school: MLR Institute of Technology, Hyderabad

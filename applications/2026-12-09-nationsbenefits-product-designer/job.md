@@ -10,10 +10,10 @@
 - Posting: end-to-end product design from discovery to delivery; flows, wireframes, prototypes, high-fidelity -> exactly your Enspirit role.
 - Posting: contribute to design systems and reusable components -> BMI token system, Figma Variables, modular Nike components.
 - Nice to have: enterprise / platform products -> enterprise dashboards, admin platforms, two-sided products.
+- Posting: leverage AI-assisted design tools -> you use Claude and Figma AI.
 
 ## Gaps / things to know
 - 'Product Designer I' is an entry-to-mid title. Pay may sit at the low end of your 8-12 LPA range.
-- Posting values AI-assisted design tools. Not on your resume unless you confirm.
 
 ## Files
 - `resume.pdf`: tailored resume (from `tailoring.yaml`)

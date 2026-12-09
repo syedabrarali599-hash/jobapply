@@ -10,10 +10,10 @@
 - Posting: translate complex AI and automation concepts into intuitive experiences -> Nike flow redesign cut completion time from 6+ min to ~2 min, validated in usability tests with real users.
 - Posting: engage executives and stakeholders when presenting work -> leads client stakeholder discussions and design presentations for Nike and BMI.
 - Posting: 3+ years design experience -> 3 years (Nov 2023 - present) plus a portfolio.
+- Generative AI focus -> you use Claude and Figma AI in your own design work.
 
 ## Gaps / things to know
 - Preferred: degree in design/HCI. Yours is Mechanical Engineering; it's preferred, not required.
-- Generative AI: if you have used AI tools in your design work, the posting would reward saying so. Not claimed until you confirm.
 
 ## Files
 - `resume.pdf`: tailored resume (from `tailoring.yaml`)

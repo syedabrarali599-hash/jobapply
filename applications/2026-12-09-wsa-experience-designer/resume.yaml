@@ -17,7 +17,7 @@ links:
   text: dribbble.com/designerabrar
 summary: 'UX and Product Designer with 3 years of experience simplifying complex products for two audiences at once: the people who configure a system and the people who use it every day. Designed admin
   platforms and customer-facing flows for clients including Nike and BMI, validated with usability testing, and built design systems with design tokens, Figma Variables and component libraries alongside
-  front-end developers.'
+  front-end developers. Uses Claude and Figma AI in day-to-day design work.'
 experience:
 - title: UI/UX Designer
   company: Enspirit (formerly Enterpi)
@@ -98,6 +98,10 @@ skills:
   - Photoshop
   - Illustrator
   - Lottie
+- group: AI Tools
+  items:
+  - Claude
+  - Figma AI
 education:
 - degree: Bachelor of Engineering, Mechanical Engineering
   school: MLR Institute of Technology, Hyderabad

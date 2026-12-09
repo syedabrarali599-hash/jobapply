@@ -1,7 +1,7 @@
 headline: UX Designer | Product Designer
 summary: "UX Designer with 3 years of experience turning complex, multi-step workflows into clear, easy-to-use\n      experiences for enterprise and customer-facing products, for clients including Nike\
   \ and BMI. Works end to end,\n      from requirements and user flows to usability testing and polished, developer-ready interfaces, and presents\n      design decisions directly to client stakeholders.\
-  \ Builds design systems (design tokens, Figma Variables,\n      component libraries) so products stay consistent as they grow."
+  \ Builds design systems (design tokens, Figma Variables,\n      component libraries) so products stay consistent as they grow. Uses Claude and Figma AI in day-to-day design work."
 experience_bullet_order:
 - 0
 - 3
@@ -17,6 +17,8 @@ project_bullet_order:
   - 1
   - 0
   - 2
+  website:
+  - 0
 skills_order:
   Design:
   - UI/UX Design

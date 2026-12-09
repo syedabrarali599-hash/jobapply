@@ -76,6 +76,8 @@ skills:
     items: [Developer Handoff, Stakeholder Communication, Requirements Gathering, Cross-functional Collaboration]
   - group: Tools
     items: [Figma (Variables, Auto Layout, Components), FigJam, Miro, Framer, Spline, Photoshop, Illustrator, Lottie]
+  - group: AI Tools
+    items: [Claude, Figma AI]
 
 education:
   - degree: Bachelor of Engineering, Mechanical Engineering
