@@ -1,0 +1,28 @@
+# Standard answers for application forms.
+# PRIVATE: keep this repository private (it holds pay details).
+# Anything marked ASK must be confirmed with Abrar before it is used.
+
+current_ctc_lpa: 4.2
+expected_ctc_lpa: "8-12"        # forms with one number: 10; never go below 7 without asking
+minimum_ctc_lpa: 7
+notice_period: 15-20 days       # can join within 15-20 days
+earliest_start: within 15-20 days of offer
+willing_to_relocate: "Yes"
+work_authorization_india: "Yes"
+requires_sponsorship: "No"
+employment_type: Full-time
+gender: Male
+total_experience_years: 3
+relevant_experience_years: 3
+current_location: Hyderabad, Telangana, India
+currently_employed: "Yes"
+current_employer: Enspirit (formerly Enterpi)
+highest_education: B.E. Mechanical Engineering, MLR Institute of Technology, 2023
+portfolio_url: https://syedabrar.framer.website
+linkedin_url: https://linkedin.com/in/syedabrar23
+dribbble_url: https://dribbble.com/designerabrar
+
+# Not answered yet — ASK before filling:
+date_of_birth: ASK
+disability_status: ASK          # or "Prefer not to say"
+reason_for_change: ASK          # default draft: "Looking for a product company where I can own end-to-end design of complex products and grow design-system work."
