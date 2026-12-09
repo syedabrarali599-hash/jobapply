@@ -65,8 +65,8 @@ Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (p
    - `answers.yaml`: every form question the posting/platform asks, with the answer, taken
      from `profile/answers.yaml`. Unknowns marked `ASK`.
    Set status `prepared`.
-5. **Review page** (artifact slug `a114e46b-3e14-4b47-b076-7a8f1ff9a742`,
-   https://claude.ai/artifact/LtgUNdWjHiLerbnQSwb74m):
+5. **Review page** (artifact slug `eb426da7-3953-4b57-aec9-0b2de8942d31`,
+   https://claude.ai/artifact/W3x3KpgUHqzpJNJ9gNJNZe):
    - Upload new PDFs with `upload_asset`; add their `/_blob/` urls to `data/review_assets.json`.
    - `python3 scripts/build_review.py data/review_assets.json`, then `publish_files` with
      slug + base_version (`get_artifact` gives the live version), file `out/review/index.html`.
@@ -105,7 +105,7 @@ Commit `data/jobs.csv` and new `applications/` folders with a message like
 Abrar only taps Approve/Skip on the review page. Keep everything else off his plate.
 
 1. Setup: `cd` into the repo, `npm install`.
-2. **Collect decisions**: `db_list` slug `a114e46b-3e14-4b47-b076-7a8f1ff9a742`, collection `decisions`.
+2. **Collect decisions**: `db_list` slug `eb426da7-3953-4b57-aec9-0b2de8942d31`, collection `decisions`.
    Write them into `data/jobs.csv`: `approved` → status `approved`, `applied` → `applied`
    (log the date in job.md), `skipped` → `skipped`,
    `prepare` → prepare that job in step 5. Apply any `note` to that job's files.
@@ -121,7 +121,7 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
    version, `publish_files` `out/review/index.html`. The page shows only `prepared` jobs.
 7. **Commit and push** to `main`: `Daily run YYYY-MM-DD: X found, Y to approve`.
 8. **Final reply = the notification Abrar reads on his phone.** At most 4 short lines:
-   "N new applications to approve: https://claude.ai/artifact/LtgUNdWjHiLerbnQSwb74m",
+   "N new applications to approve: https://claude.ai/artifact/W3x3KpgUHqzpJNJ9gNJNZe",
    then the top 1-3 as "Company - Role (score)", then "M approved, waiting to be submitted"
    if any. If nothing new: "No new strong matches today." Nothing else.
 

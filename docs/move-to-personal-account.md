@@ -4,6 +4,10 @@ Until 2026-12-09 everything ran in Abrar's **work** Claude account: the review p
 approvals, and the 7:45 IST "Daily job search" cloud run. This file has everything needed to
 rebuild it in a **personal** account. GitHub, the repo and the files on the Mac don't change.
 
+**Status 2026-12-09:** Claude's steps 1–4 are done. The new review page is
+https://claude.ai/artifact/W3x3KpgUHqzpJNJ9gNJNZe (slug `eb426da7-3953-4b57-aec9-0b2de8942d31`),
+owned by syedabrarali599@gmail.com, with the decisions below restored.
+
 ## What moves and what doesn't
 
 | Thing | Moves? | How |
@@ -48,6 +52,11 @@ rebuild it in a **personal** account. GitHub, the repo and the files on the Mac 
    using the prompt below with the new slug and link.
 6. Trigger one run now, check that it reads the decisions and pushes, then tell Abrar to do his
    step 7.
+
+## Work-account artifacts (backed up, then deleted 2026-12-09)
+
+All 13 artifacts on the work account were saved to `out/work-account-backup/` and then deleted.
+That folder is gitignored, so it stays on this Mac only. Nothing needs to be rebuilt from it for jobapply.
 
 ## Decisions backup (2026-12-09)
 

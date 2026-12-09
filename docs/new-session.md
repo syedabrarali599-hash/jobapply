@@ -18,8 +18,8 @@ It's the runbook: files, statuses, scoring, tailoring rules, applying rules.
 **2. How the system works:**
 - A cloud Claude session runs every morning at 7:45 IST. It finds Hyderabad jobs, scores them,
   tailors a resume and cover letter per job, publishes the review page
-  (https://claude.ai/artifact/LtgUNdWjHiLerbnQSwb74m, artifact slug
-  `a114e46b-3e14-4b47-b076-7a8f1ff9a742`), and pushes to `main`. I tap Approve or Skip there.
+  (https://claude.ai/artifact/W3x3KpgUHqzpJNJ9gNJNZe, artifact slug
+  `eb426da7-3953-4b57-aec9-0b2de8942d31`), and pushes to `main`. I tap Approve or Skip there.
   Decisions are stored in the artifact's db collection `decisions`, one doc per job id:
   `{decision: approved|skipped|prepare|applied, note, at}`.
 - Jobs whose form needs no login have `applications/<id>/submit_plan.json`. The cloud run
