@@ -1,0 +1,59 @@
+{
+ "url": "https://careersapac.wsa.com/jobs/8779311-experience-designer",
+ "open": [
+  "apply now"
+ ],
+ "fields": [
+  {
+   "sel": "input[name=\"candidate[answers_attributes][0][boolean]\"][value=\"true\"]",
+   "check": true
+  },
+  {
+   "sel": "#candidate_answers_attributes_1_text",
+   "fill": "4.2 LPA"
+  },
+  {
+   "sel": "#candidate_answers_attributes_2_text",
+   "fill": "8-12 LPA"
+  },
+  {
+   "sel": "#candidate_answers_attributes_3_choice_2",
+   "check": true
+  },
+  {
+   "sel": "#candidate_answers_attributes_4_text",
+   "fill": "ASK",
+   "q": "How have you used AI tools (Figma AI, Claude…) to improve your design process, research, prototyping or documentation? A real example."
+  },
+  {
+   "sel": "#candidate_first_name",
+   "fill": "Syed Abrar"
+  },
+  {
+   "sel": "#candidate_last_name",
+   "fill": "Ali"
+  },
+  {
+   "sel": "#candidate_email",
+   "fill": "syedabrarali599@gmail.com"
+  },
+  {
+   "sel": "#candidate_phone",
+   "fill": "+91 9121478439"
+  },
+  {
+   "sel": "#candidate_resume_remote_url",
+   "file": "resume.pdf"
+  },
+  {
+   "sel": "#candidate_job_applications_attributes_0_cover_letter",
+   "fill": "Dear Hiring Team,\n\nI'm applying for the Experience Designer role in WSA's Hyderabad team. The posting asks for someone who can turn complex, medical-grade capabilities into intuitive experiences for both Hearing Care Professionals and consumers. That two-audience problem is the one I've worked on most.\n\nAt Enspirit I design both sides of two-sided products. For Nike's Equipment Builder I designed the admin platform where administrators manage leagues, glove types, materials and releases, and the athlete-facing customization flow built on it. Usability testing with real athletes shaped a mobile-first, step-by-step redesign that cut completion time from over six minutes to about two.\n\nI also care about how designs reach production. For BMI I built a hybrid design system that combined their Tonic design language with an in-progress MUI codebase. I extracted colors into semantic tokens, validated them across light and dark themes, and worked with developers so components shipped as designed. That is the token and component-library work your posting describes. I also use Claude and Figma AI in my day-to-day design work, both of which your posting lists among its preferred tools.\n\nHelping people hear better is work I'd be proud of, and I'd value a conversation about how I could contribute to the CXD team. My portfolio, with these projects in more detail, is at syedabrar.framer.website.\n\nRegards,\nSyed Abrar Ali"
+  },
+  {
+   "sel": "#candidate_consent_given",
+   "check": true
+  }
+ ],
+ "submit": "input[type=submit][name=commit]",
+ "success": "thank you|application (has been )?(received|submitted|sent)|we have received"
+}

@@ -16,6 +16,8 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `scripts/search_linkedin.py` | LinkedIn public listings: `search --days 14 --pages 3`, `detail <id>` |
 | `scripts/fetch_page.js` | Visible text of any job page: `node scripts/fetch_page.js <url>` |
 | `scripts/tailor.py`, `scripts/build_review.py` | Tailored resume; review page |
+| `scripts/form_fields.js` | List an application form's fields: `node scripts/form_fields.js <url> "apply now"` |
+| `scripts/submit_form.js` | Fill a no-login form from `applications/<id>/submit_plan.json`; dry run by default, `--submit` sends |
 | `data/review_assets.json` | PDF urls on the review page |
 | `docs/job-sites.md` | Sites Abrar logs in to. |
 
@@ -72,9 +74,8 @@ Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (p
      (`approved` / `skipped`; `prepare` = prepare that "also found" job next run).
      Apply any note before applying. Remove applied/skipped jobs from the page next run
      (move their folders' status on, keep folders).
-6. **Apply** (only `approved` jobs, only in Abrar's own browser): open the apply URL, fill
-   every field from `answers.yaml`, upload that job's `resume.pdf` and cover letter,
-   then submit. Record date and confirmation in `job.md`; set status `applied`.
+6. **Apply** (only `approved` jobs): see "Submitting approved jobs" below. Record date and
+   confirmation in `job.md`; set status `applied`.
 
 ## Tailoring rules (non-negotiable)
 
@@ -106,23 +107,44 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
 2. **Collect decisions**: `db_list` slug `a114e46b-3e14-4b47-b076-7a8f1ff9a742`, collection `decisions`.
    Write them into `data/jobs.csv`: `approved` → status `approved`, `applied` → `applied`
    (log the date in job.md), `skipped` → `skipped`,
-   `prepare` → prepare that job in step 4. Apply any `note` to that job's files.
+   `prepare` → prepare that job in step 5. Apply any `note` to that job's files.
 3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3`, plus web search for the
    target titles + Hyderabad on company career pages / Greenhouse / Lever / Ashby / Workable.
    Skip anything already in `data/jobs.csv` (same company + similar title).
-4. **Verify, score, prepare** as in "Daily run" above: only live postings, score ≥ 70, at most 10
+4. **Submit** approved auto jobs (see "Submitting approved jobs").
+5. **Verify, score, prepare** as in "Daily run" above (plus a `submit_plan.json` for no-login forms): only live postings, score ≥ 70, at most 10
    new per day, every one with `meta.yaml` (incl. a `why` line under ~80 chars), tailored
    resume, cover letter, answers. One page per resume. Never invent facts.
-5. **Publish**: upload new PDFs with `upload_asset`, add urls to `data/review_assets.json`,
+6. **Publish**: upload new PDFs with `upload_asset`, add urls to `data/review_assets.json`,
    `python3 scripts/build_review.py data/review_assets.json`, `get_artifact` for the live
    version, `publish_files` `out/review/index.html`. The page shows only `prepared` jobs.
-6. **Commit and push** to `main`: `Daily run YYYY-MM-DD: X found, Y to approve`.
-7. **Final reply = the notification Abrar reads on his phone.** At most 4 short lines:
+7. **Commit and push** to `main`: `Daily run YYYY-MM-DD: X found, Y to approve`.
+8. **Final reply = the notification Abrar reads on his phone.** At most 4 short lines:
    "N new applications to approve: https://claude.ai/artifact/LtgUNdWjHiLerbnQSwb74m",
    then the top 1-3 as "Company - Role (score)", then "M approved, waiting to be submitted"
    if any. If nothing new: "No new strong matches today." Nothing else.
 
-Submitting: Abrar uses the Claude in Chrome extension (no desktop app). For each approved job the
-review page offers Save resume / Save cover letter (correctly named downloads), Copy steps (a ready
-prompt for Claude in Chrome with the apply URL and all answers; it stops before Submit), and a
-Submitted button that writes decision `applied`. The scheduled run never submits.
+### Submitting approved jobs
+
+Two kinds of approved job:
+
+- **Auto** (no-login company forms: Greenhouse, Lever, Ashby, Workable, SmartRecruiters,
+  Teamtailor, Keka, plain career-site forms). When preparing, run `form_fields.js` on the apply
+  page and write `applications/<id>/submit_plan.json` (see the header of `submit_form.js`).
+  Answer every field from `answers.yaml`; a question it doesn't cover gets `"fill": "ASK"` and a
+  short `"q"`; the review page then shows an answer box, and the answer arrives as that job's
+  `note`. Never invent an answer. Run a dry run and check `form_filled.png`.
+  In each daily run, after collecting decisions, for each `approved` job with a plan and no ASK
+  left (put the note into the ASK field first): `node scripts/submit_form.js <plan> --submit`,
+  a few minutes apart. Exit 0 = confirmed: status `applied`, write the date and
+  `submit_result.txt` summary into job.md, and `db_write` decision `applied` for it.
+  Exit 1 (captcha, missing field) or 2 (no confirmation): leave it `approved`, mention it
+  in the final reply, never retry blindly (a second submit can duplicate the application).
+- **Browser** (needs an account: LinkedIn Easy Apply, Naukri, Workday, amazon.jobs...). These
+  can't be submitted from the cloud. The review page offers Save resume / Save cover letter,
+  Copy steps (a prompt for Claude in Chrome that stops before Submit) and a Submitted button
+  (writes decision `applied`). Never ask for or store Abrar's passwords, and don't create
+  accounts for him.
+
+Prefer auto jobs: when two jobs score close, keep the auto one, and say in `why` when a job
+needs his browser. Final reply adds "K submitted for you" when the run submitted any.

@@ -58,9 +58,12 @@ for r in rows:
     if (d / "meta.yaml").exists():
         m = yaml.safe_load((d / "meta.yaml").read_text()); a = yaml.safe_load((d / "answers.yaml").read_text())
         co = m["company"].split(" (")[0].split()[0]
+        plan = d / "submit_plan.json"
+        auto = plan.exists()
+        asks = [f.get("q", f["sel"]) for f in json.loads(plan.read_text())["fields"] if "ASK" in str(f.get("fill", ""))] if auto else []
         approved.append(dict(id=r["id"], name=f'{m["company"]} · {m["title"]}', url=m["url"], co=co,
                              resume=assets.get(f"{r['id']}/resume.pdf", ""), cover=assets.get(f"{r['id']}/cover_letter.pdf", ""),
-                             steps=steps(m, a)))
+                             steps=steps(m, a), auto=auto, asks=asks))
     else:
         approved.append(dict(id=r["id"], name=f'{r["company"]} · {r["title"]}', url=r["url"], co="", resume="", cover="", steps=""))
 date = max((r["found_on"] for r in rows), default="")
@@ -115,7 +118,7 @@ h2{font-size:18px;margin:28px 0 8px;font-weight:600}
 <p class="sub">Tap Approve to send, Skip to drop. Claude applies only to approved jobs.</p>
 <div class="note" id="dbnote" hidden></div>
 <div class="list" id="jobs"></div>
-<h2 id="ah" hidden>Approved: submit with Claude in Chrome</h2>
+<h2 id="ah" hidden>Approved</h2>
 <div class="list" id="appr" hidden></div>
 <h2 id="oh" hidden>Also found (weaker fit)</h2>
 <div class="list" id="others" hidden></div>
@@ -167,6 +170,18 @@ function render() {
   o.innerHTML = D.others.map(other).join(''); o.hidden = document.getElementById('oh').hidden = !D.others.length;
   const ap = document.getElementById('appr');
   ap.innerHTML = (D.approved || []).map((a, i) => {
+    const dd = decisions[a.id] || {};
+    if (a.auto) {
+      const sent = dd.decision === 'applied';
+      const ask = !sent && a.asks.length
+        ? `<div class="why">Claude submits this for you after you answer ${a.asks.length > 1 ? 'these' : 'this'} (one or two real sentences):</div>${a.asks.map(q => `<div class="why"><b>${esc(q)}</b></div>`).join('')}
+           <div class="links" style="gap:8px"><input id="n-${esc(a.id)}" placeholder="Your answer" value="${esc(dd.note || '')}" aria-label="Your answer" style="flex:1;min-width:220px">
+           <button class="b ok" data-id="${esc(a.id)}" data-d="approved">${dd.note ? 'Saved ✓' : 'Save answer'}</button></div>`
+        : '';
+      const state = sent ? 'Submitted by Claude ✓' : a.asks.length && !dd.note ? 'Waiting for your answer' : 'Claude submits this on the next run. Nothing to do.';
+      return `<div class="row"><div class="sc">✓</div><div><div class="who">${esc(a.name)}</div>
+        <div class="why">${state}</div>${ask}<div class="links">${link(a.url, 'Job post')}</div></div><div></div></div>`;
+    }
     const rn = `Syed_Abrar_Ali_Resume_${a.co}.pdf`, cn = `Syed_Abrar_Ali_Cover_Letter_${a.co}.pdf`;
     const files = dl
       ? `${a.resume ? `<button class="b" data-dl="${i}" data-k="resume">${saved[i + 'resume'] ? 'Resume saved ✓' : 'Save resume'}</button>` : ''}${a.cover ? `<button class="b" data-dl="${i}" data-k="cover">${saved[i + 'cover'] ? 'Letter saved ✓' : 'Save cover letter'}</button>` : ''}`
