@@ -1,0 +1,46 @@
+# Job-portal profile text (Naukri, Indeed, foundit, Instahyre, Wellfound, Cutshort)
+
+Facts only from `profile/resume.yaml`. Not used on LinkedIn.
+Privacy first: block **Enspirit** and **Enterpi** on every site (see memory `hide-from-enspirit`).
+
+## Resume headline / profile title (rotate one per night for the freshness edit)
+
+1. UI/UX Designer | Product Designer | Design Systems, Figma, Dashboards | 3 Yrs | Hyderabad
+2. Product Designer | UI/UX Designer | Enterprise Dashboards, Design Systems, Figma | 3 Yrs
+3. UI/UX & Product Designer | Figma, Design Tokens, Prototyping, B2B SaaS Dashboards | Hyderabad
+4. UX/UI Designer | Product Design, Design Systems, Wireframing, Usability Testing | 3 Yrs
+
+## Profile summary (long, up to ~1000 chars)
+
+UI/UX and Product Designer with 3 years of experience designing enterprise dashboards, admin platforms and customer-facing products for clients including Nike and BMI (Broadcast Music, Inc.). I own end-to-end UX/UI: requirements gathering, user flows, information architecture, wireframes, prototypes, high-fidelity UI, usability testing and developer handoff. I build and scale design systems with design tokens, Figma Variables, component libraries and light/dark theming, including a hybrid MUI (Material UI) system for BMI's royalty analytics dashboard. On Nike Equipment Builder I redesigned a mobile-first customization flow that cut completion time from 6+ minutes to about 2 minutes in usability testing. Tools: Figma, FigJam, Framer, Miro, Photoshop, Illustrator, Lottie, Claude and Figma AI. Based in Hyderabad, open to remote; can join in 15-20 days.
+
+## Profile summary (short, ~300 chars)
+
+UI/UX & Product Designer, 3 yrs. Enterprise dashboards, admin tools and design systems (design tokens, Figma Variables, MUI) for Nike and BMI. End-to-end: user flows, wireframes, prototypes, usability testing, developer handoff. Figma, Framer. Hyderabad / remote.
+
+## Key skills (most-searched first; use as many as the site allows)
+
+UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User Experience (UX), User Interface (UI), Wireframing, Prototyping, User Flows, Interaction Design, Visual Design, Dashboard Design, Information Architecture, Usability Testing, Design Tokens, Figma Variables, Component Libraries, Responsive Design, Mobile-First Design, Framer, FigJam, Miro, Adobe Photoshop, Adobe Illustrator, Lottie, MUI (Material UI), Developer Handoff, Requirements Gathering, Stakeholder Communication, Cross-functional Collaboration, AI-assisted Design (Claude, Figma AI)
+
+## Basics
+
+- Current: UI/UX Designer, Enspirit (formerly Enterpi), Hyderabad, Nov 2023 - present (3 yrs)
+- Education: B.E. Mechanical Engineering, MLR Institute of Technology, Hyderabad, 2020-2023
+- Location: Hyderabad; preferred: Hyderabad + Remote (India)
+- Current CTC 4.2 LPA; expected 8-12 LPA (10 if one number); notice 15-20 days
+- Portfolio: https://syedabrar.framer.website · Dribbble: https://dribbble.com/designerabrar
+- Resume to upload: `out/general/Syed_Abrar_Ali_Resume.pdf` (1 page, generic; rebuild with
+  `python3 scripts/tailor.py out/general/tailoring.yaml` if the master resume changes)
+- Desired roles: Product Designer, UI/UX Designer, UX Designer, UI Designer, Design Systems Designer
+
+## Privacy state (set 2026-12-10; the night run keeps it this way)
+
+| Site | How Enspirit/Enterpi are kept out | Visibility |
+|---|---|---|
+| Naukri | Blocked companies: Enspirit Technology Services Hyderabad, EnterPi | "Immediately looking for a job" (hidden from blocked companies only) |
+| foundit | Blocked: Enspirit Technology Services Pvt Ltd, Enterpi Software Solutions Pvt Ltd | Visible to other recruiters |
+| Instahyre | Blocked: EnterPi (Enspirit not in their list) | "Allow all except blocked" |
+| Indeed | No block list | "Employers can't find you" (hidden) |
+| Wellfound | Current company Enspirit: Wellfound never shows it that he's looking | "Open to offers" |
+| Cutshort | No block list | "Open to hearing about interesting roles" (hidden from recruiters) |
+| LinkedIn | Not touched | Not touched |

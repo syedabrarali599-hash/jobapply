@@ -158,7 +158,9 @@ Two kinds of approved job:
   accounts for him.
   **Night run** (local Mac task `night-login-applications`, 12:30 am IST): searches Naukri, Indeed,
   foundit, Instahyre, Wellfound and Cutshort in Dia and adds new jobs as `unverified`
-  (source `night:<site>`) for the morning run to score. It also fills and submits
+  (source `night:<site>`) for the morning run to score. It also refreshes his profile on those six
+  portals (never LinkedIn) with one tiny truthful edit, after checking Enspirit/Enterpi are still
+  blocked or the profile is hidden (`profile/portal_profile.md` has the text and privacy state). It also fills and submits
   approved browser jobs in Abrar's **Dia** browser (the Claude extension runs there; tools are
   named `mcp__claude-in-chrome__*`), then marks them `applied`. His
   Approve is the go-ahead: don't ask him again before Submit. Stop only for sign-in, captcha, OTP,
