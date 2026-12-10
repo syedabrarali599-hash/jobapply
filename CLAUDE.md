@@ -149,7 +149,8 @@ Two kinds of approved job:
   (writes decision `applied`). Never ask for or store Abrar's passwords, and don't create
   accounts for him.
   **Night run** (local Mac task `night-login-applications`, 12:30 am IST): fills and submits
-  approved browser jobs in Abrar's Chrome with Claude in Chrome, then marks them `applied`. His
+  approved browser jobs in Abrar's **Dia** browser (the Claude extension runs there; tools are
+  named `mcp__claude-in-chrome__*`), then marks them `applied`. His
   Approve is the go-ahead: don't ask him again before Submit. Stop only for sign-in, captcha, OTP,
   assessment, fees or a question `answers.yaml` doesn't cover. Everything else (decisions, no-login submits, search, prepare, publish) stays in
   the 7:45 am cloud run.
