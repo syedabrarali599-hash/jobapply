@@ -24,7 +24,9 @@ target_roles:                  # any of these titles (or close variants) count a
 
 seniority:
   ideal: [mid-level, "II", "2-5 years", "3-5 years", "3+ years"]
-  stretch: ["Senior", postings asking 6-7 years]   # still apply; seniority_fit loses some points
+  # Abrar has 3 yrs but works at a 5-6 yr level: postings asking up to 5 yrs (incl. "5-8 years")
+  # count as a full seniority match; 6-7 yrs lose a few points; nothing is cut for "being short".
+  stretch: ["Senior", postings whose minimum is 6-7 years]
   max_years_asked: 7            # skip only if the posting's minimum is above 7 years (e.g. "8+ years")
   skip: [Lead, Principal, Staff, Director, Manager, intern, fresher, "8+ years"]
 

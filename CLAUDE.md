@@ -51,7 +51,9 @@ Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (p
    - role_fit 30: title and core work match a target role
    - skills_and_domain 25: dashboards/data-heavy, enterprise/B2B, admin/internal tools,
      design systems/tokens, Figma, Framer, AI-assisted design
-   - seniority_fit 15: 2–5 yrs ideal (15); 6–7 yrs stretch (about 8, still apply); above 7 skip
+   - seniority_fit 15, judged by the posting's MINIMUM years: up to 5 yrs (incl. "5-8 yrs") = 15;
+     6–7 yrs = 11; above 7 skip. Abrar has 3 yrs but works at a 5–6 yr level: never call him
+     "short" on years or cut role/skills points for it. A 5–8 yr role with good fit gets shortlisted.
    - location_fit 10, pay_fit 10, company_and_freshness 10 (posted < 30 days scores high)
    Write a one-line reason in notes. ≥ 70 → `shortlisted`. Keep the best 5–10 per day.
 4. **Prepare** each shortlisted job in `applications/<id>/`:
