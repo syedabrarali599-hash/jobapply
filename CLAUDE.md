@@ -11,6 +11,8 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `profile/profile.yaml` | Target roles, location, pay range, exclusions, scoring weights. |
 | `profile/answers.yaml` | Standard form answers (CTC, notice, relocation...). |
 | `profile/ai_usage.md` | Real examples of how Abrar uses AI (Claude, ChatGPT, Figma AI). Use for any AI question on a form. |
+| `profile/about_me.md` | First-person bios (long/short/one line), personal details, interests for profile fields. |
+| `profile/projects.md` | Every project incl. ones not on the resume, with what is safe to claim. Lower trust than resume.yaml; for forms, cover letters, interviews. |
 | `data/jobs.csv` | Every job ever found, one row each, with score and status. Never delete rows. |
 | `applications/<id>/` | One folder per shortlisted job (see below). |
 | `scripts/render.js` | `node scripts/render.js resume\|cover <in.yaml> <out.pdf>` |
