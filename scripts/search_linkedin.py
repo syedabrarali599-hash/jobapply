@@ -4,8 +4,9 @@
   python3 scripts/search_linkedin.py search [--days 14] [--pages 3] > out/linkedin.json
   python3 scripts/search_linkedin.py detail <job_id>          # prints the description text
 
-Search uses the keywords below, Hyderabad, full-time only. Titles that are clearly too senior
-or junior (see SKIP) are dropped; everything else is kept for scoring.
+Search uses the keywords below, full-time only, in two areas: Hyderabad (any work mode) and
+India remote-only (catches remote roles listed under other cities). Titles that are clearly too
+senior or junior (see SKIP) are dropped; everything else is kept for scoring.
 """
 import html, json, re, subprocess, sys, time, urllib.parse
 
@@ -14,7 +15,10 @@ KEYWORDS = [
     "Design Systems Designer", "User Interface Designer", "Enterprise UX Designer",
     "Product Designer II", "Framer Designer", "UX Engineer", "Web Designer Figma",
 ]
-LOCATION = "Hyderabad, Telangana, India"
+AREAS = [  # (label, location, extra filters)
+    ("hyderabad", "Hyderabad, Telangana, India", {}),
+    ("remote-india", "India", {"f_WT": "2"}),  # f_WT=2: remote only
+]
 SKIP = re.compile(r"\b(lead|principal|staff|director|head|manager|intern(ship)?|trainee|fresher|vp)\b", re.I)
 ROLE = re.compile(r"\b(ux|ui|user experience|user interface|product design(er)?|design systems?|interaction|web designer|framer|experience designer)\b", re.I)
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
@@ -35,10 +39,11 @@ def clean(s):
 
 def search(days=14, pages=3):
     jobs = {}
-    for kw in KEYWORDS:
+    for area, location, extra in AREAS:
+      for kw in KEYWORDS:
         for p in range(pages):
-            q = urllib.parse.urlencode({"keywords": kw, "location": LOCATION, "f_TPR": f"r{days*86400}",
-                                        "f_JT": "F", "start": p * 10})
+            q = urllib.parse.urlencode({"keywords": kw, "location": location, "f_TPR": f"r{days*86400}",
+                                        "f_JT": "F", "start": p * 10, **extra})
             body = get(f"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?{q}")
             cards = body.split("<li>")[1:]
             if not cards:
@@ -59,6 +64,7 @@ def search(days=14, pages=3):
                     "posted": m(r'datetime="(.*?)"'),
                     "url": f"https://www.linkedin.com/jobs/view/{jid}",
                     "keyword": kw,
+                    "area": area,
                 }
             time.sleep(1.5)
     return list(jobs.values())

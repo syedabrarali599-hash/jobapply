@@ -24,8 +24,9 @@ target_roles:                  # any of these titles (or close variants) count a
 
 seniority:
   ideal: [mid-level, "II", "2-5 years", "3-5 years", "3+ years"]
-  stretch: ["Senior" when the posting asks for 4-5 years or less]
-  skip: [Lead, Principal, Staff, Director, Manager, intern, fresher, "6+ years"]
+  stretch: ["Senior", postings asking 6-7 years]   # still apply; seniority_fit loses some points
+  max_years_asked: 7            # skip only if the posting's minimum is above 7 years (e.g. "8+ years")
+  skip: [Lead, Principal, Staff, Director, Manager, intern, fresher, "8+ years"]
 
 location:
   city: Hyderabad
@@ -34,10 +35,14 @@ location:
 
 job_type: full-time only        # no internships, contracts or freelance
 
+freshness:
+  max_posting_age_days: 45      # skip postings older than 45 days (when the date is known)
+  linkedin_search_days: 3       # daily LinkedIn search window; also searches India remote-only
+
 compensation_lpa:
   target_min: 8
   target_max: 12
-  floor: 7                      # skip postings that clearly pay below this
+  floor: 6.5                    # skip postings that clearly pay below 6.5 LPA; 6.5 and up is fine
 
 exclude_companies:
   - Enspirit

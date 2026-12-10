@@ -14,7 +14,7 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `data/jobs.csv` | Every job ever found, one row each, with score and status. Never delete rows. |
 | `applications/<id>/` | One folder per shortlisted job (see below). |
 | `scripts/render.js` | `node scripts/render.js resume\|cover <in.yaml> <out.pdf>` |
-| `scripts/search_linkedin.py` | LinkedIn public listings: `search --days 14 --pages 3`, `detail <id>` |
+| `scripts/search_linkedin.py` | LinkedIn public listings: `search --days 3 --pages 3` (Hyderabad + India remote-only), `detail <id>` |
 | `scripts/fetch_page.js` | Visible text of any job page: `node scripts/fetch_page.js <url>` |
 | `scripts/tailor.py`, `scripts/build_review.py` | Tailored resume; review page |
 | `scripts/form_fields.js` | List an application form's fields: `node scripts/form_fields.js <url> "apply now"` |
@@ -44,13 +44,14 @@ Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (p
    APIs (e.g. Naukri's) from here; search those in Abrar's logged-in browser instead.
 2. **Verify.** Open each posting. Record location, work mode, years, salary, date.
    Mark `closed` if it's gone, `skipped` if it fails a hard filter:
-   not Hyderabad/remote-India · not full-time · Lead/Principal/Staff/Manager or 6+ yrs ·
-   pay clearly below 7 LPA · excluded company (Enspirit/Enterpi).
+   not Hyderabad/remote-India · not full-time · Lead/Principal/Staff/Manager · minimum years
+   asked above 7 (e.g. "8+ yrs"; "5-8 yrs" is fine) · pay clearly below 6.5 LPA · posted more
+   than 45 days ago · excluded company (Enspirit/Enterpi).
 3. **Score** (0–100, weights in `profile.yaml`):
    - role_fit 30: title and core work match a target role
    - skills_and_domain 25: dashboards/data-heavy, enterprise/B2B, admin/internal tools,
      design systems/tokens, Figma, Framer, AI-assisted design
-   - seniority_fit 15: 2–5 yrs ideal; 4–5 yrs stretch (lose points); 6+ skip
+   - seniority_fit 15: 2–5 yrs ideal (15); 6–7 yrs stretch (about 8, still apply); above 7 skip
    - location_fit 10, pay_fit 10, company_and_freshness 10 (posted < 30 days scores high)
    Write a one-line reason in notes. ≥ 70 → `shortlisted`. Keep the best 5–10 per day.
 4. **Prepare** each shortlisted job in `applications/<id>/`:
@@ -110,8 +111,9 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
    Write them into `data/jobs.csv`: `approved` → status `approved`, `applied` → `applied`
    (log the date in job.md), `skipped` → `skipped`,
    `prepare` → prepare that job in step 5. Apply any `note` to that job's files.
-3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3`, plus web search for the
-   target titles + Hyderabad on company career pages / Greenhouse / Lever / Ashby / Workable.
+3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3` (searches Hyderabad and
+   India remote-only), plus web search for the target titles + Hyderabad and + "remote India" on
+   company career pages / Greenhouse / Lever / Ashby / Workable. Skip postings older than 45 days.
    Skip anything already in `data/jobs.csv` (same company + similar title).
 4. **Submit** approved auto jobs (see "Submitting approved jobs").
 5. **Verify, score, prepare** as in "Daily run" above (plus a `submit_plan.json` for no-login forms): only live postings, score ≥ 70, at most 10
