@@ -14,8 +14,9 @@ Date of birth is kept only on this Mac, in `profile/private.yaml` (gitignored, s
 - Current: UI/UX Designer at Enspirit (formerly Enterpi), Hyderabad
 
 ## Education
-- B.Tech (Bachelor of Technology), Mechanical Engineering, MLR Institute of Technology, Hyderabad, 2020-2023.
-  It is B.Tech, not B.E., and not MLRITM (MLR Institute of Technology and Management), a different college.
+- B.Tech (Bachelor of Technology), Mechanical Engineering, MLR Institute of Technology and Management
+  (MLRITM), Dundigal, Hyderabad, 2020-2023. B.Tech, not B.E.; MLRITM, not "MLR Institute of Technology"
+  (a different college). Portal dropdowns: pick MLRITM / "MLR Institute of Technology and Management".
 - Diploma (Polytechnic) in Mechanical Engineering, St. Mary's College, Patancheru (Naukri lists
   "St. Marys College of Engineering & Technology", 2017-2020)
 

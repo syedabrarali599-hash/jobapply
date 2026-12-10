@@ -25,12 +25,15 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 ## Basics
 
 - Current: UI/UX Designer, Enspirit (formerly Enterpi), Hyderabad, Nov 2023 - present (3 yrs)
-- Education: B.Tech (Bachelor of Technology) Mechanical Engineering, MLR Institute of Technology, Hyderabad, 2020-2023 (B.Tech, not B.E.)
+- Education: B.Tech (Bachelor of Technology) Mechanical Engineering, MLR Institute of Technology and Management (MLRITM), Dundigal, Hyderabad, 2020-2023 (B.Tech, not B.E.; MLRITM, not MLR Institute of Technology)
 - Location: Hyderabad; preferred: Hyderabad + Remote (India)
 - Current CTC 4.2 LPA; expected 8-12 LPA (10 if one number); notice 15-20 days
 - Portfolio: https://syedabrar.framer.website · Dribbble: https://dribbble.com/designerabrar
 - Resume to upload: `out/general/Syed_Abrar_Ali_Resume.pdf` (1 page, generic; rebuild with
   `python3 scripts/tailor.py out/general/tailoring.yaml` if the master resume changes)
+- Profile photo: `out/photo/Profile_Picture.jpg` (1000px square, gitignored; source
+  `~/Downloads/Images/Profile Picture.png`). On: Instahyre, foundit, Wellfound, Cutshort. Naukri keeps
+  an older photo (its cropper wouldn't save); Indeed has none (its picker needs the Mac file dialog).
 - Desired roles: Product Designer, UI/UX Designer, UX Designer, UI Designer, Design Systems Designer
 
 ## Privacy state (set 2026-12-10; the night run keeps it this way)

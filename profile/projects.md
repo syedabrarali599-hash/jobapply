@@ -60,8 +60,8 @@ to Abrar. Tenet: his UX/IA work is in `ai_usage.md`; use only that.
 - Baseline: the notes say not to claim it generates code; Abrar's own account (`ai_usage.md`) says
   Claude builds working front ends from it. Use `ai_usage.md`.
 - Gender: notes said "not specified"; Abrar confirmed Male.
-- College: the notes said "B.E., MLR Institute of Technology and Management (MLRITM)". Abrar confirmed
-  (2026-12-10): **B.Tech in Mechanical Engineering, MLR Institute of Technology**, Hyderabad.
+- College: confirmed 2026-12-10: **B.Tech in Mechanical Engineering, MLR Institute of Technology and
+  Management (MLRITM)**, Dundigal, Hyderabad. Not B.E., and not "MLR Institute of Technology".
 
 ## Tools seen across the work
 Figma, FigJam, Miro, Framer, MUI, Claude, Photoshop, Illustrator, Lottie, Spline (all on the resume),
