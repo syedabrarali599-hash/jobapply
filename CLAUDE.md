@@ -161,7 +161,7 @@ Two kinds of approved job:
   Copy steps (a prompt for Claude in Chrome that stops before Submit) and a Submitted button
   (writes decision `applied`). Never ask for or store Abrar's passwords, and don't create
   accounts for him.
-  **Night run** (local Mac task `night-login-applications`, 12:30 am IST): searches Naukri, Indeed,
+  **Night run** (local Mac task `night-login-applications`: fires every 30 min 11 pm-7 am IST, runs once a night via `scripts/night_gate.sh`, so it starts soon after the laptop is opened): searches Naukri, Indeed,
   foundit, Instahyre, Wellfound and Cutshort in Dia and adds new jobs as `unverified`
   (source `night:<site>`) for the morning run to score. It also refreshes his profile on those six
   portals (never LinkedIn) with one tiny truthful edit, after checking Enspirit/Enterpi are still
