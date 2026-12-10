@@ -116,6 +116,10 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
 3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3` (searches Hyderabad and
    India remote-only), plus web search for the target titles + Hyderabad and + "remote India" on
    company career pages / Greenhouse / Lever / Ashby / Workable. Skip postings older than 45 days.
+   Also take every `unverified` row with source `night:<site>`: the 12:30 am night run found it on
+   Naukri, Indeed, foundit, Instahyre, Wellfound or Cutshort in Abrar's browser. Verify, score and
+   prepare those like any other job (open the posting; if the cloud can't open it, score it from
+   the notes and mark it a browser job in `why`).
    Skip anything already in `data/jobs.csv` (same company + similar title).
 4. **Submit** approved auto jobs (see "Submitting approved jobs").
 5. **Verify, score, prepare** as in "Daily run" above (plus a `submit_plan.json` for no-login forms): only live postings, score ≥ 70, at most 10
@@ -152,7 +156,9 @@ Two kinds of approved job:
   Copy steps (a prompt for Claude in Chrome that stops before Submit) and a Submitted button
   (writes decision `applied`). Never ask for or store Abrar's passwords, and don't create
   accounts for him.
-  **Night run** (local Mac task `night-login-applications`, 12:30 am IST): fills and submits
+  **Night run** (local Mac task `night-login-applications`, 12:30 am IST): searches Naukri, Indeed,
+  foundit, Instahyre, Wellfound and Cutshort in Dia and adds new jobs as `unverified`
+  (source `night:<site>`) for the morning run to score. It also fills and submits
   approved browser jobs in Abrar's **Dia** browser (the Claude extension runs there; tools are
   named `mcp__claude-in-chrome__*`), then marks them `applied`. His
   Approve is the go-ahead: don't ask him again before Submit. Stop only for sign-in, captcha, OTP,
