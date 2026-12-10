@@ -14,8 +14,10 @@ Date of birth is kept only on this Mac, in `profile/private.yaml` (gitignored, s
 - Current: UI/UX Designer at Enspirit (formerly Enterpi), Hyderabad
 
 ## Education
-- B.E. Mechanical Engineering, 2020-2023 (exact college name: see the note in `projects.md`)
-- Diploma in Mechanical Engineering, completed 2019
+- B.Tech (Bachelor of Technology), Mechanical Engineering, MLR Institute of Technology, Hyderabad, 2020-2023.
+  It is B.Tech, not B.E., and not MLRITM (MLR Institute of Technology and Management), a different college.
+- Diploma (Polytechnic) in Mechanical Engineering, St. Mary's College, Patancheru (Naukri lists
+  "St. Marys College of Engineering & Technology", 2017-2020)
 
 ## Long bio (About me)
 I'm Syed Abrar Ali, a UI/UX and Product Designer based in Hyderabad, India. I enjoy turning

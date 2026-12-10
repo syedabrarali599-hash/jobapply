@@ -59,10 +59,9 @@ to Abrar. Tenet: his UX/IA work is in `ai_usage.md`; use only that.
 ## Points that disagree with other files (other files win)
 - Baseline: the notes say not to claim it generates code; Abrar's own account (`ai_usage.md`) says
   Claude builds working front ends from it. Use `ai_usage.md`.
-- Gender: notes say "not specified"; `answers.yaml` says Male.
-- College: notes say "MLR Institute of Technology **and Management** (MLRITM), Dundigal"; the resume
-  says "MLR Institute of Technology". Those are two different colleges, so **ASK** before the next form
-  that needs the exact name.
+- Gender: notes said "not specified"; Abrar confirmed Male.
+- College: the notes said "B.E., MLR Institute of Technology and Management (MLRITM)". Abrar confirmed
+  (2026-12-10): **B.Tech in Mechanical Engineering, MLR Institute of Technology**, Hyderabad.
 
 ## Tools seen across the work
 Figma, FigJam, Miro, Framer, MUI, Claude, Photoshop, Illustrator, Lottie, Spline (all on the resume),

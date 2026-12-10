@@ -99,6 +99,9 @@ Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (p
 - Never pay fees, never accept terms beyond a normal application, never share passwords.
 - Stop and ask on captchas, OTPs, assessments, or questions not covered by `answers.yaml`.
 - Pace applications like a person (a few minutes apart); don't bulk-apply on LinkedIn.
+- Write every free-text answer, bio and cover letter as Abrar writing it himself: first person ("I", "my"),
+  plain and natural, like a person typing, not polished AI prose (no buzzwords, no "I'm passionate about
+  leveraging", no em-dash flourishes). Keep it short and specific.
 - Expected CTC on forms: 10 LPA if one number is required; "8–12 LPA" where free text is allowed.
 
 ## Commit after every run

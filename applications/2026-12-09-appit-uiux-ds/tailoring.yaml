@@ -10,6 +10,7 @@ project_order: [bmi, nike, encore, website]
 project_bullet_order:
   bmi: [0, 1, 2]
   nike: [1, 2, 0]
+  website: [0]
 skills_order:
   Systems: [Design Systems, Design Tokens, Figma Variables, Component Libraries, Light/Dark Theming, MUI]
   Design: [UI/UX Design, UI Design, Visual Design, Responsive Design, Prototyping, Wireframing, Usability Testing]

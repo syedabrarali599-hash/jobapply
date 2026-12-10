@@ -11,14 +11,14 @@ willing_to_relocate: "Yes"
 work_authorization_india: "Yes"
 requires_sponsorship: "No"
 employment_type: Full-time
-gender: Male
+gender: Male                    # confirmed 2026-12-10
 total_experience_years: 3
 relevant_experience_years: 3
 current_location: Hyderabad, Telangana, India
 currently_employed: "Yes"
 current_employer: Enspirit (formerly Enterpi)
-highest_education: B.E. Mechanical Engineering, MLR Institute of Technology, 2023   # college name unconfirmed, see projects.md
-other_education: Diploma in Mechanical Engineering, 2019
+highest_education: B.Tech Mechanical Engineering, MLR Institute of Technology, Hyderabad, 2020-2023   # B.Tech, not B.E. (confirmed 2026-12-10)
+other_education: Diploma (Polytechnic) in Mechanical Engineering, St. Mary's College, Patancheru (2017-2020 per Naukri)
 preferred_name: Abrar
 # Bios: profile/about_me.md · project details: profile/projects.md
 ai_tools_used: Claude, ChatGPT, Figma AI   # examples: profile/ai_usage.md

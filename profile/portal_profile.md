@@ -25,7 +25,7 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 ## Basics
 
 - Current: UI/UX Designer, Enspirit (formerly Enterpi), Hyderabad, Nov 2023 - present (3 yrs)
-- Education: B.E. Mechanical Engineering, MLR Institute of Technology, Hyderabad, 2020-2023
+- Education: B.Tech (Bachelor of Technology) Mechanical Engineering, MLR Institute of Technology, Hyderabad, 2020-2023 (B.Tech, not B.E.)
 - Location: Hyderabad; preferred: Hyderabad + Remote (India)
 - Current CTC 4.2 LPA; expected 8-12 LPA (10 if one number); notice 15-20 days
 - Portfolio: https://syedabrar.framer.website · Dribbble: https://dribbble.com/designerabrar
