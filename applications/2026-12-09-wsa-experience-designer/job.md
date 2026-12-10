@@ -25,3 +25,4 @@
 ## Application log
 - 2026-12-09: approved by Abrar on the review page
 - 2026-12-10: auto-submit ran (Teamtailor). Dry run filled all 12 fields; on --submit no confirmation text appeared and the form reloaded empty at /applications/new (exit 2, see submit_result.txt, form_result.png). Status left `approved`; NOT retried to avoid a duplicate. Check for a WSA confirmation email; if none, apply in the browser.
+- 2026-12-10: no confirmation email, so the auto-submit didn't go through. Plan renamed to submit_plan.unconfirmed.json so no run retries it; applying in Abrar's Chrome instead (he clicks Submit).
