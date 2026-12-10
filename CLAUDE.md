@@ -89,7 +89,8 @@ Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (p
 
 ## Applying rules
 
-- Never submit without Abrar's explicit approval for that specific job.
+- Never submit without Abrar's explicit approval for that specific job. His Approve on the review
+  page is that approval: after it, fill and submit the job yourself without asking again.
 - Never pay fees, never accept terms beyond a normal application, never share passwords.
 - Stop and ask on captchas, OTPs, assessments, or questions not covered by `answers.yaml`.
 - Pace applications like a person (a few minutes apart); don't bulk-apply on LinkedIn.
@@ -139,6 +140,7 @@ Two kinds of approved job:
   left (put the note into the ASK field first): `node scripts/submit_form.js <plan> --submit`,
   a few minutes apart. Exit 0 = confirmed: status `applied`, write the date and
   `submit_result.txt` summary into job.md, and `db_write` decision `applied` for it.
+  Teamtailor may show no thank-you page: exit 2 there can still be a real application (WSA was).
   Exit 1 (captcha, missing field) or 2 (no confirmation): leave it `approved`, mention it
   in the final reply, never retry blindly (a second submit can duplicate the application).
 - **Browser** (needs an account: LinkedIn Easy Apply, Naukri, Workday, amazon.jobs...). These
@@ -146,9 +148,10 @@ Two kinds of approved job:
   Copy steps (a prompt for Claude in Chrome that stops before Submit) and a Submitted button
   (writes decision `applied`). Never ask for or store Abrar's passwords, and don't create
   accounts for him.
-  **Night run** (local Mac task `night-login-applications`, 12:30 am IST): fills approved browser
-  jobs in Abrar's Chrome with Claude in Chrome, asks him before each final Submit, then marks
-  them `applied`. Everything else (decisions, no-login submits, search, prepare, publish) stays in
+  **Night run** (local Mac task `night-login-applications`, 12:30 am IST): fills and submits
+  approved browser jobs in Abrar's Chrome with Claude in Chrome, then marks them `applied`. His
+  Approve is the go-ahead: don't ask him again before Submit. Stop only for sign-in, captcha, OTP,
+  assessment, fees or a question `answers.yaml` doesn't cover. Everything else (decisions, no-login submits, search, prepare, publish) stays in
   the 7:45 am cloud run.
 
 Prefer auto jobs: when two jobs score close, keep the auto one, and say in `why` when a job

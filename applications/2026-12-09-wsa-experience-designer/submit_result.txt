@@ -1,12 +1,15 @@
-2026-12-10T02:16:35.553Z
+2026-12-10T11:01:22.404Z
 UNCONFIRMED
 https://careersapac.wsa.com/jobs/8779311-experience-designer/applications/new
+POSTs: 201 https://teamtailor-production.s3.eu-west-1.amazonaws.com/ | 200 https://careersapac.wsa.com/applications | 200 https://careersapac.wsa.com/pageview | 204 https://www.google-analytics.com/g/collect?v=2&tid=G-L2W8FYXPG2&gtm=45je6c81v9113005089za200zb9169494280zd9169494280xf1&_p=1796900463753&gcs=G100&gcd=13q3q3q3q5l1&npa=1&dma_cps=-&dma=0&_eu=AEAAAGA&ae=a&are=1&cid=565831057.1796900464&frm=0&pscdl=denied&rcb=12&sr=1280x1800&uaa=arm&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=macOS&uapv=27.2.1&uaw=0&ul=en-us&gaf=2&_s=3&tag_exp=115938466~115938469~120213116~120385422~121049589~124706729~124706737&sid=1796900464&sct=1&seg=0&dl=https%3A%2F%2Fcareersapac.wsa.com%2Fjobs%2F8779311-experience-designer%2Fapplications%2Fnew&dt=Experience%20Designer%20-%20WSA%20APAC&en=scroll&epn.percent_scrolled=90&_et=2324&tfd=13036
 
 Skip to main content
+Experience Designer - WSA APAC
 JOB AD
 Share page
 MARKETING · HYDERABAD, INDIA
 Experience Designer
+You already applied for this job.
 Are you based in Hyderabad/willing to relocate to Hyderabad?*
 Required
 Yes

@@ -53,7 +53,16 @@ const { chromium } = require('playwright');
       await el.fill(String(f.fill));
     } else if ('check' in f) await el.check({ force: true });
     else if ('select' in f) await el.selectOption({ label: f.select });
-    else if ('file' in f) await el.setInputFiles(path.resolve(dir, f.file));
+    else if ('file' in f) {
+      await el.setInputFiles(path.resolve(dir, f.file));
+      // Dropzone forms (Teamtailor) upload first and store the url in a hidden field: wait for it.
+      for (let i = 0; i < 30; i++) {
+        await page.waitForLoadState('networkidle').catch(() => {});
+        const pending = await page.evaluate(() => !!document.querySelector('.dz-preview.dz-processing:not(.dz-success)'));
+        if (!pending) break;
+        await page.waitForTimeout(500);
+      }
+    }
     else if ('click' in f) await el.click();
     await page.waitForTimeout(f.file ? 2500 : f.click ? 700 : 150);
   }
@@ -67,7 +76,7 @@ const { chromium } = require('playwright');
   await page.waitForTimeout(8000);
   const text = (await page.evaluate(() => document.body.innerText)).replace(/\s+\n/g, '\n');
   await page.screenshot({ path: path.join(dir, 'form_result.png'), fullPage: true });
-  const ok = new RegExp(plan.success || 'thank you|received|submitted', 'i').test(text);
+  const ok = new RegExp((plan.success ? plan.success + '|' : '') + 'thank you|received|submitted|already applied', 'i').test(text);
   fs.writeFileSync(path.join(dir, 'submit_result.txt'), `${new Date().toISOString()}\n${ok ? 'CONFIRMED' : 'UNCONFIRMED'}\n${page.url()}\n\n${text.slice(0, 3000)}\n`);
   console.log(ok ? 'SUBMITTED: confirmation found' : 'SUBMITTED? no confirmation text found, check form_result.png');
   await browser.close();
