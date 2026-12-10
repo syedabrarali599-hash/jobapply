@@ -41,7 +41,7 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 | Site | How Enspirit/Enterpi are kept out | Visibility |
 |---|---|---|
 | Naukri | Blocked companies: Enspirit Technology Services Hyderabad, EnterPi | "Immediately looking for a job" (hidden from blocked companies only) |
-| foundit | Blocked: Enspirit Technology Services Pvt Ltd, Enterpi Software Solutions Pvt Ltd | Visible to other recruiters |
+| foundit | Blocked: Enspirit Technology Services Pvt Ltd, Enterpi Software Solutions Pvt Ltd | Visible to other recruiters (mobile verified by Abrar 2026-12-10) |
 | Instahyre | Blocked: EnterPi (Enspirit not in their list) | "Allow all except blocked" |
 | Indeed | No block list | "Employers can't find you" (hidden) |
 | Wellfound | Current company Enspirit: Wellfound never shows it that he's looking | "Open to offers" |
