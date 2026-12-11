@@ -30,3 +30,4 @@
 - 2026-12-09: prepared
 - 2026-12-09: approved by Abrar on the review page
 - 2026-12-10: auto-submit not attempted: appitsoftware.com returned HTTP 502 (form never loaded, nothing sent). Retry next run.
+- 2026-12-11: auto-submit sent, but the page stayed on "Submitting..." with no confirmation (exit 2). Possibly received; not retried to avoid a duplicate. Check email for an APPIT acknowledgement.

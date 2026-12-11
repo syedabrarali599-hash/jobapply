@@ -1,0 +1,17 @@
+headline: UI/UX Designer | Figma & Design Systems
+summary: >-
+  UI/UX Designer with 3 years of experience designing web and mobile products, enterprise dashboards
+  and admin platforms for clients including Nike and BMI. Works in Figma with auto layout, components,
+  variants and Figma Variables, inside existing design systems and component libraries. Prepares
+  developer-ready handoff and works with developers so components ship as designed. Presents designs to
+  stakeholders and iterates on their feedback.
+experience_bullet_order: [2, 0, 3, 1]
+project_order: [bmi, nike, encore, website]
+project_bullet_order:
+  bmi: [0, 1, 2]
+  nike: [2, 1, 0]
+  website: [0]
+skills_order:
+  Tools: [Figma (Variables, Auto Layout, Components), FigJam, Miro, Framer, Spline, Photoshop, Illustrator, Lottie]
+  Systems: [Component Libraries, Design Systems, Figma Variables, Design Tokens, Light/Dark Theming, MUI]
+  Design: [UI/UX Design, UI Design, User Flows, Prototyping, Responsive Design, Mobile-First Design, Wireframing, Usability Testing]

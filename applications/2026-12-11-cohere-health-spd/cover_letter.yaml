@@ -1,0 +1,7 @@
+company: Cohere Health
+role: Sr Product Designer
+paragraphs:
+- I'm applying for the Sr Product Designer role in Hyderabad. Your posting talks about complex enterprise workflows, an established design system and designers who actually use AI tools in their work. Those three things describe most of what I've done over the last three years at Enspirit.
+- For BMI I built a design system that joined their Tonic design language with an MUI codebase that was already half built. I pulled Tonic's colors into semantic tokens, mapped them to MUI's palette and checked them in light and dark themes on their royalty dashboard, where I also sorted dense earnings data into overview metrics and detail views.
+- For Nike's Equipment Builder I designed the admin platform where teams manage leagues, glove types, materials and releases, and the athlete flow built on top of it. Testing with real athletes led to a step-by-step redesign that took completion time from over six minutes to about two.
+- I use Claude every day. I built Baseline, a design system where Claude puts together working screens from our own tokens and components, so what gets built stays in line with the system. I'd like to bring that to a team working on prior authorization, where clearer screens save clinicians real time. My work is at syedabrar.framer.website.

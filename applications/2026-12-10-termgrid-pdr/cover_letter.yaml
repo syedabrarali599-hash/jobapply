@@ -1,0 +1,7 @@
+company: Termgrid
+role: Product Designer - Remote
+paragraphs:
+- I'm applying for the remote Product Designer role. Turning dense financial data into tables and dashboards that still work with messy real inputs is the kind of problem I like most, and working in Figma and Claude with shared components is already how I work.
+- At Enspirit I designed BMI's royalty analytics dashboard. The data was dense, earnings broken down to track level, so I structured it into a clear set of overview metrics with detail views underneath. I also built the design system behind it, mapping BMI's colors into semantic tokens on their MUI codebase and checking them in light and dark themes.
+- On the AI side, I built Baseline, a design system where Claude builds working screens from our own tokens and components. On a travel platform project I gave Claude our Figma screens and turned them into a single design document that developers built from directly. I still make the design calls; the AI helps me move faster and check more options.
+- I'd enjoy being the second designer and owning one product area end to end. My case studies are at syedabrar.framer.website.

@@ -1,0 +1,26 @@
+id: 2026-12-11-customertimes-uud
+company: Customertimes
+title: UI/UX Designer (Middle)
+location: Remote (India)
+mode: 'Remote (LinkedIn remote filter; posting says Location: India)'
+posted: '2026-12-09'
+url: https://www.linkedin.com/jobs/view/4499386114
+platform: LinkedIn -> company site (browser job)
+experience: 3+ years
+salary: Not listed
+score: 86
+breakdown:
+  role_fit: 28
+  skills_and_domain: 21
+  seniority_fit: 15
+  location_fit: 10
+  pay_fit: 5
+  company_and_freshness: 7
+fit:
+- 'Posting: strong Figma (auto layout, components, variants, variables) -> Figma Variables, modular components, token mapping across products.'
+- 'Posting: work within a design system and suggest new patterns -> BMI hybrid Tonic + MUI system, validated in light and dark themes.'
+- 'Posting: handoff with states, edge cases, review built UI -> components shipped as designed with developers on Nike and BMI.'
+gaps:
+- WCAG basics are asked; accessibility is not on your resume, so it is left out.
+- 'Consulting company (Salesforce/SAP partner): projects vary by client.'
+why: Figma variables + design system work · 3+ yrs · remote India · browser

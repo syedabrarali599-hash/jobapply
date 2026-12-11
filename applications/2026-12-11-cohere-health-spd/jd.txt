@@ -1,0 +1,152 @@
+URL: https://job-boards.greenhouse.io/coherehealth/jobs/7726958003
+HTTP: 200
+---
+Back to jobs
+Sr Product Designer
+Hyderabad, Telangana, India
+Apply
+
+Opportunity Overview
+
+We are seeking an exceptional  Sr Product Designer to join our stellar design team. The ideal candidate for this role is an experienced digital product designer who excels in highly collaborative environments, is proficient in modern design tools (we're a Figma-first organization), and consistently delivers high-quality experiences in complex problem spaces. You enjoy taking ownership of ambiguous and challenging problems, shaping them into thoughtful and intuitive experiences that make a meaningful difference for users.
+
+In this role, you will design end-to-end experiences that help healthcare professionals navigate complex workflows with confidence and efficiency. You'll partner closely with product managers, engineers, researchers, data teams, and operations to transform customer needs into elegant, scalable solutions that deliver measurable impact.
+
+We are also looking for designers who embrace AI as part of their craft. You use AI-powered tools to accelerate research, explore concepts, create prototypes, improve workflows, and strengthen collaboration with engineering. You're curious about emerging capabilities and continuously adapt your design practice as new tools become available.
+
+Most importantly, people who succeed here are empathetic teammates who are candid, kind, and caring—and embody our core values and principles. We believe that diverse and inclusive teams produce the most impactful work. Cohere is deeply committed to creating a supportive and growth-oriented environment that works for everyone.
+
+What you will do
+
+Lead end-to-end design for complex product areas—from framing problems through polished delivery and iteration
+Create user flows, wireframes, high-fidelity designs, and interactive prototypes that communicate ideas and validate solutions
+Partner closely with product managers, engineers, researchers, data teams, and operations throughout discovery, delivery, and iteration
+Design intuitive, accessible, and visually polished experiences for complex enterprise healthcare workflows
+Contribute to our design system by using shared components, identifying gaps, proposing improvements, and helping maintain consistency across products
+Collaborate with engineers to ensure designs are technically feasible, accessible, and implemented with high quality
+Participate in design critiques, giving and receiving thoughtful feedback that elevates the work across the team
+Use AI tools to accelerate design research, generate concepts, connect Figma designs with front-end implementation where appropriate, and rapidly prototype ideas
+Continuously explore emerging AI capabilities and modern design workflows to improve quality, efficiency, and team velocity
+
+ISMS roles and responsibilities:
+
+Good knowledge of Information practices.
+Assist the manager in all the information security activities implementation and maintenance process.
+Ensuring the  team and imparted with Competence related to Information security
+Responsible for implementation of security policies and procedures and report any issues to the Information Security Manager.
+
+Required Qualifications:
+
+Opportunity Overview
+5+ years of experience in software product design with ownership of end-to-end product experiences
+Experience designing enterprise digital products (healthcare, fintech, analytics, or similarly complex domains is a plus)
+Strong interaction design, visual design, and information architecture skills
+Experience collaborating with cross-functional agile teams (Product, Engineering, Design, Research, QA)
+Experience contributing to or working within an established design system
+Familiarity with frontend technologies (Material Design, React, HTML/CSS, Design Tokens) to collaborate effectively with engineers
+Demonstrated fluency with AI-powered design and development tools (such as Claude Code, Cursor, Figma AI, or similar) to accelerate research, ideation, prototyping, and implementation
+Bachelor’s or Master’s degree in Design, HCI, Human Factors, or equivalent experience
+A portfolio demonstrating strong problem framing, user-centered design process, visual craft, interaction design, and measurable product impact
+Clear, concise English communication skills and the ability to articulate design decisions to designers, engineers, and senior stakeholders (our team is located in the U.S. and Hyderabad)
+Strong conceptual thinking that balances user needs, product strategy, business goals, engineering constraints, and long-term scalability
+Nice-to-haves
+Experience designing for healthcare
+Experience contributing to the evolution of a design syste
+
+Location :
+
+Hyderabad, Telangana (5 Days Work from office )
+
+Interview Process:
+
+Connect with Talent Acquisition 
+Meet with the Hiring Manager
+Portfolio Review with design team
+
+*Subject to change
+
+About Cohere Health:
+
+Cohere Health’s clinical intelligence and operations platform and agentic AI-powered solutions connect health plans’ strategic goals and providers’ needs, optimizing the speed, cost, and quality of care. With an enterprise approach that streamlines payer-provider decision-making across the care continuum–including policy, prior authorization, payment accuracy, and more–the company improves collaboration and reduces burden, resulting in up to 9x ROI and 94% provider satisfaction. 
+
+Cohere Health is recognized on TIME’s World’s Top HealthTech Companies list, the Inc. 5000 list, the Deloitte Technology Fast 500™, and by numerous industry analysts.
+
+We can’t wait to learn more about you and meet you at Cohere Health!
+
+Equal Opportunity Statement: 
+
+Cohere Health is an Equal Opportunity Employer. We are committed to fostering an environment of mutual respect where equal employment opportunities are available to all.  To us, it’s personal.
+
+Create a Job Alert
+
+Interested in building your career at Cohere Health? Get future opportunities sent straight to your email.
+
+Create alert
+Apply for this job
+
+*
+
+indicates a required field
+
+Autofill my application
+or
+
+Autofill imports your profile info into this application.
+
+First Name*
+Last Name*
+Preferred First Name
+Email*
+Phone
+Country*
+Phone*
+Location (City)*
+Locate me
+Resume/CV*
+Attach
+Attach
+Dropbox
+Google Drive
+Enter manually
+Enter manually
+
+Accepted file types: pdf, doc, docx, txt, rtf
+
+Cover Letter
+Attach
+Attach
+Dropbox
+Google Drive
+Enter manually
+Enter manually
+
+Accepted file types: pdf, doc, docx, txt, rtf
+
+How many years of experience in Product Design?*
+How many years of experience in design systems?*
+What is your Current Notice Period? Given an opportunity, how soon can you join us?*
+What is your Current Fixed CTC?*
+What is your Expected Fixed CTC?*
+Select...
+LinkedIn Profile
+Website
+Are you at least 18 years of age? *
+Select...
+How did you hear about us?*
+Select...
+Have you been previously employed at Cohere Health or ZignaAI? *
+Select...
+Do any of your current or former family members work at Cohere Health? *
+Select...
+If you answered "yes" to the above, what is the name of the employee? If you answered "no", please type "N/A."*
+What is your legal mailing address?*
+In which of the following locations do you live?*
+Select...
+I understand that if I receive an offer of employment from Cohere Health, a background check will be performed on my behalf.*
+Select...
+I HAVE READ THE CERTIFICATION ABOVE AND UNDERSTAND AND AGREE TO ITS TERMS. Please type your name and the date.*
+How many years of Experience in designing components and using Figma for enterprise digital products?*
+How Many Years of experience in design system?*
+Submit application
+
+Powered by

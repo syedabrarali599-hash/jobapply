@@ -1,0 +1,27 @@
+status: open
+apply: external site
+Seniority level: Not Applicable
+Employment type: Full-time
+Industries: IT Services and IT Consulting
+---
+Hello, our name is Customertimes, but you can call us CT. We are a global digital engineering, product development, and technology consulting company. Headquartered in New York, we have a team of 1000+ experts working across 65+ countries.
+Location: India
+How you'll make an impact:
+- Design screens, user flows, and interactive prototypes in Figma based on design requirements and user stories;
+- Review requirements with the team and raise questions or gaps before design work starts;
+- Work within the existing design system and component library, and suggest updates when new patterns are needed;
+- Keep Figma files structured and up to date so others can find and reuse the work;
+- Prepare designs for development handoff, covering states, edge cases, responsive layouts, and annotations;
+- Present designs to stakeholders, gather feedback, and revise designs;
+- Answer developer questions during implementation and review the built UI against the designs;
+- Apply usability and WCAG best practices in daily work.
+What makes you a great fit:
+- 3+ years of experience as a UI/UX, Product, or Digital Designer;
+- Strong hands-on Figma skills: auto layout, components and variants, styles and variables, prototyping;
+- Experience designing web and/or mobile applications;
+- Ability to turn written requirements into well-structured screens with little supervision;
+- Experience working with a design system;
+- Understanding of WCAG basics;
+- Good written and spoken English;
+- A portfolio that shows real product work and the reasoning behind it.
+If you're looking to contribute to global projects, grow your skills, shape the way you work, and be part of a connected international community — Customertimes is the place to build your next career chapter. Are you ready to spark the tech with us?

@@ -1,0 +1,146 @@
+URL: https://www.instahyre.com/job-536707-product-designer-remote-at-termgrid-work-from-home/
+HTTP: 200
+---
+SEARCH JOBS
+LOGIN
+SIGNUP
+EMPLOYERS
+Termgrid at a Glance
+Founding year
+2019
+Company size
+10 - 50 employees
+Location
+
+England
+United Kingdom
+
+ Industry
+Computer Software / IT / Internet
+Employee Reviews
+Overall
+4
+Work-Life Balance
+4
+Salary and Benefits
+4
+Company Culture
+4
+Career Growth
+4
+Diversity and Inclusion
+4
+Termgrid on the web
+
+Product Designer - Remote
+at Termgrid
+Work From Home
+2-4 Years
+Apply now
+ Job Description
+
+Function: Design & Creative → Other Design / Creative, UX / Visual Design, Product & Project Management → Product Management
+
+Amplitude
+Claude
+Cursor
+Figma
+Mixpanel
+Pendo
+V0
+
+You will be the second designer at Termgrid. You will own design for one product area end to end and work directly with the Design Lead, product managers, and engineers.
+
+This role is for a designer who cares what happens after launch. We measure design by whether people adopt a feature, finish the task, and come back, and we want someone who is as comfortable reading a funnel as drawing a flow.
+
+What You'll Do:
+
+Own a product area end to end - Take problems from framing through flows, high-fidelity design, engineering handoff, and QA.
+Make complexity clear - Turn dense financial data into tables, comparisons, and dashboards that hold up with real, messy inputs.
+Design AI-powered experiences - Shape assistants, generated summaries, and suggestions people can trust: show where an answer came from, make it easy to review and correct, and design for cases where the AI is unsure or wrong.
+Design for adoption - Improve onboarding, feature discovery, empty states and in-product guidance so new capabilities get found and used.
+Learn from real usage - Agree on success metrics with the product manager before design starts. After launch, read funnels, usage and session data, and test changes through feature flags, beta groups and staged rollouts before they reach everyone.
+Build with the design system - Work in Figma and Claude with shared components, and contribute new patterns when gaps appear.
+Prototype with AI - Use AI tools to explore ideas and build working prototypes, then test them with users and internal teams. Know when an AI-generated idea is wrong, and why.
+Explain your decisions - Write a short, clear rationale that a product manager and an engineer can act on without a call.
+
+What We're Looking For:
+
+2 to 4 years of product design experience, with at least one shipped B2B, SaaS, or data-heavy web product
+A data-driven way of working: you have used product analytics (Pendo, Mixpanel, Amplitude or similar) to find a problem or prove a result
+A portfolio of 2 to 3 case studies that show your reasoning, your own contribution, and what happened after launch (or how you would have measured it), not only final screens
+Strong Figma and Claude skills: components, variants, auto layout and pattern design
+Comfort building working, coded prototypes with AI tools (such as Claude, v0 or Cursor) as part of your design workflow
+Experience working with engineers through build and QA
+ About Termgrid
+
+Termgrid is an end-to-end platform for private capital markets. Our platform supports private equity sponsors, lenders, debt advisors, and legal counsel with more efficient transaction execution and portfolio management. We are on a mission to simplify the private debt capital markets. At Termgrid, we are breaking the mold of how private debt capital markets operate and driving efficiencies for borrowers, lenders, and advisors. Our team brings together experience across private equity, credit, and tech as we build the ideal platform for professionals by professionals.
+
+ Why Explore a Career at Termgrid
+
+We're creating a new platform that is disrupting a $5 trillion problem that has the potential to impact the entire financial industry. Join us to change how private debt is raised, how institutional borrowers interact with their lenders, and how debt is managed. Create the future of private debt capital markets with us.
+
+Posted by
+Termgrid
+Your InstaMatch score
+
+Log in to see your InstaMatch score
+
+Similar jobs
+Data / Business Analyst
+Intellect Design Arena
+Work From Home
+Product Designer
+Meraki Labs
+Work From Home
+Product Management - Intern (Internship)
+NeoDove Technologies
+Bangalore
+UX Designer - AI Native
+Micron Technology
+Work From Home
+Graphic & Motion Designer
+Swazei
+Work From Home
+Junior Graphic Designer
+Brandiet
+Work From Home
+Native AI Product Manager
+Convosight
+Work From Home
+Product Designer - UI / UX
+Foresight Labs
+Bangalore, Delhi
+AI Product Engineer
+DISCO
+Work From Home
+Lead Product Designer
+Cleartrip
+Bangalore
+Related job searches
+Other Design / Creative jobs
+UX / Visual Design jobs
+Amplitude jobs
+Termgrid jobs
+For candidates
+Search Jobs
+Workscape
+Explore jobs
+Jobs by title
+Jobs by skill
+Jobs by company
+Jobs by location
+For employers
+Post Your Jobs
+Academy
+Success Stories
+Resources
+Instahyre
+Careers
+Terms Of Service
+Privacy Policy
+Connect
+Help Center
+Contact Us
+
+© 2026 Instahyre. All rights reserved.

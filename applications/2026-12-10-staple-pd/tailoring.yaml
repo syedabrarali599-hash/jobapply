@@ -1,0 +1,15 @@
+headline: Product Designer | Enterprise Workflows
+summary: >-
+  Product Designer with 3 years of experience turning complex enterprise workflows into clear
+  interfaces: dashboards, admin platforms and two-role products for clients including Nike and BMI.
+  Takes work from requirements and user flows to prototypes, high-fidelity UI and developer handoff,
+  and validates it through usability testing. Builds design systems with design tokens, Figma
+  Variables and component libraries. Uses Claude and Figma AI in day-to-day design work.
+experience_bullet_order: [0, 1, 2, 3]
+project_order: [encore, bmi, nike, website]
+project_bullet_order:
+  bmi: [2, 0, 1]
+  nike: [1, 0, 2]
+  website: [0]
+skills_order:
+  Design: [Product Design, User Flows, Information Architecture, Dashboard Design, Prototyping, Usability Testing, UI/UX Design, Wireframing]

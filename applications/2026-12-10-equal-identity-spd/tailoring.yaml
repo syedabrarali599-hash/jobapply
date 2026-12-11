@@ -1,0 +1,15 @@
+headline: Product Designer | Design Systems
+summary: >-
+  Product Designer with 3 years of experience designing customer-facing mobile and web products,
+  dashboards and admin platforms for clients including Nike and BMI. Owns design end to end and works
+  directly with clients and developers so what ships matches the design. Builds and scales design
+  systems with design tokens, Figma Variables and component libraries. Designed a mobile-first,
+  step-by-step flow that cut completion time from 6+ minutes to ~2 minutes in usability testing.
+experience_bullet_order: [0, 2, 3, 1]
+project_order: [nike, bmi, encore, website]
+project_bullet_order:
+  nike: [1, 0, 2]
+  bmi: [0, 1, 2]
+  website: [0]
+skills_order:
+  Design: [Product Design, Mobile-First Design, UI/UX Design, Visual Design, User Flows, Prototyping, Usability Testing, Interaction Design]
