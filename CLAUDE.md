@@ -16,7 +16,7 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `data/jobs.csv` | Every job ever found, one row each, with score and status. Never delete rows. |
 | `applications/<id>/` | One folder per shortlisted job (see below). |
 | `scripts/render.js` | `node scripts/render.js resume\|cover <in.yaml> <out.pdf>` |
-| `scripts/search_linkedin.py` | LinkedIn public listings: `search --days 3 --pages 3` (Hyderabad + India remote-only), `detail <id>` |
+| `scripts/search_linkedin.py` | LinkedIn public listings: `search --days 3 --pages 3` (Hyderabad only), `detail <id>` |
 | `scripts/fetch_page.js` | Visible text of any job page: `node scripts/fetch_page.js <url>` |
 | `scripts/tailor.py`, `scripts/build_review.py` | Tailored resume; review page |
 | `scripts/form_fields.js` | List an application form's fields: `node scripts/form_fields.js <url> "apply now"` |
@@ -54,7 +54,7 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
    APIs (e.g. Naukri's) from here; search those in Abrar's logged-in browser instead.
 2. **Verify.** Open each posting. Record location, work mode, years, salary, date.
    Mark `closed` if it's gone, `skipped` if it fails a hard filter:
-   not Hyderabad/remote-India · not full-time · Lead/Principal/Staff/Manager · minimum years
+   not in Hyderabad (onsite/hybrid; remote roles are skipped: Abrar wants Hyderabad only) · not full-time · Lead/Principal/Staff/Manager · minimum years
    asked above 7 (e.g. "8+ yrs"; "5-8 yrs" is fine) · pay clearly below 6 LPA · posted more
    than 45 days ago · excluded company (Enspirit/Enterpi).
 3. **Score** (0–100, weights in `profile.yaml`):
@@ -133,8 +133,8 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
    Write them into `data/jobs.csv`: `approved` → status `approved`, `applied` → `applied`
    (log the date in job.md), `skipped` → `skipped`,
    `prepare` → prepare that job in step 5. Apply any `note` to that job's files.
-3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3` (searches Hyderabad and
-   India remote-only), plus web search for the target titles + Hyderabad and + "remote India" on
+3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3` (searches
+   Hyderabad only), plus web search for the target titles + Hyderabad on
    company career pages / Greenhouse / Lever / Ashby / Workable. Skip postings older than 45 days.
    Also take every `unverified` row with source `night:<site>`: the 12:30 am night run found it on
    Naukri, Indeed, foundit, Instahyre, Wellfound or Cutshort in Abrar's browser. Verify, score and
@@ -149,6 +149,8 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
 5. **Verify, score, prepare** as in "Daily run" above (plus a `submit_plan.json` for no-login forms): only live postings, score ≥ 70, at most 15
    new per day, every one with `meta.yaml` (incl. a `why` line under ~80 chars), tailored
    resume, cover letter, answers. One page per resume. Never invent facts.
+   Then the "Referrals" step and the "Recruitment agencies" step (targets, up to 3 agency emails,
+   `docs/agencies.md`, new `data/inbox.csv` messages) below.
 6. **Publish**: upload new PDFs with `upload_asset`, add urls to `data/review_assets.json`,
    `python3 scripts/build_review.py data/review_assets.json`, `get_artifact` for the live
    version, `publish_files` `out/review/index.html`. The page shows only `prepared` jobs.
@@ -156,7 +158,8 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
 8. **Final reply = the notification Abrar reads on his phone.** At most 4 short lines:
    "N new applications to approve: https://claude.ai/artifact/W3x3KpgUHqzpJNJ9gNJNZe",
    then the top 1-3 as "Company - Role (score)", then "M approved, waiting to be submitted"
-   if any. If nothing new: "No new strong matches today." Nothing else.
+   if any, and "N recruiter messages on Naukri" when data/inbox.csv got new ones. If nothing new:
+   "No new strong matches today." Nothing else.
 
 ### Submitting approved jobs
 
@@ -238,7 +241,7 @@ messages or connection requests, and never likes, follows or comments.
 email_source, channel, status, last_update, notes.
 - A company row (`id ref-<company-slug>`, no name, status `target`). Keep ~25 targets: first companies
   with an open design role in jobs.csv (status found/shortlisted/prepared/approved, score 60+), then
-  strong-fit product/SaaS companies in Hyderabad or remote India (B2B, dashboards, design systems).
+  strong-fit product/SaaS companies with a Hyderabad office (B2B, dashboards, design systems).
   Never Enspirit/Enterpi. Add new targets in the morning run as jobs appear; set `closed` when the
   company has no open role and no person is in progress.
 - A person row (`id ref-<company-slug>-<person-slug>`), added by the night run (Part E) with status
@@ -280,6 +283,31 @@ same address twice across jobs and referrals, resume attached, marks `emailed`, 
 finds people for targets in Part E (view only).
 
 Final reply adds "R referral cards" when there are new ones.
+
+### Recruitment agencies (free for Abrar; set up 2026-12-12)
+
+Agencies are paid by the hiring company. Abrar never pays anything. Same machinery as referrals, with
+ids `ref-agency-<agency-slug>` in `data/referrals.csv`.
+- **Targets** (morning run, until there are ~15): legitimate staffing/recruitment agencies that place
+  UI/UX/product designers in Hyderabad (e.g. Xpheno, TeamLease Digital, Randstad, Michael Page, ABC
+  Consultants, CIEL HR, Quess, Adecco, ManpowerGroup, Kelly, Careernet, Antal; check each is real and
+  active). Row: company = agency, name "Recruitment team", title "Recruitment agency", channel `email` only
+  with a CV-submission address published on the agency's own site (`email_source` = that page; never
+  guessed), status `found`; notes "agency" + what they recruit for. Skip any agency that charges candidates,
+  asks for "registration fees", or is WhatsApp-only.
+- **Emails**: prepare like a recruiter referral email (`referrals/<id>/email.md` + `resume.pdf` from
+  `out/general/`): Subject "UI/UX / Product Designer, 3 yrs, Hyderabad - Syed Abrar Ali"; 4-6 lines in his
+  voice: who he is, 3 yrs, Nike/BMI work, design systems, Hyderabad only (onsite/hybrid), current 4.2 LPA,
+  expected 7-10 LPA negotiable, notice 15-20 days, portfolio, resume attached. At most 3 agency emails a day
+  on the review page. Night run sends approved ones like referral emails (never the same address twice).
+- **Agency portals** that need an account: list them (name, CV-upload link, what it needs) in
+  `docs/agencies.md` for Abrar to register himself. Never create accounts for him.
+- **Agency recruiters on LinkedIn**: the night run (Part E, 24b2) adds them as person rows; they get
+  LinkedIn cards like referral people (Abrar sends).
+- **Naukri inbox**: the night run logs recruiter/consultant messages to `data/inbox.csv` (status `new`).
+  The morning run lists new ones in the final reply ("N recruiter messages on Naukri"), sets them `seen`,
+  and prepares any Hyderabad design role they name like any other job. Flag fee/Aadhaar/PAN/WhatsApp-only
+  asks as likely scams.
 
 Prefer auto jobs: when two jobs score close, keep the auto one, and say in `why` when a job
 needs his browser. Final reply adds "K submitted for you" when the run submitted any.

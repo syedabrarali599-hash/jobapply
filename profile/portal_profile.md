@@ -12,11 +12,11 @@ Privacy first: block **Enspirit** and **Enterpi** on every site (see memory `hid
 
 ## Profile summary (long, up to ~1000 chars)
 
-UI/UX and Product Designer with 3 years of experience designing enterprise dashboards, admin platforms and customer-facing products for clients including Nike and BMI (Broadcast Music, Inc.). I own end-to-end UX/UI: requirements gathering, user flows, information architecture, wireframes, prototypes, high-fidelity UI, usability testing and developer handoff. I build and scale design systems with design tokens, Figma Variables, component libraries and light/dark theming, including a hybrid MUI (Material UI) system for BMI's royalty analytics dashboard. On Nike Equipment Builder I redesigned a mobile-first customization flow that cut completion time from 6+ minutes to about 2 minutes in usability testing. Tools: Figma, FigJam, Framer, Miro, Photoshop, Illustrator, Lottie, Claude and Figma AI. Based in Hyderabad, open to remote; can join in 15-20 days.
+UI/UX and Product Designer with 3 years of experience designing enterprise dashboards, admin platforms and customer-facing products for clients including Nike and BMI (Broadcast Music, Inc.). I own end-to-end UX/UI: requirements gathering, user flows, information architecture, wireframes, prototypes, high-fidelity UI, usability testing and developer handoff. I build and scale design systems with design tokens, Figma Variables, component libraries and light/dark theming, including a hybrid MUI (Material UI) system for BMI's royalty analytics dashboard. On Nike Equipment Builder I redesigned a mobile-first customization flow that cut completion time from 6+ minutes to about 2 minutes in usability testing. Tools: Figma, FigJam, Framer, Miro, Photoshop, Illustrator, Lottie, Claude and Figma AI. Based in Hyderabad, can join in 15-20 days.
 
 ## Profile summary (short, ~300 chars)
 
-UI/UX & Product Designer, 3 yrs. Enterprise dashboards, admin tools and design systems (design tokens, Figma Variables, MUI) for Nike and BMI. End-to-end: user flows, wireframes, prototypes, usability testing, developer handoff. Figma, Framer. Hyderabad / remote.
+UI/UX & Product Designer, 3 yrs. Enterprise dashboards, admin tools and design systems (design tokens, Figma Variables, MUI) for Nike and BMI. End-to-end: user flows, wireframes, prototypes, usability testing, developer handoff. Figma, Framer. Hyderabad.
 
 ## Key skills (most-searched first; use as many as the site allows)
 
@@ -26,7 +26,7 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 
 - Current: UI/UX Designer, Enspirit (formerly Enterpi), Hyderabad, Nov 2023 - present (3 yrs)
 - Education: B.Tech (Bachelor of Technology) Mechanical Engineering, MLR Institute of Technology and Management (MLRITM), Dundigal, Hyderabad, 2020-2023 (B.Tech, not B.E.; MLRITM, not MLR Institute of Technology)
-- Location: Hyderabad; preferred: Hyderabad + Remote (India)
+- Location: Hyderabad; preferred: Hyderabad only (onsite or hybrid; no remote, Abrar 2026-12-12). Where a site has a "remote" preference, turn it off.
 - Current CTC 4.2 LPA; expected 7-10 LPA (one number 7-9, picked per job); notice 15-20 days
 - Portfolio: https://syedabrar.framer.website · Dribbble: https://dribbble.com/designerabrar
 - Resume to upload: `out/general/Syed_Abrar_Ali_Resume.pdf` (1 page, generic; rebuild with

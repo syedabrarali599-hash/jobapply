@@ -4,8 +4,8 @@
   python3 scripts/search_linkedin.py search [--days 14] [--pages 3] > out/linkedin.json
   python3 scripts/search_linkedin.py detail <job_id>          # prints the description text
 
-Search uses the keywords below, full-time only, in two areas: Hyderabad (any work mode) and
-India remote-only (catches remote roles listed under other cities). Titles that are clearly too
+Search uses the keywords below, full-time only, in Hyderabad (onsite or hybrid; Abrar wants
+Hyderabad jobs only, no remote roles, set 2026-12-12). Titles that are clearly too
 senior or junior (see SKIP) are dropped; everything else is kept for scoring.
 """
 import html, json, re, subprocess, sys, time, urllib.parse
@@ -17,7 +17,6 @@ KEYWORDS = [
 ]
 AREAS = [  # (label, location, extra filters)
     ("hyderabad", "Hyderabad, Telangana, India", {}),
-    ("remote-india", "India", {"f_WT": "2"}),  # f_WT=2: remote only
 ]
 SKIP = re.compile(r"\b(lead|principal|staff|director|head|manager|intern(ship)?|trainee|fresher|vp)\b", re.I)
 ROLE = re.compile(r"\b(ux|ui|user experience|user interface|product design(er)?|design systems?|interaction|web designer|framer|experience designer)\b", re.I)

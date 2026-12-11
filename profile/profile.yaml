@@ -32,14 +32,14 @@ seniority:
 
 location:
   city: Hyderabad
-  accept: [onsite in Hyderabad, hybrid in Hyderabad, remote roles open to Hyderabad/India]
-  skip: [roles that require being based in another city]
+  accept: [onsite in Hyderabad, hybrid in Hyderabad]   # Hyderabad only: no remote roles (Abrar, 2026-12-12)
+  skip: [remote roles, roles based in another city]
 
 job_type: full-time only        # no internships, contracts or freelance
 
 freshness:
   max_posting_age_days: 45      # skip postings older than 45 days (when the date is known)
-  linkedin_search_days: 3       # daily LinkedIn search window; also searches India remote-only
+  linkedin_search_days: 3       # daily LinkedIn search window (Hyderabad only)
 
 compensation_lpa:
   target_min: 8
