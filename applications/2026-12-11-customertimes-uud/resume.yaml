@@ -16,8 +16,8 @@ links:
   url: https://dribbble.com/designerabrar
   text: dribbble.com/designerabrar
 summary: UI/UX Designer with 3 years of experience designing web and mobile products, enterprise dashboards and admin platforms for clients including Nike and BMI. Works in Figma with auto layout, components,
-  variants and Figma Variables, inside existing design systems and component libraries. Prepares developer-ready handoff and works with developers so components ship as designed. Presents designs to stakeholders
-  and iterates on their feedback.
+  variants and Figma Variables, inside existing design systems and component libraries. Designs to WCAG accessibility standards and prepares developer-ready handoff and works with developers so components
+  ship as designed.
 experience:
 - title: UI/UX Designer
   company: Enspirit (formerly Enterpi)
@@ -60,6 +60,8 @@ skills:
   items:
   - UI/UX Design
   - UI Design
+  - Accessibility (WCAG)
+  - UX Research
   - User Flows
   - Prototyping
   - Responsive Design
