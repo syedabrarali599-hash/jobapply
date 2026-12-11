@@ -25,7 +25,7 @@ Rules that come with it:
 - Qualitative outcome only (clearer hierarchy).
 
 **BMI Tonic + MUI design system**
-- Tonic is BMI's design system. **Abrar helped build Tonic (he did about half of it; he did not create it alone or originate it)** and he created the Tonic + MUI hybrid himself (confirmed 2026-12-11). Safe to say: "helped build Tonic, about half of it" and "created the Tonic + MUI hybrid". Not "created Tonic" or "Design Systems Lead". The hybrid: Tonic
+- Tonic is BMI's design system. **Abrar helped build Tonic (he did about half of it; he did not create it alone or originate it)** and he created the Tonic + MUI hybrid himself (confirmed 2026-12-11). He led the Tonic design-system work and created the Tonic + MUI hybrid entirely himself (confirmed 2026-12-11). Safe to say: "Design Systems Lead" as his role on this project (not a company job title), "led Tonic and built about half of it", "created the Tonic + MUI hybrid on my own". Not "created Tonic" alone or from scratch. The hybrid: Tonic
   colors -> semantic tokens -> MUI palette and naming, in Figma Variables, light and dark themes,
   applied to the royalty dashboard. Bridged the brand and the MUI codebase without replacing either.
 
