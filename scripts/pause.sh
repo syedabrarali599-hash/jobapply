@@ -13,7 +13,9 @@ if [ $((MAX - MIN)) -ge 8 ]; then
 fi
 echo "$N" > "$STATE/last_pause"
 sleep "$N"
-# Tally tonight's paused seconds for night_gate.sh (same night key: 11 pm counts as the next day).
-H=$((10#$(date +%H))); if [ "$H" -ge 23 ]; then KEY=$(date -v+1d +%F); else KEY=$(date +%F); fi
+# Tally tonight's paused seconds for night_gate.sh (same night key: 8 pm counts as the next day),
+# and refresh the run's heartbeat so the gate knows it is still alive.
+H=$((10#$(date +%H))); if [ "$H" -ge 20 ]; then KEY=$(date -v+1d +%F); else KEY=$(date +%F); fi
 echo $(( $(cat "$STATE/paused-$KEY" 2>/dev/null || echo 0) + N )) > "$STATE/paused-$KEY"
+if [ -f "$STATE/lock" ]; then read -r EP ID < "$STATE/lock"; echo "$(date +%s) $ID" > "$STATE/lock"; fi
 echo "paused ${N}s"

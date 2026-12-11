@@ -1,49 +1,69 @@
 #!/bin/bash
-# Gate and checklist for the night run. It may fire every 30 min from 11 pm to 7 am, does its work once a
-# night, and a run that stops early is picked up by the next fire from where it left off.
-#   scripts/night_gate.sh start              -> GO + the parts still to do (takes a lock), or SKIP <reason>
+# Gate and checklist for the night run. It fires every 30 min from 8 pm to 7 am, does its work once a night,
+# and works in pieces: if the laptop sleeps or closes midway, the next fire after it wakes takes over and
+# carries on from the parts still open.
+#   scripts/night_gate.sh start              -> "GO RUN=<id>" + the parts still to do, or SKIP <reason>
+#   scripts/night_gate.sh check RUN          -> OK (and a heartbeat), or STOP <reason>: another run took over,
+#                                               or it is past 7 am. Run it at the start of every part and right
+#                                               before every Submit / Schedule send.
 #   scripts/night_gate.sh mark PART done     -> record a finished part
 #   scripts/night_gate.sh mark PART skipped "reason"   -> only for a real blocker (sign-in, captcha, OTP,
 #                                               extension down, privacy unconfirmed, nothing to do)
 #   scripts/night_gate.sh status             -> the parts still to do and the minutes paused so far
-#   scripts/night_gate.sh release            -> stop early WITHOUT finishing: frees the lock so the next fire resumes
+#   scripts/night_gate.sh release            -> stop early WITHOUT finishing: the next fire resumes
 #   scripts/night_gate.sh done               -> marks the night finished; refused while parts are open
-#                                               (warns if the run paused less than MIN_PAUSE_MIN minutes in all)
+# Tonight's parts: CORE every night, plus EXTRA_ODD on odd night-dates, EXTRA_EVEN on even ones.
 # State lives outside the repo in ~/.jobapply_night/.
 STATE="$HOME/.jobapply_night"; mkdir -p "$STATE"
 H=$((10#$(date +%H)))
-# A night belongs to the morning it ends on: 11 pm on the 10th counts as the night of the 11th.
-if [ "$H" -ge 23 ]; then KEY=$(date -v+1d +%F); else KEY=$(date +%F); fi
-PROG="$STATE/progress-$KEY.txt"; PAUSED="$STATE/paused-$KEY"
-MIN_PAUSE_MIN=40
-PARTS="A-jobs A-emails B-naukri B-indeed B-foundit B-instahyre B-wellfound B-cutshort C-naukri C-indeed C-foundit C-instahyre C-wellfound C-cutshort D-linkedin-posts E-referral-people"
+# A night belongs to the morning it ends on: 8 pm on the 10th counts as the night of the 11th.
+if [ "$H" -ge 20 ]; then KEY=$(date -v+1d +%F); else KEY=$(date +%F); fi
+PROG="$STATE/progress-$KEY.txt"; PAUSED="$STATE/paused-$KEY"; LOCK="$STATE/lock"
+STALE=1800      # a run with no heartbeat for 30 min is gone (laptop slept/closed); the next fire takes over
+MIN_PAUSE_MIN=20
+CORE="A-jobs A-emails B-naukri B-indeed B-instahyre C-naukri"
+EXTRA_ODD="B-foundit B-wellfound B-cutshort C-indeed C-foundit C-instahyre C-wellfound C-cutshort"
+EXTRA_EVEN="D-linkedin-posts E-referral-people"
+ALL="$CORE $EXTRA_ODD $EXTRA_EVEN"
+DAY=$((10#${KEY:8:2}))
+if [ $((DAY % 2)) -eq 1 ]; then PARTS="$CORE $EXTRA_ODD"; else PARTS="$CORE $EXTRA_EVEN"; fi
 open_parts() { for p in $PARTS; do grep -q "^$p " "$PROG" 2>/dev/null || printf '%s ' "$p"; done; }
 paused_min() { echo $(( $(cat "$PAUSED" 2>/dev/null || echo 0) / 60 )); }
+lock_read() { read -r L_EP L_ID < "$LOCK" 2>/dev/null; L_EP=${L_EP:-0}; }
+in_window() { [ "$H" -ge 20 ] || [ "$H" -lt 7 ]; }
 case "$1" in
   start)
-    if [ "$H" -ge 7 ] && [ "$H" -lt 23 ]; then echo "SKIP outside 11 pm-7 am"; exit 0; fi
+    in_window || { echo "SKIP outside 8 pm-7 am"; exit 0; }
     if [ "$(cat "$STATE/done" 2>/dev/null)" = "$KEY" ]; then echo "SKIP already ran tonight"; exit 0; fi
-    if [ -f "$STATE/lock" ] && [ $(( $(date +%s) - $(cat "$STATE/lock") )) -lt 10800 ]; then
-      echo "SKIP another night run started less than 3 h ago (a paced run takes ~2 h)"; exit 0
+    if [ -f "$LOCK" ]; then lock_read
+      if [ $(( $(date +%s) - L_EP )) -lt $STALE ]; then echo "SKIP another night run is active (heartbeat $(( ($(date +%s) - L_EP) / 60 )) min ago)"; exit 0; fi
     fi
-    date +%s > "$STATE/lock"; echo GO
+    RUN="r$(date +%s)$$"; echo "$(date +%s) $RUN" > "$LOCK"
+    echo "GO RUN=$RUN"
     echo "Night of $KEY. Parts still to do: $(open_parts)"
-    [ -s "$PROG" ] && { echo "Already recorded tonight:"; cat "$PROG"; }
-    echo "Paused so far: $(paused_min) min (need $MIN_PAUSE_MIN+)" ;;
+    [ -s "$PROG" ] && { echo "Already recorded tonight (an earlier run did these; don't redo them):"; cat "$PROG"; }
+    echo "Paused so far: $(paused_min) min" ;;
+  check)
+    in_window || { echo "STOP it is past 7 am: commit and push what you have, run release, and stop"; exit 0; }
+    lock_read
+    if [ -n "$2" ] && [ -n "$L_ID" ] && [ "$L_ID" != "$2" ]; then echo "STOP another run ($L_ID) took over after the laptop slept: commit and push what you have and stop (no release, no done)"; exit 0; fi
+    echo "$(date +%s) ${L_ID:-$2}" > "$LOCK"; echo OK ;;
   mark)
     P="$2"; S="$3"; R="${4:-}"
-    echo " $PARTS " | grep -q " $P " || { echo "unknown part $P (one of: $PARTS)"; exit 1; }
+    echo " $ALL " | grep -q " $P " || { echo "unknown part $P (one of: $ALL)"; exit 1; }
     case "$S" in done) ;; skipped) [ -n "$R" ] || { echo "skipped needs a reason"; exit 1; } ;; *) echo "status must be done or skipped"; exit 1 ;; esac
     grep -v "^$P " "$PROG" 2>/dev/null > "$PROG.tmp"; mv "$PROG.tmp" "$PROG"
-    echo "$P $S $(date +%H:%M) $R" >> "$PROG"; echo "recorded: $P $S. Still to do: $(open_parts)" ;;
+    echo "$P $S $(date +%H:%M) $R" >> "$PROG"
+    [ -f "$LOCK" ] && { lock_read; echo "$(date +%s) $L_ID" > "$LOCK"; }
+    echo "recorded: $P $S. Still to do: $(open_parts)" ;;
   status)
-    echo "Still to do: $(open_parts)"; echo "Paused so far: $(paused_min) min (need $MIN_PAUSE_MIN+)" ;;
+    echo "Night of $KEY. Still to do: $(open_parts)"; echo "Paused so far: $(paused_min) min" ;;
   release)
-    rm -f "$STATE/lock"; echo "lock released; the next fire resumes with: $(open_parts)" ;;
+    rm -f "$LOCK"; echo "lock released; the next fire resumes with: $(open_parts)" ;;
   done)
     LEFT=$(open_parts)
     if [ -n "$LEFT" ]; then echo "REFUSED: parts not recorded yet: $LEFT. Do them (or mark a real blocker), then run done again."; exit 1; fi
     if [ "$(paused_min)" -lt "$MIN_PAUSE_MIN" ]; then echo "WARNING: only $(paused_min) min of pauses tonight (expected $MIN_PAUSE_MIN+): say so in the final reply."; fi
-    echo "$KEY" > "$STATE/done"; rm -f "$STATE/lock"; echo "night of $KEY marked done" ;;
-  *) echo "usage: $0 start|mark PART done|skipped [reason]|status|release|done"; exit 1 ;;
+    echo "$KEY" > "$STATE/done"; rm -f "$LOCK"; echo "night of $KEY marked done" ;;
+  *) echo "usage: $0 start|check RUN|mark PART done|skipped [reason]|status|release|done"; exit 1 ;;
 esac
