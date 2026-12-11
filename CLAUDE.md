@@ -98,6 +98,10 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
 - Allowed: rewrite the summary for the role, change the headline to the posting's title
   (if it truthfully describes his work), reorder bullets/projects/skills so the most
   relevant come first, mirror the JD's wording for skills he really has, drop weak bullets.
+- Don't frame Abrar as a "dashboard designer". He designs web apps, mobile-first consumer flows (Nike),
+  websites (Enspirit, built in Framer), a corporate travel platform (Encore) and enterprise dashboards (BMI).
+  Lead the headline and summary with what the posting is about; mention dashboards first only when the
+  role is dashboard- or data-heavy.
 - Keep to one page. Check the rendered PDF.
 
 ## Applying rules
