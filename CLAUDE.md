@@ -23,6 +23,8 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `scripts/submit_form.js` | Fill a no-login form from `applications/<id>/submit_plan.json`; dry run by default, `--submit` sends |
 | `scripts/pause.sh` | Night run's human pacing: `scripts/pause.sh MIN MAX` sleeps a random, never-repeated gap |
 | `applications/<id>/email.md` | Email jobs only (LinkedIn hiring posts): To/Subject/Post lines, then `## Body`. `followup.md` same format |
+| `data/referrals.csv` | Referral targets and people, one row each; never delete rows (see "Referrals") |
+| `referrals/<id>/` | Drafts per person: `meta.yaml` (`why`), `email.md` + `resume.pdf` (email) or `linkedin.md` (LinkedIn) |
 | `data/review_assets.json` | PDF urls on the review page |
 | `docs/job-sites.md` | Sites Abrar logs in to. |
 
@@ -219,6 +221,59 @@ ever sent without his Approve on the review page.
   no `followup_sent`, the morning run writes `applications/<id>/followup.md` (same format; a 2-3 line
   polite nudge, no new claims). The review page shows a Follow-up card (decision doc `<id>--followup`);
   after Approve the night run replies in the same Gmail thread. At most one follow-up per address.
+
+### Referrals
+
+Goal: referrals into target companies. EMAIL = Claude finds, drafts, Abrar approves, the night run
+sends. LINKEDIN = Claude prepares everything and Abrar sends it himself. Claude NEVER sends LinkedIn
+messages or connection requests, and never likes, follows or comments.
+
+`data/referrals.csv` columns: id, added_on, company, job_id, name, title, linkedin_url, email,
+email_source, channel, status, last_update, notes.
+- A company row (`id ref-<company-slug>`, no name, status `target`). Keep ~25 targets: first companies
+  with an open design role in jobs.csv (status found/shortlisted/prepared/approved, score 60+), then
+  strong-fit product/SaaS companies in Hyderabad or remote India (B2B, dashboards, design systems).
+  Never Enspirit/Enterpi. Add new targets in the morning run as jobs appear; set `closed` when the
+  company has no open role and no person is in progress.
+- A person row (`id ref-<company-slug>-<person-slug>`), added by the night run (Part E) with status
+  `found`. `email` only if publicly published (`email_source` says where; never a guessed pattern);
+  `channel` = `email` if there is one, else `linkedin`. Never anyone currently at Enspirit/Enterpi.
+- Statuses: `target` → `found` → `prepared` (drafts ready, on the review page) →
+  email: `approved` → `emailed` → `replied` / `referred` ·
+  LinkedIn: `sent` → `accepted` → `nudged` → `replied` / `referred` · side exits `skipped`, `no_reply`, `closed`.
+
+Morning run, "Referrals" step (after preparing jobs, before publishing):
+1. Copy decisions for `ref-*` docs into referrals.csv (`decision` → status; `<decision>_at` → last_update;
+   `--followup` docs as for job emails). Email `applied` → `emailed`. Apply any `note`: if it says he was
+   referred, set `referred`, and add "referred by <name> (<date>)" to that job's job.md log and jobs.csv notes.
+2. Prepare up to 5-10 `found` people a day (open role first, at most 2 per company). In `referrals/<id>/`:
+   - `meta.yaml`: `why` (under ~80 chars: role, why them, e.g. "designer on the team · MLRITM alum").
+   - channel `email`: `email.md` (same format as hiring-post emails; Subject e.g. "Referral for the
+     <Role> role at <Company>" for a designer, "<Role> role - Syed Abrar Ali" for a recruiter) and a
+     tailored `resume.pdf` for that job (or the company's best-fit target role). To a designer: 4-6 lines,
+     who he is, the specific role (job link), 1 real project that fits, would they be open to referring
+     him or pointing him to the right person. To a recruiter: a short pitch for the role. Both: can join
+     by early January, portfolio https://syedabrar.framer.website, resume attached, "Thanks, Abrar" + phone.
+     Upload the PDF, add `<id>/resume.pdf` to review_assets.json.
+   - channel `linkedin`: `linkedin.md` with sections `## Connection note` (under 300 characters, check the
+     count), `## No note` (first message if he connects without a note), `## After accept` (thanks, job
+     link, portfolio, the ask), `## Referral blurb` (3 lines they can paste into their referral form:
+     who he is, years and focus, 1 project), `## Nudge` (2 lines, polite, once).
+   All in Abrar's own voice ("Write as Abrar"): plain, short, specific to the person and job, no flattery,
+   only facts from profile/resume.yaml. Status `prepared`.
+3. Email follow-up: same rule as hiring-post emails (followup.md, `--followup` card, one only).
+4. LinkedIn: no follow-up file needed; the page shows the Nudge once if "Accepted" is 4+ days old with no
+   "Replied". After 14 days in `sent` with no accept, set `no_reply`.
+
+Review page: a "Referrals" section. Email ones = Email card labelled "Referral email". LinkedIn ones =
+profile link, job link, the messages for the current step with Copy buttons, and Sent / Accepted /
+Replied / Skip (+ Nudge sent) buttons; decisions go to `decisions/<id>` and keep `<decision>_at` times.
+
+Night run sends approved referral emails exactly like hiring-post emails (Gmail scheduled send, never the
+same address twice across jobs and referrals, resume attached, marks `emailed`, records replies), and
+finds people for targets in Part E (view only).
+
+Final reply adds "R referral cards" when there are new ones.
 
 Prefer auto jobs: when two jobs score close, keep the auto one, and say in `why` when a job
 needs his browser. Final reply adds "K submitted for you" when the run submitted any.
