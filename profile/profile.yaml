@@ -44,7 +44,7 @@ freshness:
 compensation_lpa:
   target_min: 8
   target_max: 12
-  floor: 6.5                    # skip postings that clearly pay below 6.5 LPA; 6.5 and up is fine
+  floor: 6                      # skip postings that clearly pay below 6 LPA; 6 and up is fine
 
 exclude_companies:
   - Enspirit

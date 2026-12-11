@@ -53,7 +53,7 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
 2. **Verify.** Open each posting. Record location, work mode, years, salary, date.
    Mark `closed` if it's gone, `skipped` if it fails a hard filter:
    not Hyderabad/remote-India · not full-time · Lead/Principal/Staff/Manager · minimum years
-   asked above 7 (e.g. "8+ yrs"; "5-8 yrs" is fine) · pay clearly below 6.5 LPA · posted more
+   asked above 7 (e.g. "8+ yrs"; "5-8 yrs" is fine) · pay clearly below 6 LPA · posted more
    than 45 days ago · excluded company (Enspirit/Enterpi).
 3. **Score** (0–100, weights in `profile.yaml`):
    - role_fit 30: title and core work match a target role
@@ -108,7 +108,7 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
 - Write every free-text answer, bio and cover letter as Abrar writing it himself: first person ("I", "my"),
   plain and natural, like a person typing, not polished AI prose (no buzzwords, no "I'm passionate about
   leveraging", no em-dash flourishes). Keep it short and specific.
-- Expected CTC on forms: 10 LPA if one number is required; "8–12 LPA" where free text is allowed.
+- Expected CTC on forms (set by Abrar 2026-12-11): one number = 6 to 8 LPA, picked per job: 6-7 for small or early-stage companies or a lighter role, 7.5-8 for larger or well-funded companies, MNCs and senior-leaning or design-systems-heavy roles; write the chosen number and why in that job's answers.yaml. Free text = "6-9 LPA".
 
 ## Commit after every run
 

@@ -27,7 +27,7 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 - Current: UI/UX Designer, Enspirit (formerly Enterpi), Hyderabad, Nov 2023 - present (3 yrs)
 - Education: B.Tech (Bachelor of Technology) Mechanical Engineering, MLR Institute of Technology and Management (MLRITM), Dundigal, Hyderabad, 2020-2023 (B.Tech, not B.E.; MLRITM, not MLR Institute of Technology)
 - Location: Hyderabad; preferred: Hyderabad + Remote (India)
-- Current CTC 4.2 LPA; expected 8-12 LPA (10 if one number); notice 15-20 days
+- Current CTC 4.2 LPA; expected 6-9 LPA (one number 6-8, picked per job); notice 15-20 days
 - Portfolio: https://syedabrar.framer.website · Dribbble: https://dribbble.com/designerabrar
 - Resume to upload: `out/general/Syed_Abrar_Ali_Resume.pdf` (1 page, generic; rebuild with
   `python3 scripts/tailor.py out/general/tailoring.yaml` if the master resume changes)
