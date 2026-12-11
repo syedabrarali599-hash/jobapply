@@ -108,7 +108,10 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
 - Write every free-text answer, bio and cover letter as Abrar writing it himself: first person ("I", "my"),
   plain and natural, like a person typing, not polished AI prose (no buzzwords, no "I'm passionate about
   leveraging", no em-dash flourishes). Keep it short and specific.
-- Expected CTC on forms (set by Abrar 2026-12-11): one number = 7 to 9 LPA, picked per job: 7 for small or early-stage startups, 8 for mid-size companies, 8.5-9 for MNCs, well-funded or US companies and senior-leaning or design-systems-heavy roles; write the chosen number and why in that job's answers.yaml. Free text = "7-10 LPA". Never put 6 (his private floor) on a form.
+- Expected CTC on forms (set by Abrar 2026-12-11):
+  - If the posting states a salary range, use the TOP of its range instead (always inside their budget). If their top is below 7, use their top as long as it is at least 6; below 6, skip the job.
+  - Otherwise one number = 7 to 9 LPA, picked per job: 7 for small or early-stage startups, 8 for mid-size companies, 8.5-9 for MNCs, well-funded or US companies and senior-leaning or design-systems-heavy roles. Write the chosen number and why in that job's answers.yaml.
+  - Free text: "7-10 LPA, negotiable based on the role" (or "<their top> LPA, negotiable based on the role" when the posting states a range). Never put 6 (his private floor) on a form unless it is the top of the posting's own range.
 
 ## Commit after every run
 

@@ -3,7 +3,7 @@
 # Anything marked ASK must be confirmed with Abrar before it is used.
 
 current_ctc_lpa: 4.2
-expected_ctc_lpa: "7-10"        # free text; one number: 7-9 picked per job (see CLAUDE.md); never put below 7 on a form; 6 is his private floor
+expected_ctc_lpa: "7-10 LPA, negotiable based on the role"  # one number: 7-9 per job, or the top of the posting's own range (CLAUDE.md "Applying rules"); 6 is his private floor
 minimum_ctc_lpa: 6
 notice_period: 15-20 days       # can join within 15-20 days
 earliest_start: within 15-20 days of offer
