@@ -2,6 +2,8 @@
 # Tailored resumes are copies of this file in applications/<id>/resume.yaml.
 # Rule: tailoring may reorder, trim, re-emphasise and reword. It may NEVER add
 # a skill, tool, client, metric or responsibility that is not true.
+# Confirmed by Abrar 2026-12-11: all his designs follow accessibility / WCAG standards, and he has
+# 3 years in each of design systems, UI design, visual design and UX research. Never list these as gaps.
 
 name: Syed Abrar Ali
 headline: UI/UX Designer | Product Designer
@@ -24,7 +26,7 @@ summary: >-
   UI/UX and Product Designer with 3 years of experience in User Experience (UX) and
   User Interface (UI) design for enterprise dashboards, admin platforms, and
   customer-facing products, with clients including Nike and BMI. Turns complex
-  workflows into clear, developer-ready interfaces and builds design systems
+  workflows into clear, accessible (WCAG), developer-ready interfaces and builds design systems
   (design tokens, Figma Variables, component libraries).
 
 experience:
@@ -69,7 +71,7 @@ projects:
 
 skills:
   - group: Design
-    items: [UI/UX Design, Product Design, UI Design, Visual Design, User Flows, Wireframing, Prototyping, Usability Testing, Information Architecture, Interaction Design, Responsive Design, Mobile-First Design, Dashboard Design]
+    items: [UI/UX Design, Product Design, UI Design, Visual Design, UX Research, Accessibility (WCAG), User Flows, Wireframing, Prototyping, Usability Testing, Information Architecture, Interaction Design, Responsive Design, Mobile-First Design, Dashboard Design]
   - group: Systems
     items: [Design Systems, Component Libraries, Design Tokens, Figma Variables, Light/Dark Theming, MUI]
   - group: Collaboration
