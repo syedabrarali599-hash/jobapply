@@ -50,3 +50,8 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 
 ## Pending fixes (night run: do once, then delete the line)
 
+
+- All sites with a block list (Naukri, foundit, Instahyre): make sure every company name Abrar's employer uses is blocked: "Enspirit", "Enspirit Technology Services", "EnterPi", "Enterpi Software Solutions" (Abrar confirmed 2026-12-12 there are no other names). Search the site's block list for each and add any match not yet blocked; update the Privacy state table with what is blocked.
+- Naukri: keep "Immediately looking"/actively looking on; set notice period to "15 days or less" (his notice is 15-20 days; Abrar agreed 2026-12-12). Only after the block check above passes.
+- foundit: keep visible to recruiters; set notice period to "15 days" / "15 days or less" if it has that option. Only after the block check passes.
+- Indeed and Cutshort: NO change; they have no block list, so they stay hidden (Abrar's rule).
