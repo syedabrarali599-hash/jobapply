@@ -24,3 +24,4 @@
 
 ## Application log
 - 2026-12-11: prepared
+- 2026-12-12: night run opened the Greenhouse form; NOT submitted. It requires "What is your legal mailing address?" (answers.yaml has no address: ASK). Also asks to type name + date under a certification. Left `approved`; needs Abrar's mailing address (add it as the note on the review page or in profile/private.yaml), then it can be submitted.

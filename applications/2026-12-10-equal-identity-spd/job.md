@@ -1,6 +1,6 @@
 # Equal Identity: Senior Product Designer
 
-- **Status:** prepared 2026-12-11, waiting for your review
+- **Status:** closed 2026-12-12 (approved, but the posting no longer accepts applications)
 - **Score:** 76/100 (role_fit 26, skills_and_domain 15, seniority_fit 15, location_fit 10, pay_fit 5, company_and_freshness 5)
 - **Location:** Hyderabad · Not stated
 - **Posted:** Not shown (found 2026-12-10 on Instahyre) · **Experience asked:** 5-7 years · **Salary:** Not listed
@@ -23,3 +23,4 @@
 
 ## Application log
 - 2026-12-11: prepared
+- 2026-12-12: night run: Instahyre "Apply now via company site" opens LinkedIn job 4498506223, which shows "No longer accepting applications". Not submitted; status closed.

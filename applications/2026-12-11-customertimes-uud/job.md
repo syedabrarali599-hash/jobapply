@@ -1,6 +1,6 @@
 # Customertimes: UI/UX Designer (Middle)
 
-- **Status:** prepared 2026-12-11, waiting for your review
+- **Status:** applied 2026-12-12
 - **Score:** 86/100 (role_fit 28, skills_and_domain 21, seniority_fit 15, location_fit 10, pay_fit 5, company_and_freshness 7)
 - **Location:** Remote (India) · Remote (LinkedIn remote filter; posting says Location: India)
 - **Posted:** 2026-12-09 · **Experience asked:** 3+ years · **Salary:** Not listed
@@ -23,3 +23,4 @@
 
 ## Application log
 - 2026-12-11: prepared
+- 2026-12-12 00:06 IST: applied (night run, Dia) on https://customertimes.careers-page.com/jobs/3b7db1c7-e718-44d5-a1da-348f462e604d/apply (LinkedIn "Apply on company website"). Name, location Hyderabad India, tailored resume (Syed_Abrar_Ali_Resume.pdf), phone +91 9121478439, email, expected salary USD 800/month (the form asks USD gross/month; = ~8.5 LPA from answers.yaml), terms/privacy consent. Confirmation: "Thank you for your application! Your application was successfully submitted, we will get back to you if there is a match."
