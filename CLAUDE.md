@@ -108,7 +108,7 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
 - Write every free-text answer, bio and cover letter as Abrar writing it himself: first person ("I", "my"),
   plain and natural, like a person typing, not polished AI prose (no buzzwords, no "I'm passionate about
   leveraging", no em-dash flourishes). Keep it short and specific.
-- Expected CTC on forms (set by Abrar 2026-12-11): one number = 6 to 8 LPA, picked per job: 6-7 for small or early-stage companies or a lighter role, 7.5-8 for larger or well-funded companies, MNCs and senior-leaning or design-systems-heavy roles; write the chosen number and why in that job's answers.yaml. Free text = "6-9 LPA".
+- Expected CTC on forms (set by Abrar 2026-12-11): one number = 7 to 9 LPA, picked per job: 7 for small or early-stage startups, 8 for mid-size companies, 8.5-9 for MNCs, well-funded or US companies and senior-leaning or design-systems-heavy roles; write the chosen number and why in that job's answers.yaml. Free text = "7-10 LPA". Never put 6 (his private floor) on a form.
 
 ## Commit after every run
 
