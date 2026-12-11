@@ -180,7 +180,7 @@ Two kinds of approved job:
   Copy steps (a prompt for Claude in Chrome that stops before Submit) and a Submitted button
   (writes decision `applied`). Never ask for or store Abrar's passwords, and don't create
   accounts for him.
-  **Night run** (local Mac task `night-login-applications`: fires every 30 min 11 pm-7 am IST, runs once a night via `scripts/night_gate.sh`, so it starts soon after the laptop is opened): searches Naukri, Indeed,
+  **Night run** (local Mac task `night-login-applications`: fires every 30 min 11 pm-7 am IST, runs once a night via `scripts/night_gate.sh`, so it starts soon after the laptop is opened; a 16-part checklist in the gate means a run that stops early is resumed by the next fire, and the night only counts as done when every part is done or blocked): searches Naukri, Indeed,
   foundit, Instahyre, Wellfound and Cutshort in Dia and adds new jobs as `unverified`
   (source `night:<site>`) for the morning run to score. It also refreshes his profile on those six
   portals (never LinkedIn) with one tiny truthful edit, after checking Enspirit/Enterpi are still
@@ -188,7 +188,7 @@ Two kinds of approved job:
   LinkedIn posts for hiring managers asking for portfolios by email (source `post:linkedin`, see
   "Hiring-post emails"), schedules approved emails and follow-ups from his Gmail, works at a slow
   human pace (`scripts/pause.sh`; ~1.5-2 h a night, at most 6 Naukri searches), and fills and submits
-  approved browser jobs (weekend hold: not on the Friday and Saturday night runs; the Sunday night run submits them) in Abrar's **Dia** browser (the Claude extension runs there; tools are
+  approved browser jobs (weekend hold: not on the Saturday night run; the Sunday night run submits them) in Abrar's **Dia** browser (the Claude extension runs there; tools are
   named `mcp__claude-in-chrome__*`), then marks them `applied`. His
   Approve is the go-ahead: don't ask him again before Submit. Stop only for sign-in, captcha, OTP,
   assessment, fees or a question `answers.yaml` doesn't cover. Everything else (decisions, no-login submits, search, prepare, publish) stays in

@@ -13,4 +13,7 @@ if [ $((MAX - MIN)) -ge 8 ]; then
 fi
 echo "$N" > "$STATE/last_pause"
 sleep "$N"
+# Tally tonight's paused seconds for night_gate.sh (same night key: 11 pm counts as the next day).
+H=$((10#$(date +%H))); if [ "$H" -ge 23 ]; then KEY=$(date -v+1d +%F); else KEY=$(date +%F); fi
+echo $(( $(cat "$STATE/paused-$KEY" 2>/dev/null || echo 0) + N )) > "$STATE/paused-$KEY"
 echo "paused ${N}s"
