@@ -47,3 +47,8 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 | Wellfound | Current company Enspirit: Wellfound never shows it that he's looking | "Open to offers" |
 | Cutshort | No block list | "Open to hearing about interesting roles" (hidden from recruiters) |
 | LinkedIn | Not touched | Not touched |
+
+## Pending fixes (night run: do once, then delete the line)
+
+- Naukri: current salary shows 4.5 L; change to 4.2 LPA (confirmed by Abrar 2026-12-11).
+- Wellfound: desired salary shows $3,000; change to INR 8,00,000 a year (8 LPA, middle of his 7-9 range). If it takes a range, use 7,00,000-10,00,000 INR.
