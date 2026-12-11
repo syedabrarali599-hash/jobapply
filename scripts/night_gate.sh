@@ -11,8 +11,8 @@ case "$1" in
   start)
     if [ "$H" -ge 7 ] && [ "$H" -lt 23 ]; then echo "SKIP outside 11 pm-7 am"; exit 0; fi
     if [ "$(cat "$STATE/done" 2>/dev/null)" = "$KEY" ]; then echo "SKIP already ran tonight"; exit 0; fi
-    if [ -f "$STATE/lock" ] && [ $(( $(date +%s) - $(cat "$STATE/lock") )) -lt 5400 ]; then
-      echo "SKIP another night run started less than 90 min ago"; exit 0
+    if [ -f "$STATE/lock" ] && [ $(( $(date +%s) - $(cat "$STATE/lock") )) -lt 10800 ]; then
+      echo "SKIP another night run started less than 3 h ago (a paced run takes ~2 h)"; exit 0
     fi
     date +%s > "$STATE/lock"; echo GO ;;
   done)

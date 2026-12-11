@@ -8,6 +8,9 @@ Each applications/<id>/meta.yaml needs a short `why` line (under ~80 characters)
 assets json maps "<job id>/resume.pdf" and "<job id>/cover_letter.pdf" to /_blob/ urls.
 Decisions are stored in the artifact's db collection "decisions", one doc per job id:
   {decision: "approved" | "skipped" | "prepare", note: str, at: ISO time}
+Email jobs (meta.yaml platform: email, from LinkedIn hiring posts) show as Email cards built from
+applications/<id>/email.md (To:/Subject:/Post: lines, then the text under "## Body"). An applied email
+job with a followup.md and no followup_sent/reply in meta.yaml shows a follow-up card, doc id "<id>--followup".
 """
 import csv, json, sys
 from pathlib import Path
@@ -20,19 +23,49 @@ assets = json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else {}
 rows = list(csv.DictReader(open(ROOT / "data/jobs.csv")))
 status = {r["id"]: r["status"] for r in rows}
 
+def read_email(path):
+    """email.md -> {to, subject, post, body}; header lines before '## Body', the text after it."""
+    text = path.read_text()
+    head, _, body = text.partition("## Body")
+    e = {"body": body.strip()}
+    for line in head.splitlines():
+        k, sep, v = line.partition(":")
+        if sep and k.strip().lower() in ("to", "subject", "post"):
+            e[k.strip().lower()] = v.strip()
+    return e
+
+def load_answers(d):
+    f = d / "answers.yaml"
+    return (yaml.safe_load(f.read_text()) or {}) if f.exists() else {}
+
 jobs = []
 for d in sorted((ROOT / "applications").glob("*/meta.yaml")):
     m = yaml.safe_load(d.read_text())
-    if status.get(m["id"], "prepared") != "prepared":
+    st = status.get(m["id"], "prepared")
+    if m.get("platform") == "email" and st == "applied" and (d.parent / "followup.md").exists() \
+            and not m.get("followup_sent") and not m.get("reply"):
+        e = read_email(d.parent / "followup.md")
+        e.setdefault("to", m.get("to", "")); e.setdefault("post", m.get("url", ""))
+        jobs.append(dict(id=m["id"] + "--followup", company=m["company"], title=m["title"], score=m.get("score", ""),
+                         url=m.get("url", ""), why=f"Follow-up: no reply since {m.get('sent', 'the first email')}",
+                         kind="email", followup=True, email=e, fit=[], gaps=[], answers=[], resume="", cover=""))
         continue
-    ans = yaml.safe_load((d.parent / "answers.yaml").read_text())
+    if st != "prepared":
+        continue
+    ans = load_answers(d.parent)
     m["answers"] = [[k.replace("_", " "), str(v)] for k, v in ans.items()
                     if k not in ("email", "resume_file", "cover_letter_file", "platform", "apply_url")]
     m["resume"] = assets.get(f"{m['id']}/resume.pdf", "")
     m["cover"] = assets.get(f"{m['id']}/cover_letter.pdf", "")
     m.setdefault("why", m["fit"][0] if m.get("fit") else "")
+    m.setdefault("fit", []); m.setdefault("gaps", [])
+    if m.get("platform") == "email":
+        m["kind"] = "email"
+        e = read_email(d.parent / "email.md") if (d.parent / "email.md").exists() else {"body": ""}
+        e.setdefault("to", m.get("to", "")); e.setdefault("subject", m.get("subject", "")); e.setdefault("post", m.get("url", ""))
+        m["email"] = e
     jobs.append(m)
-jobs.sort(key=lambda j: -j["score"])
+jobs.sort(key=lambda j: -(float(j["score"]) if str(j["score"]).replace(".", "", 1).isdigit() else 0))
 
 others = [dict(id=r["id"], company=r["company"], title=r["title"], score=r["score"], url=r["url"], why=r["notes"])
           for r in rows if r["status"] == "found"]
@@ -56,8 +89,12 @@ for r in rows:
         continue
     d = ROOT / "applications" / r["id"]
     if (d / "meta.yaml").exists():
-        m = yaml.safe_load((d / "meta.yaml").read_text()); a = yaml.safe_load((d / "answers.yaml").read_text())
+        m = yaml.safe_load((d / "meta.yaml").read_text()); a = load_answers(d)
         co = m["company"].split(" (")[0].split()[0]
+        if m.get("platform") == "email":
+            approved.append(dict(id=r["id"], name=f'{m["company"]} · {m["title"]}', url=m["url"], co=co, email=True,
+                                 to=m.get("to", ""), resume="", cover="", steps="", auto=False, asks=[]))
+            continue
         plan = d / "submit_plan.json"
         auto = plan.exists()
         asks = [f.get("q", f["sel"]) for f in json.loads(plan.read_text())["fields"] if "ASK" in str(f.get("fill", ""))] if auto else []
@@ -107,6 +144,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .more h3{font-size:13px;margin:8px 0 4px}.more ul{margin:0;padding-left:18px}.more li{margin:0 0 4px}
 .more table{width:100%;border-collapse:collapse;margin-top:4px}.more td{padding:4px 0;border-bottom:1px solid var(--line);vertical-align:top}.more td:first-child{color:var(--mute);width:42%;padding-right:8px}
 .more tr.ask td{background:var(--ask)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:2px}
+.more.mail td:first-child{width:22%}.body{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:10px 12px;margin:10px 0 6px;font-size:15px}
 .more input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:8px}
 h2{font-size:18px;margin:28px 0 8px;font-weight:600}
 .empty{padding:22px 16px;color:var(--mute)}
@@ -140,7 +179,21 @@ function btns(id, d, labels) {
   return `<button class="b ok" data-id="${esc(id)}" data-d="${labels[0][1]}">${labels[0][0]}</button><button class="b" data-id="${esc(id)}" data-d="skipped">Skip</button>`;
 }
 
+function emailRow(j) {
+  const d = decisions[j.id] || {}, e = j.email || {};
+  return `<div class="row ${esc(d.decision || '')}" id="${esc(j.id)}">
+    <div class="sc">${esc(j.score)}<i><b style="width:${Math.max(0, Math.min(100, +j.score || 0))}%"></b></i></div>
+    <div><div class="who"><span class="tag">${j.followup ? 'Follow-up' : 'Email'}</span> ${esc(j.company)} <span>· ${esc(j.title)}</span></div><div class="why">${esc(j.why)}</div>
+      <div class="links">${link(e.post, 'LinkedIn post')}${link(j.resume, 'Resume attached')}</div></div>
+    <div class="btns">${btns(j.id, d, [[j.followup ? 'Approve follow-up' : 'Approve email', 'approved']])}</div>
+    <div class="more mail"><table><tr><td>To</td><td>${esc(e.to)}</td></tr><tr><td>Subject</td><td>${esc(e.subject || (j.followup ? 'Re: your first email (same thread)' : ''))}</td></tr></table>
+      <div class="body">${esc(e.body)}</div>
+      <div class="why">Claude schedules it from your Gmail for the next weekday morning, after you approve.</div>
+      <input id="n-${esc(j.id)}" placeholder="Change anything in this email? (optional)" value="${esc(d.note || '')}" aria-label="Edit to the email"></div></div>`;
+}
+
 function row(j) {
+  if (j.kind === 'email') return emailRow(j);
   const d = decisions[j.id] || {};
   const more = open[j.id] ? `<div class="more">
     <h3>Why you fit</h3><ul>${j.fit.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -171,6 +224,11 @@ function render() {
   const ap = document.getElementById('appr');
   ap.innerHTML = (D.approved || []).map((a, i) => {
     const dd = decisions[a.id] || {};
+    if (a.email) {
+      return `<div class="row"><div class="sc">✓</div><div><div class="who"><span class="tag">Email</span> ${esc(a.name)}</div>
+        <div class="why">${dd.decision === 'applied' ? 'Scheduled from your Gmail ✓' : `Claude schedules this to ${esc(a.to)} from your Gmail on the next night run. Nothing to do.`}</div>
+        <div class="links">${link(a.url, 'LinkedIn post')}</div></div><div></div></div>`;
+    }
     if (a.auto) {
       const sent = dd.decision === 'applied';
       const ask = !sent && a.asks.length
