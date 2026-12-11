@@ -1,6 +1,6 @@
 # Cohere Health: Sr Product Designer
 
-- **Status:** prepared 2026-12-11, waiting for your review
+- **Status:** applied 2026-12-12
 - **Score:** 90/100 (role_fit 27, skills_and_domain 24, seniority_fit 15, location_fit 10, pay_fit 6, company_and_freshness 8)
 - **Location:** Hyderabad · Office, 5 days a week
 - **Posted:** 2026-12-03 (Greenhouse last updated) · **Experience asked:** 5+ years · **Salary:** Not listed
@@ -25,3 +25,4 @@
 ## Application log
 - 2026-12-11: prepared
 - 2026-12-12: night run opened the Greenhouse form; NOT submitted. It requires "What is your legal mailing address?" (answers.yaml has no address: ASK). Also asks to type name + date under a certification. Left `approved`; needs Abrar's mailing address (add it as the note on the review page or in profile/private.yaml), then it can be submitted.
+- 2026-12-12 01:53 IST: applied (night run, Dia) on the Greenhouse form after Abrar supplied his mailing address (kept only in profile/private.yaml). Resume + cover letter attached; expected CTC band "20 LPA or less"; current CTC 4.2 LPA; notice 15-20 days; years product design / design systems / Figma components 3; location Hyderabad; certification typed "Syed Abrar Ali, 12 December 2026". Confirmation: "Thank you for applying! Your application has been received and we'll review it as soon as possible." (https://job-boards.greenhouse.io/coherehealth/jobs/7726958003/confirmation)
