@@ -21,6 +21,8 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `scripts/tailor.py`, `scripts/build_review.py` | Tailored resume; review page |
 | `scripts/form_fields.js` | List an application form's fields: `node scripts/form_fields.js <url> "apply now"` |
 | `scripts/submit_form.js` | Fill a no-login form from `applications/<id>/submit_plan.json`; dry run by default, `--submit` sends |
+| `scripts/pause.sh` | Night run's human pacing: `scripts/pause.sh MIN MAX` sleeps a random, never-repeated gap |
+| `applications/<id>/email.md` | Email jobs only (LinkedIn hiring posts): To/Subject/Post lines, then `## Body`. `followup.md` same format |
 | `data/review_assets.json` | PDF urls on the review page |
 | `docs/job-sites.md` | Sites Abrar logs in to. |
 
@@ -36,6 +38,10 @@ Setup in a fresh session: `npm install` (Lato font, js-yaml; Playwright + Chromi
 `shortlisted` (score ≥ threshold) → `prepared` (folder ready, awaiting review) →
 `approved` → `applied` → `interview` / `rejected` / `offer`.
 Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (posting gone).
+
+Sources: LinkedIn / company sites from the morning run; `night:<site>` (job sites, night run);
+`post:linkedin` (a LinkedIn post asking designers to email a portfolio; url = the post, notes start
+`email: <address> · poster: <name, title> · posted <date> · ...`). See "Hiring-post emails".
 
 ## Daily run
 
@@ -125,6 +131,8 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
    Naukri, Indeed, foundit, Instahyre, Wellfound or Cutshort in Abrar's browser. Verify, score and
    prepare those like any other job (open the posting; if the cloud can't open it, score it from
    the notes and mark it a browser job in `why`).
+   Also take every `unverified` row with source `post:linkedin` and prepare it as an email job
+   (see "Hiring-post emails"); score it from the notes (the cloud can't open LinkedIn posts).
    Skip anything already in `data/jobs.csv` (same company + similar title).
 4. **Submit** approved auto jobs (see "Submitting approved jobs").
 5. **Verify, score, prepare** as in "Daily run" above (plus a `submit_plan.json` for no-login forms): only live postings, score ≥ 70, at most 10
@@ -165,12 +173,49 @@ Two kinds of approved job:
   foundit, Instahyre, Wellfound and Cutshort in Dia and adds new jobs as `unverified`
   (source `night:<site>`) for the morning run to score. It also refreshes his profile on those six
   portals (never LinkedIn) with one tiny truthful edit, after checking Enspirit/Enterpi are still
-  blocked or the profile is hidden (`profile/portal_profile.md` has the text and privacy state). It also fills and submits
+  blocked or the profile is hidden (`profile/portal_profile.md` has the text and privacy state). It also searches
+  LinkedIn posts for hiring managers asking for portfolios by email (source `post:linkedin`, see
+  "Hiring-post emails"), schedules approved emails and follow-ups from his Gmail, works at a slow
+  human pace (`scripts/pause.sh`; ~1.5-2 h a night, at most 6 Naukri searches), and fills and submits
   approved browser jobs in Abrar's **Dia** browser (the Claude extension runs there; tools are
   named `mcp__claude-in-chrome__*`), then marks them `applied`. His
   Approve is the go-ahead: don't ask him again before Submit. Stop only for sign-in, captcha, OTP,
   assessment, fees or a question `answers.yaml` doesn't cover. Everything else (decisions, no-login submits, search, prepare, publish) stays in
   the 7:45 am cloud run.
+
+### Hiring-post emails (source `post:linkedin`)
+
+Hiring managers post "we're hiring a UI/UX designer, send your portfolio to x@company.com" with no
+listing. The night run (Part D) finds them in Abrar's browser and adds `unverified` rows. Nothing is
+ever sent without his Approve on the review page.
+
+- **Morning run prepares** `applications/<id>/` with: `meta.yaml` (as usual, plus `platform: email`,
+  `to: <address>`, `subject:`, `url:` = the post link, a `why` line ending "· email"); `tailoring.yaml`
+  -> tailored `resume.pdf` (1 page; upload it and add its url to review_assets.json); `job.md` (post
+  summary, poster, email, score, why he fits); and `email.md`:
+  ```
+  # Email: <Company> - <Role>
+  To: <address>
+  Subject: <Role> - Syed Abrar Ali (portfolio + resume)
+  Post: <post url>
+
+  ## Body
+  Hi <first name>,
+  ...
+  ```
+  The body is 5-7 short lines in Abrar's own voice ("Write as Abrar" rules): he saw their post, why
+  this role fits (specific to the post), 1-2 fitting real projects from `profile/resume.yaml`, he can
+  join by early January, portfolio https://syedabrar.framer.website, resume attached, then "Thanks,
+  Abrar" and his phone. No cover letter, no answers.yaml. Status `prepared`.
+- **Review page** shows it as an Email card: recipient, post link, subject, full text, Approve email /
+  Skip, and a note box (a note is an edit to the email, applied before sending).
+- **Night run** (Part A) schedules approved emails from his Gmail in Dia, resume attached, for the
+  next weekday 9:30-10:30 am IST, then sets status `applied` and `sent:` / `followup_due:` (+6 days)
+  in meta.yaml. Never the same address twice. It also records replies as `reply:` in meta.yaml.
+- **Follow-up**: when `followup_due` <= today, status is `applied`, and meta.yaml has no `reply` and
+  no `followup_sent`, the morning run writes `applications/<id>/followup.md` (same format; a 2-3 line
+  polite nudge, no new claims). The review page shows a Follow-up card (decision doc `<id>--followup`);
+  after Approve the night run replies in the same Gmail thread. At most one follow-up per address.
 
 Prefer auto jobs: when two jobs score close, keep the auto one, and say in `why` when a job
 needs his browser. Final reply adds "K submitted for you" when the run submitted any.
