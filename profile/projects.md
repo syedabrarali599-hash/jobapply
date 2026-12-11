@@ -25,11 +25,11 @@ Rules that come with it:
 - Qualitative outcome only (clearer hierarchy).
 
 **BMI Tonic + MUI design system**
-- Tonic already existed; **Abrar did not create Tonic.** He built the Tonic + MUI hybrid: Tonic
+- Tonic is BMI's design system. **Abrar helped build Tonic (he did about half of it; he did not create it alone or originate it)** and he created the Tonic + MUI hybrid himself (confirmed 2026-12-11). Safe to say: "helped build Tonic, about half of it" and "created the Tonic + MUI hybrid". Not "created Tonic" or "Design Systems Lead". The hybrid: Tonic
   colors -> semantic tokens -> MUI palette and naming, in Figma Variables, light and dark themes,
   applied to the royalty dashboard. Bridged the brand and the MUI codebase without replacing either.
 
-**Encore** (corporate travel: organizer/admin + employee booking)
+**Encore** (corporate travel: organizer/admin + employee booking). Screens are NOT public: never on the portfolio site or in public posts; fine to show in interviews (confirmed 2026-12-11).
 - Multi-role workflows, event and booking management, dashboards, booking flows for both roles.
 - AI stories for Encore are in `ai_usage.md`.
 
@@ -67,3 +67,5 @@ to Abrar. Tenet: his UX/IA work is in `ai_usage.md`; use only that.
 Figma, FigJam, Miro, Framer, MUI, Claude, Photoshop, Illustrator, Lottie, Spline (all on the resume),
 plus Adobe XD, Unicorn Studio and After Effects (not on the resume; name them only when a form asks
 about tools he has used, and only on projects where they were actually used).
+
+**Titles:** his job titles were never "Jr."; use the titles in resume.yaml (confirmed 2026-12-11).
