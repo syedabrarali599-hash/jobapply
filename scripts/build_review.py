@@ -11,6 +11,12 @@ Decisions are stored in the artifact's db collection "decisions", one doc per jo
 Email jobs (meta.yaml platform: email, from LinkedIn hiring posts) show as Email cards built from
 applications/<id>/email.md (To:/Subject:/Post: lines, then the text under "## Body"). An applied email
 job with a followup.md and no followup_sent/reply in meta.yaml shows a follow-up card, doc id "<id>--followup".
+Referrals (data/referrals.csv + referrals/<id>/meta.yaml) show in a Referrals section:
+  channel email    -> a "Referral email" card from referrals/<id>/email.md (status prepared; follow-up as above)
+  channel linkedin -> profile link, the messages in referrals/<id>/linkedin.md ("## Connection note",
+                      "## No note", "## After accept", "## Referral blurb", "## Nudge") with Copy buttons, and
+                      Sent / Accepted / Replied / Skip (+ Nudge sent) buttons. Shown while status is prepared,
+                      sent, accepted or nudged. Their decision doc keeps <decision>_at times, e.g. accepted_at.
 """
 import csv, json, sys
 from pathlib import Path
@@ -103,8 +109,47 @@ for r in rows:
                              steps=steps(m, a), auto=auto, asks=asks))
     else:
         approved.append(dict(id=r["id"], name=f'{r["company"]} · {r["title"]}', url=r["url"], co="", resume="", cover="", steps=""))
+def read_sections(path):
+    """'## Title' sections of a markdown file -> {title lowercased: text}."""
+    out, key = {}, None
+    for line in path.read_text().splitlines():
+        if line.startswith("## "):
+            key = line[3:].strip().lower(); out[key] = []
+        elif key:
+            out[key].append(line)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+LI_KEYS = {"connection note": "note", "no note": "nonote", "after accept": "followup",
+           "referral blurb": "blurb", "nudge": "nudge"}
+refs = []
+ref_csv = ROOT / "data/referrals.csv"
+job_by_id = {r["id"]: r for r in rows}
+for r in (csv.DictReader(open(ref_csv)) if ref_csv.exists() else []):
+    d = ROOT / "referrals" / r["id"]
+    if not (d / "meta.yaml").exists():
+        continue
+    m = yaml.safe_load((d / "meta.yaml").read_text()) or {}
+    job = job_by_id.get(r["job_id"], {})
+    base = dict(id=r["id"], company=r["company"], person=r["name"], title=r["title"], profile=r["linkedin_url"],
+                job=job.get("title", ""), job_url=job.get("url", ""), why=m.get("why", ""), channel=r["channel"],
+                status=r["status"])
+    if r["channel"] == "email":
+        follow = (r["status"] == "emailed" and (d / "followup.md").exists()
+                  and not m.get("followup_sent") and not m.get("reply"))
+        if r["status"] != "prepared" and not follow:
+            continue
+        e = read_email(d / ("followup.md" if follow else "email.md"))
+        e.setdefault("to", r["email"]); e.setdefault("post", r["linkedin_url"])
+        refs.append(dict(base, id=r["id"] + ("--followup" if follow else ""), kind="email", followup=follow,
+                         label="Referral follow-up" if follow else "Referral email", email=e,
+                         title=f'{r["name"]} ({r["title"]})', score="@", linklabel="Their LinkedIn",
+                         resume="" if follow else assets.get(f'{r["id"]}/resume.pdf', "")))
+    elif r["channel"] == "linkedin" and r["status"] in ("prepared", "sent", "accepted", "nudged"):
+        sec = read_sections(d / "linkedin.md") if (d / "linkedin.md").exists() else {}
+        refs.append(dict(base, msgs={v: sec.get(k, "") for k, v in LI_KEYS.items()}))
+
 date = max((r["found_on"] for r in rows), default="")
-data = json.dumps(dict(jobs=jobs, others=others, approved=approved, total=len(rows), date=date), ensure_ascii=False).replace("<", "\\u003c")
+data = json.dumps(dict(jobs=jobs, others=others, approved=approved, refs=refs, total=len(rows), date=date), ensure_ascii=False).replace("<", "\\u003c")
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -145,6 +190,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .more table{width:100%;border-collapse:collapse;margin-top:4px}.more td{padding:4px 0;border-bottom:1px solid var(--line);vertical-align:top}.more td:first-child{color:var(--mute);width:42%;padding-right:8px}
 .more tr.ask td{background:var(--ask)}
 .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:2px}
+.msg{margin:10px 0 0}.msg .body{margin:4px 0 6px}
 .more.mail td:first-child{width:22%}.body{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:10px 12px;margin:10px 0 6px;font-size:15px}
 .more input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:8px}
 h2{font-size:18px;margin:28px 0 8px;font-weight:600}
@@ -157,6 +203,9 @@ h2{font-size:18px;margin:28px 0 8px;font-weight:600}
 <p class="sub">Tap Approve to send, Skip to drop. Claude applies only to approved jobs.</p>
 <div class="note" id="dbnote" hidden></div>
 <div class="list" id="jobs"></div>
+<h2 id="rh" hidden>Referrals</h2>
+<p class="sub" id="rsub" hidden>Emails: approve and Claude sends them from your Gmail. LinkedIn: you send these yourself; copy, paste, then tap what happened.</p>
+<div class="list" id="refs" hidden></div>
 <h2 id="ah" hidden>Approved</h2>
 <div class="list" id="appr" hidden></div>
 <h2 id="oh" hidden>Also found (weaker fit)</h2>
@@ -183,14 +232,41 @@ function emailRow(j) {
   const d = decisions[j.id] || {}, e = j.email || {};
   return `<div class="row ${esc(d.decision || '')}" id="${esc(j.id)}">
     <div class="sc">${esc(j.score)}<i><b style="width:${Math.max(0, Math.min(100, +j.score || 0))}%"></b></i></div>
-    <div><div class="who"><span class="tag">${j.followup ? 'Follow-up' : 'Email'}</span> ${esc(j.company)} <span>· ${esc(j.title)}</span></div><div class="why">${esc(j.why)}</div>
-      <div class="links">${link(e.post, 'LinkedIn post')}${link(j.resume, 'Resume attached')}</div></div>
+    <div><div class="who"><span class="tag">${esc(j.label || (j.followup ? 'Follow-up' : 'Email'))}</span> ${esc(j.company)} <span>· ${esc(j.title)}</span></div><div class="why">${esc(j.why)}</div>
+      <div class="links">${link(e.post, j.linklabel || 'LinkedIn post')}${link(j.job_url, 'Job post')}${link(j.resume, 'Resume attached')}</div></div>
     <div class="btns">${btns(j.id, d, [[j.followup ? 'Approve follow-up' : 'Approve email', 'approved']])}</div>
     <div class="more mail"><table><tr><td>To</td><td>${esc(e.to)}</td></tr><tr><td>Subject</td><td>${esc(e.subject || (j.followup ? 'Re: your first email (same thread)' : ''))}</td></tr></table>
       <div class="body">${esc(e.body)}</div>
       <div class="why">Claude schedules it from your Gmail for the next weekday morning, after you approve.</div>
       <input id="n-${esc(j.id)}" placeholder="Change anything in this email? (optional)" value="${esc(d.note || '')}" aria-label="Edit to the email"></div></div>`;
 }
+
+const MSG = {note: 'Connection note', nonote: 'If you send without a note: first message after they accept', followup: 'After they accept', blurb: 'Blurb they can paste into the referral form', nudge: 'Nudge (no reply after 4 days)'};
+function refState(r) {
+  const d = decisions[r.id] || {};
+  const st = d.decision || r.status || 'prepared';
+  const days = d.accepted_at ? (Date.now() - Date.parse(d.accepted_at)) / 864e5 : 0;
+  return {d, st, nudge: st === 'accepted' && days >= 4};
+}
+function liRow(r) {
+  const {d, st, nudge} = refState(r);
+  const show = st === 'prepared' ? ['note', 'nonote'] : st === 'accepted' ? ['followup', 'blurb'].concat(nudge ? ['nudge'] : []) : [];
+  const state = {prepared: 'Send a connection request with this note (or without one), then tap Sent.',
+    sent: 'Waiting for them to accept. Tap Accepted when they do.',
+    accepted: nudge ? 'No reply after 4 days: send the nudge once, then tap Nudge sent.' : 'They accepted: send the message below with the blurb, then wait for a reply.',
+    nudged: 'Nudge sent. Tap Replied if they answer.', replied: 'They replied ✓ Add a note if they referred you.', skipped: 'Skipped.'}[st] || '';
+  const msgs = show.filter(k => r.msgs[k]).map(k => `<div class="msg"><div class="why"><b>${MSG[k]}</b> · ${r.msgs[k].length} characters</div>
+    <div class="body">${esc(r.msgs[k])}</div><button class="b" data-rcopy="${esc(r.id)}" data-k="${k}">${copied === r.id + k ? 'Copied ✓' : 'Copy'}</button></div>`).join('');
+  const b = (dec, label) => `<button class="b${st === dec ? ' ok' : ''}" data-rid="${esc(r.id)}" data-d="${dec}">${st === dec ? label + ' ✓' : label}</button>`;
+  return `<div class="row ${st === 'skipped' ? 'skipped' : ''}" id="${esc(r.id)}"><div class="sc" style="font-size:18px">in</div>
+    <div><div class="who"><span class="tag">LinkedIn</span> ${esc(r.person)} <span>· ${esc(r.title)} at ${esc(r.company)}</span></div>
+      <div class="why">${esc(r.why)}</div><div class="links">${link(r.profile, 'Their profile')}${link(r.job_url, 'Job post')}</div></div>
+    <div></div>
+    <div class="more"><div class="why">${state}</div>${msgs}
+      <div class="btns" style="flex-wrap:wrap;margin-top:10px">${b('sent', 'Sent')}${b('accepted', 'Accepted')}${nudge || st === 'nudged' ? b('nudged', 'Nudge sent') : ''}${b('replied', 'Replied')}${b('skipped', 'Skip')}</div>
+      <input id="n-${esc(r.id)}" placeholder="Note for Claude, e.g. 'referred me for the Sr Product Designer role'" value="${esc(d.note || '')}" aria-label="Note"></div></div>`;
+}
+function refRow(r) { return r.kind === 'email' ? emailRow(r) : liRow(r); }
 
 function row(j) {
   if (j.kind === 'email') return emailRow(j);
@@ -221,6 +297,9 @@ function render() {
   document.getElementById('jobs').innerHTML = D.jobs.map(row).join('') || '<div class="empty">New matches will appear here after the next daily run.</div>';
   const o = document.getElementById('others');
   o.innerHTML = D.others.map(other).join(''); o.hidden = document.getElementById('oh').hidden = !D.others.length;
+  const rf = document.getElementById('refs'), refs = D.refs || [];
+  rf.innerHTML = refs.map(refRow).join('');
+  rf.hidden = document.getElementById('rh').hidden = document.getElementById('rsub').hidden = !refs.length;
   const ap = document.getElementById('appr');
   ap.innerHTML = (D.approved || []).map((a, i) => {
     const dd = decisions[a.id] || {};
@@ -255,6 +334,19 @@ function render() {
 
 function showNote(t) { const n = document.getElementById('dbnote'); n.textContent = t; n.hidden = !t; }
 
+async function refDecide(id, decision) {
+  if (busy[id]) return;
+  if (!db) { showNote('Saving is not available in this view. Open this page on claude.ai while signed in.'); return; }
+  busy[id] = true;
+  const prev = decisions[id] || {}, at = new Date().toISOString();
+  const note = (document.getElementById('n-' + id) || {}).value ?? prev.note ?? '';
+  const next = {...prev, decision, note, at, [decision + '_at']: at};
+  decisions[id] = next; render();
+  try { await db.doc('decisions/' + id).set(next); }
+  catch (e) { decisions[id] = prev; render(); showNote('Could not save that. Please tap again.'); }
+  finally { busy[id] = false; }
+}
+
 async function decide(id, decision) {
   if (busy[id]) return;
   if (!db) { showNote('Saving is not available in this view. Open this page on claude.ai while signed in.'); return; }
@@ -286,6 +378,12 @@ document.addEventListener('click', e => {
     return; }
   const m = e.target.closest('[data-more]');
   if (m) { open[m.dataset.more] = !open[m.dataset.more]; render(); return; }
+  const rc = e.target.closest('[data-rcopy]');
+  if (rc) { const r = (D.refs || []).find(x => x.id === rc.dataset.rcopy), k = rc.dataset.k;
+    navigator.clipboard.writeText(r.msgs[k]).then(() => { copied = r.id + k; render(); }, () => showNote('Copy was blocked here. Open the page on claude.ai and try again.'));
+    return; }
+  const rb = e.target.closest('button[data-rid]');
+  if (rb) { refDecide(rb.dataset.rid, rb.dataset.d); return; }
   const b = e.target.closest('button[data-id]');
   if (b) decide(b.dataset.id, b.dataset.d);
 });
