@@ -149,6 +149,11 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
 5. **Verify, score, prepare** as in "Daily run" above (plus a `submit_plan.json` for no-login forms): only live postings, score ≥ 70, at most 15
    new per day, every one with `meta.yaml` (incl. a `why` line under ~80 chars), tailored
    resume, cover letter, answers. One page per resume. Never invent facts.
+   Big-company track: also check every company in `data/big_companies.yaml` on its own careers site
+   (`scripts/fetch_page.js`, or web search "<company> careers UX designer Hyderabad" when the url is
+   empty; save a working url back into the file). Any UX/UI/product/experience design role in Hyderabad
+   that passes the hard filters is shortlisted from score 60 instead of 70 (the 15-a-day cap still
+   applies; mark `why` "big co"). Most need an account (Workday etc.): they are browser jobs.
    Then the "Referrals" step and the "Recruitment agencies" step (targets, up to 3 agency emails,
    `docs/agencies.md`, new `data/inbox.csv` messages) below.
 6. **Publish**: upload new PDFs with `upload_asset`, add urls to `data/review_assets.json`,

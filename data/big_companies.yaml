@@ -1,0 +1,23 @@
+# Big-company track (Abrar asked 2026-12-12): large employers with Hyderabad offices.
+# The morning run checks each company's own careers search for UX / UI / product / experience design
+# roles in Hyderabad, 2-6 yrs minimum. Fix or add a careers URL here when you find the right one.
+# Big-company jobs are shortlisted from score 60 (not 70), still Hyderabad-only and within the hard filters.
+companies:
+  - {name: Microsoft, careers: "https://jobs.careers.microsoft.com/global/en/search?q=designer&lc=Hyderabad%2C%20Telangana%2C%20India"}
+  - {name: Google, careers: "https://www.google.com/about/careers/applications/jobs/results/?q=UX%20designer&location=Hyderabad%2C%20Telangana%2C%20India"}
+  - {name: Amazon, careers: "https://www.amazon.jobs/en/search?base_query=UX+designer&loc_query=Hyderabad%2C+Telangana%2C+India"}
+  - {name: Salesforce, careers: ""}
+  - {name: Oracle, careers: ""}
+  - {name: ServiceNow, careers: ""}
+  - {name: Deloitte, careers: ""}
+  - {name: Micron, careers: ""}
+  - {name: Accenture, careers: ""}
+  - {name: Infosys, careers: ""}
+  - {name: TCS, careers: ""}
+  - {name: Wipro, careers: ""}
+  - {name: Cognizant, careers: ""}
+  - {name: LTIMindtree (LTM), careers: "https://ltm.ripplehire.com/candidate/?token=xviyQvbnyYZdGtozXoNm&lang=en&source=CAREERSITE#list/geo=India"}
+  - {name: Nagarro, careers: ""}
+  - {name: Qualcomm, careers: ""}
+  - {name: Novartis, careers: ""}
+  - {name: Providence, careers: ""}
