@@ -143,7 +143,9 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
    Also take every `unverified` row with source `post:linkedin` and prepare it as an email job
    (see "Hiring-post emails"); score it from the notes (the cloud can't open LinkedIn posts).
    Skip anything already in `data/jobs.csv` (same company + similar title).
-4. **Submit** approved auto jobs (see "Submitting approved jobs").
+4. **Submit** approved auto jobs (see "Submitting approved jobs"). Weekend hold: on Saturday and Sunday
+   (IST) submit nothing; keep them `approved` and say "M approved, will be submitted Monday morning".
+   Monday's run submits them so they land before recruiters start the week.
 5. **Verify, score, prepare** as in "Daily run" above (plus a `submit_plan.json` for no-login forms): only live postings, score ≥ 70, at most 15
    new per day, every one with `meta.yaml` (incl. a `why` line under ~80 chars), tailored
    resume, cover letter, answers. One page per resume. Never invent facts.
@@ -186,7 +188,7 @@ Two kinds of approved job:
   LinkedIn posts for hiring managers asking for portfolios by email (source `post:linkedin`, see
   "Hiring-post emails"), schedules approved emails and follow-ups from his Gmail, works at a slow
   human pace (`scripts/pause.sh`; ~1.5-2 h a night, at most 6 Naukri searches), and fills and submits
-  approved browser jobs in Abrar's **Dia** browser (the Claude extension runs there; tools are
+  approved browser jobs (weekend hold: not on the Friday and Saturday night runs; the Sunday night run submits them) in Abrar's **Dia** browser (the Claude extension runs there; tools are
   named `mcp__claude-in-chrome__*`), then marks them `applied`. His
   Approve is the go-ahead: don't ask him again before Submit. Stop only for sign-in, captcha, OTP,
   assessment, fees or a question `answers.yaml` doesn't cover. Everything else (decisions, no-login submits, search, prepare, publish) stays in
