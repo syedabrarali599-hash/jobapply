@@ -63,7 +63,7 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
      6–7 yrs = 11; above 7 skip. Abrar has 3 yrs but works at a 5–6 yr level: never call him
      "short" on years or cut role/skills points for it. A 5–8 yr role with good fit gets shortlisted.
    - location_fit 10, pay_fit 10, company_and_freshness 10 (posted < 30 days scores high)
-   Write a one-line reason in notes. ≥ 70 → `shortlisted`. Keep the best 5–10 per day.
+   Write a one-line reason in notes. ≥ 70 → `shortlisted`. Keep the best 10–15 per day.
 4. **Prepare** each shortlisted job in `applications/<id>/`:
    - `job.md`: posting URL, apply URL, platform, key requirements (near-verbatim), score
      breakdown, and *why Abrar fits* (3 bullets mapping requirements to resume evidence).
@@ -138,7 +138,7 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
    (see "Hiring-post emails"); score it from the notes (the cloud can't open LinkedIn posts).
    Skip anything already in `data/jobs.csv` (same company + similar title).
 4. **Submit** approved auto jobs (see "Submitting approved jobs").
-5. **Verify, score, prepare** as in "Daily run" above (plus a `submit_plan.json` for no-login forms): only live postings, score ≥ 70, at most 10
+5. **Verify, score, prepare** as in "Daily run" above (plus a `submit_plan.json` for no-login forms): only live postings, score ≥ 70, at most 15
    new per day, every one with `meta.yaml` (incl. a `why` line under ~80 chars), tailored
    resume, cover letter, answers. One page per resume. Never invent facts.
 6. **Publish**: upload new PDFs with `upload_asset`, add urls to `data/review_assets.json`,
