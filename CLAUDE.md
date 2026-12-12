@@ -221,7 +221,7 @@ Two kinds of approved job:
   blocked or the profile is hidden (`profile/portal_profile.md` has the text and privacy state). It also searches
   LinkedIn posts for hiring managers asking for portfolios by email (source `post:linkedin`, see
   "Hiring-post emails"), schedules approved emails and follow-ups from his Gmail, works at a slow
-  human pace (`scripts/pause.sh`; ~1.5-2 h a night, Naukri: last 7 days, up to 12 searches x 3 pages, at most 60 Naukri page loads, full stop for the night at any captcha or warning), and fills and submits
+  human pace (`scripts/pause.sh`; ~1.5-2 h a night, Naukri: last 7 days, up to 12 searches x 3 pages, at most 60 Naukri page loads, full stop for the night at any captcha or warning; one-click "I'm interested" on up to 6 well-fitting Hyderabad design jobs a night, never a form), and fills and submits
   approved browser jobs (weekend hold: not on the Saturday night run; the Sunday night run submits them) in Abrar's **Dia** browser (the Claude extension runs there; tools are
   named `mcp__claude-in-chrome__*`), then marks them `applied`. His
   Approve is the go-ahead: don't ask him again before Submit. Stop only for sign-in, captcha, OTP,
