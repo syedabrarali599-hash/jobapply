@@ -37,16 +37,76 @@ Rules that come with it:
 - Redesign, brand direction, UI/UX, built solo in Framer with Framer CMS; project-first case
   studies so new work can be added without redesigning pages. No traffic/lead metrics.
 
+## Told by Abrar himself (voice note, 2026-12-12): safe to describe, not resume bullets without his OK
+
+These come straight from Abrar, so they are as trustworthy as `resume.yaml`. No metrics on any of them:
+never invent one. NDA status not yet confirmed for any of them. **All five were Enspirit client or
+internal work, not freelance** (confirmed 2026-12-12): say "at Enspirit" / "for a client at Enspirit".
+
+**Seeneemaa** (he says "Cinema"): a platform for the film industry
+- It connects casting teams (casting directors, production recruiters) with people who want to work
+  in films: actors, musicians, models and other performers.
+- He owned it end to end, on his own: client calls twice a week, research, the admin side, the user side,
+  the branding and the website.
+- The client already had rough screens. He reworked them: cleaner user flows, fewer clicks, and a better
+  information architecture.
+- Look and feel: dark mode by default (light mode too), a yellow/gold accent after starting with red, and
+  a spotlight theme across the UI to give it a movie feel. The website is very visual.
+- A new industry for him; he picked it up quickly.
+- Screens can be shown (not on the portfolio site yet). No public link.
+- Matches: media and entertainment, marketplaces, branding, visual-heavy UI, websites, client-facing work.
+
+**Empath / emPath**: branding for a corporate travel booking platform (a separate product and client
+from Encore; never mix the two)
+- He did the whole branding.
+- No competitor had a glassy look, so he went with a glass style to stand out.
+- Colors taken from a Picasso painting for a natural feel. Friendly and fresh, but still corporate,
+  with soft gradients.
+- Also parts of the portal UI, like the event-details page (making event dates and booking deadlines
+  clearer; see ai_usage.md), and the GBTA booth deck.
+- Don't say he designed the whole Empath app: branding plus parts of the portal.
+- Matches: branding, travel and booking, B2B products that want to feel friendly.
+
+**Baseline**: an AI-driven (agentic) design system
+- The idea: a designer or PM types a prompt, and an AI agent builds the screens in the team's own design
+  style, not its own.
+- He built the Figma component library, the matching coded components (with Claude), patterns made
+  from those components, and documentation the agent reads: what each component is for, and how to use
+  it and how not to.
+- He researched how agentic design systems work before writing the docs.
+- The idea came from Enspirit's head of design; he built the whole thing. Say "built", not "came up with".
+- It's done and in use at Enspirit on an internal project. Small changes no longer need a designer every
+  time, so work moves faster. No numbers.
+- Grew out of his earlier Figma plugin, Adopt.
+- Matches: design systems, AI products, teams that want to design faster.
+
+**BookMyCA** (Enspirit client): a platform for CA, GST, registration and other legal work for
+businesses; main competitor IndiaFilings. Website: https://www.bookmyca.com/
+- He designed the whole website in Figma and built it with Claude.
+- Branding and logo: the letter "B" (for BookMyCA, not a bee) drawn as a friendly mascot with eyes in
+  the middle; the shape also reads as a calendar. The check mark in the bottom of the B works as a smile,
+  as "done", and as a CA's tick. The eyes blink in some places.
+- Rich, corporate, slightly serious style. He drew custom illustrations and animated them in light HTML
+  with Claude, so the site stays fast.
+- He set up an icon system: brand rules saved in a ChatGPT project, so new icons match the brand instead
+  of coming from public icon libraries.
+- (Replaces the old note "ownership was limited": Abrar corrected it on 2026-12-12.)
+- Matches: fintech, legal and B2B services, logos and branding, illustration, websites.
+
+**Sportster**: a sports booking app; he designed the whole website (not the app): bold fonts, strong
+visuals, app screens shown through the page.
+Matches: sports and consumer apps, websites.
+
+**Wording rule:** keep it simple. Plain sentences with a few design terms (user flows, information
+architecture, design system...), never a wall of jargon. And a term only goes in if he really did it:
+Seeneemaa's research was looking into the industry and the existing screens, not user interviews.
+
 ## Other projects (limited detail: name them, keep claims small)
 
 | Project | What it was | Safe to say |
 |---|---|---|
 | BMI Licensee Portal | BMI licensing portal, separate from the dashboard | He has project exposure to it; no detailed responsibilities yet |
-| Empath / emPath | Branding + portal UI (travel/events) | Empath branding; portal UI incl. an event-details page, exploring clearer event dates vs booking deadlines. **Not** "designed the whole Empath travel app" |
-| Seeneemaa | Platform and website | Worked on it; no detail |
-| Sportster | Landing page | Designed a landing page |
 | Safe Decisions | Usability testing | Usability-testing exposure; no method, participants or findings |
-| BookMyCA | Website/design work | Contributed; ownership was limited. Don't say he led it |
 | Landeed Vault | Product-design assignment | Reframed a document locker into proactive property monitoring ("Watch -> Notice -> Act"); removed date selection from the core flow; chatbot as support, not the USP; custom icon system |
 | IIDM | Customer portal | Copy for registration and login, including OTP messaging |
 | PlaySports+ | Animation/storyboard | Reviewed the storyboard and visual presentation, explored how template UI cards sit around explanatory text |
@@ -57,8 +117,8 @@ AURA (testing automation), Deem, Starship: Enspirit products. Don't attribute de
 to Abrar. Tenet: his UX/IA work is in `ai_usage.md`; use only that.
 
 ## Points that disagree with other files (other files win)
-- Baseline: the notes say not to claim it generates code; Abrar's own account (`ai_usage.md`) says
-  Claude builds working front ends from it. Use `ai_usage.md`.
+- Baseline: the notes say not to claim it generates code; Abrar's own account (`ai_usage.md` and the
+  2026-12-12 voice note above) says agents build working screens from it. Use his account.
 - Gender: notes said "not specified"; Abrar confirmed Male.
 - College: confirmed 2026-12-10: **B.Tech in Mechanical Engineering, MLR Institute of Technology and
   Management (MLRITM)**, Dundigal, Hyderabad. Not B.E., and not "MLR Institute of Technology".

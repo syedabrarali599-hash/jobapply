@@ -12,7 +12,7 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `profile/answers.yaml` | Standard form answers (CTC, notice, relocation...). |
 | `profile/ai_usage.md` | Real examples of how Abrar uses AI (Claude, ChatGPT, Figma AI). Use for any AI question on a form. |
 | `profile/about_me.md` | First-person bios (long/short/one line), personal details, interests for profile fields. |
-| `profile/projects.md` | Every project incl. ones not on the resume, with what is safe to claim. Lower trust than resume.yaml; for forms, cover letters, interviews. |
+| `profile/projects.md` | Project bank: every project, what is safe to claim, and a `Matches:` line (industries/kinds of work it fits). Pick from it for every email, cover letter and form answer (see "Matching projects"). |
 | `data/jobs.csv` | Every job ever found, one row each, with score and status. Never delete rows. |
 | `applications/<id>/` | One folder per shortlisted job (see below). |
 | `scripts/render.js` | `node scripts/render.js resume\|cover <in.yaml> <out.pdf>` |
@@ -74,8 +74,9 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
      (the review page is built from this).
    - `tailoring.yaml` → `python3 scripts/tailor.py applications/<id>/tailoring.yaml` writes
      `resume.yaml` and `resume.pdf` (must be 1 page). Only headline/summary are free text.
+     `project_order` picks the best-matching 3-4 projects from `projects` + `extra_projects`.
    - `cover_letter.yaml` → render `cover_letter.pdf`. 3–4 short paragraphs, specific to the
-     company and role, citing 2 real projects. No clichés, no flattery, under 300 words.
+     company and role, citing the 2 projects that best match the company (see "Matching projects"). No clichés, no flattery, under 300 words.
    - `answers.yaml`: every form question the posting/platform asks, with the answer, taken
      from `profile/answers.yaml`. Unknowns marked `ASK`.
    Set status `prepared`.
@@ -104,6 +105,25 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
   Lead the headline and summary with what the posting is about; mention dashboards first only when the
   role is dashboard- or data-heavy.
 - Keep to one page. Check the rendered PDF.
+
+## Matching projects (set by Abrar 2026-12-12)
+
+Every application text points to the project of Abrar's that is closest to what the company does,
+not Nike/BMI by default. Read the company's product, industry and (for studios) their own case
+studies, then pick from `profile/projects.md` using each project's `Matches:` line:
+media/entertainment or marketplaces → Seeneemaa · fintech, legal, B2B services, logos → BookMyCA ·
+design systems, AI tools → Baseline or BMI Tonic + MUI · branding → Empath, BookMyCA, Seeneemaa ·
+travel/booking → Encore (screens private), Empath · consumer/mobile, e-commerce → Nike · data,
+dashboards, enterprise → BMI · websites → Enspirit website, BookMyCA, Sportster.
+- Emails, cover letters, form answers, referral and studio emails: any project in the bank, said as
+  Enspirit work ("at Enspirit" / "for a client at Enspirit"), only what the bank says is safe.
+- Resume: the 4 default projects plus the optional `extra_projects` in `profile/resume.yaml`
+  (Seeneemaa, BookMyCA, Baseline, Empath); `project_order` picks 3-4. With an optional project in,
+  trim with `project_bullet_order` (about 7-8 project bullets in all) so it stays one page. Projects not in resume.yaml
+  (Sportster, Landeed Vault...) never go on a resume.
+- Wording: simple sentences, a design term only here and there (user flows, information
+  architecture, design system...), never a wall of jargon. No numbers except Nike's 6+ min → ~2 min.
+  No NDA line until Abrar confirms which projects were under NDA.
 
 ## Applying rules
 
@@ -159,8 +179,8 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
    empty; save a working url back into the file). Any UX/UI/product/experience design role in Hyderabad
    that passes the hard filters is shortlisted from score 60 instead of 70 (the 15-a-day cap still
    applies; mark `why` "big co"). Most need an account (Workday etc.): they are browser jobs.
-   Then the "Referrals" step and the "Recruitment agencies" step (targets, up to 3 agency emails,
-   `docs/agencies.md`, new `data/inbox.csv` messages) below.
+   Then the "Referrals" step, the "Recruitment agencies" step (targets, up to 3 agency emails,
+   `docs/agencies.md`, new `data/inbox.csv` messages) and the "Design studios" step below.
 6. **Publish**: upload new PDFs with `upload_asset`, add urls to `data/review_assets.json`,
    `python3 scripts/build_review.py data/review_assets.json`, `get_artifact` for the live
    version, `publish_files` `out/review/index.html`. The page shows only `prepared` jobs.
@@ -228,7 +248,7 @@ ever sent without his Approve on the review page.
   ...
   ```
   The body is 5-7 short lines in Abrar's own voice ("Write as Abrar" rules): he saw their post, why
-  this role fits (specific to the post), 1-2 fitting real projects from `profile/resume.yaml`, he can
+  this role fits (specific to the post), 1-2 matching real projects (see "Matching projects"), he can
   join by early January, portfolio https://syedabrar.framer.website, resume attached, then "Thanks,
   Abrar" and his phone. No cover letter, no answers.yaml. Status `prepared`.
 - **Review page** shows it as an Email card: recipient, post link, subject, full text, Approve email /
@@ -292,7 +312,7 @@ Night run sends approved referral emails exactly like hiring-post emails (Gmail 
 same address twice across jobs and referrals, resume attached, marks `emailed`, records replies), and
 finds people for targets in Part E (view only).
 
-Final reply adds "R referral cards" when there are new ones.
+Final reply adds "R referral cards" when there are new ones, and "S studio emails" when there are new studio cards.
 
 ### Recruitment agencies (free for Abrar; set up 2026-12-12)
 
@@ -323,6 +343,38 @@ ids `ref-agency-<agency-slug>` in `data/referrals.csv`.
   The morning run lists new ones in the final reply ("N recruiter messages on Naukri"), sets them `seen`,
   and prepares any Hyderabad design role they name like any other job. Flag fee/Aadhaar/PAN/WhatsApp-only
   asks as likely scams.
+
+### Design studios (set up 2026-12-12)
+
+Hyderabad design studios and digital agencies (client work: UI/UX, product, branding, websites) often
+hire without posting. Reach them with an email that matches one of *their* projects to one of Abrar's.
+Same machinery as referrals: ids `ref-studio-<slug>` in `data/referrals.csv`, drafts in `referrals/<id>/`,
+review-page card "Studio email", night run sends approved ones (14b), never the same address twice.
+- **Targets** (morning run, keep ~20-30 active): web search "UI UX design studio Hyderabad", "product
+  design agency Hyderabad", "branding and digital agency Hyderabad", Clutch/GoodFirms/DesignRush lists, and
+  the studios' own sites. Keep only studios with an office in Hyderabad, **roughly 15-20+ people** (LinkedIn
+  company size, team page or Clutch), real client work on their site, and a likely budget of **6 LPA or
+  more** (skip tiny freelancer outfits). Never Enspirit/Enterpi. Row: id `ref-studio-<slug>`, company,
+  status `target`, notes `studio · ~<size> · work: <1-2 of their projects> · roles: <open design roles or none> · match: <Abrar's project>`.
+  Discretion (Abrar accepts the risk, but be a little careful): skip studios that clearly share clients or
+  founders with Enspirit; never mention Enspirit's clients' internal details.
+- **Research each target**: their Work/Case studies page (pick 1-2 projects) and Careers page (open
+  design roles go into data/jobs.csv as normal jobs too). Pick the closest real match from
+  `profile/projects.md`. **No honest match → no email** (set `closed`, note why).
+- **Who to email**: the careers/jobs/hello address published on the studio's own site (row
+  `ref-studio-<slug>-desk`, `email_source` = that page), or a founder/design lead whose email is written
+  out publicly (`ref-studio-<slug>-<person>`). Never a guessed address. No email → the night run's Part E
+  may find a founder/design lead on LinkedIn (status `target` studios count as targets there): LinkedIn card,
+  Abrar sends it.
+- **Email** (`referrals/<id>/email.md` + tailored `resume.pdf` with the matching project in `project_order`;
+  `meta.yaml` `why` e.g. "their fintech site ↔ BookMyCA · open role" ). Post: line = the studio project page.
+  Subject: "<Role> at <Studio> - Syed Abrar Ali" (open role) or "UI/UX designer - Syed Abrar Ali (portfolio)".
+  Body 5-7 short lines, "Write as Abrar": the specific project of theirs he saw, the similar project he did
+  at Enspirit and how it went (from projects.md, simple words, a design term here and there), then either
+  "I think I'd fit your <Role> opening" (open role, link it) or "if you have a design role open now or soon,
+  I'd love to be considered"; can join by early January; portfolio https://syedabrar.framer.website;
+  resume attached; "Thanks, Abrar" + phone. **At most 3 studio emails a day** on the review page.
+  Follow-up: same rule as hiring-post emails (one, after 6 days, no reply).
 
 Prefer auto jobs: when two jobs score close, keep the auto one, and say in `why` when a job
 needs his browser. Final reply adds "K submitted for you" when the run submitted any.

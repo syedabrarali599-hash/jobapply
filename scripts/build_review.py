@@ -12,7 +12,7 @@ Email jobs (meta.yaml platform: email, from LinkedIn hiring posts) show as Email
 applications/<id>/email.md (To:/Subject:/Post: lines, then the text under "## Body"). An applied email
 job with a followup.md and no followup_sent/reply in meta.yaml shows a follow-up card, doc id "<id>--followup".
 Referrals (data/referrals.csv + referrals/<id>/meta.yaml) show in a Referrals section:
-  channel email    -> a "Referral email" card from referrals/<id>/email.md (status prepared; follow-up as above)
+  channel email    -> a "Referral email" card ("Studio email" for ref-studio-*, "Agency email" for ref-agency-*) from referrals/<id>/email.md (status prepared; follow-up as above)
   channel linkedin -> profile link, the messages in referrals/<id>/linkedin.md ("## Connection note",
                       "## No note", "## After accept", "## Referral blurb", "## Nudge") with Copy buttons, and
                       Sent / Accepted / Replied / Skip (+ Nudge sent) buttons. Shown while status is prepared,
@@ -152,7 +152,8 @@ for r in (csv.DictReader(open(ref_csv)) if ref_csv.exists() else []):
         e = read_email(d / ("followup.md" if follow else "email.md"))
         e.setdefault("to", r["email"]); e.setdefault("post", r["linkedin_url"])
         refs.append(dict(base, id=r["id"] + ("--followup" if follow else ""), kind="email", followup=follow,
-                         label="Referral follow-up" if follow else "Referral email", email=e,
+                         label=("Studio" if r["id"].startswith("ref-studio-") else "Agency" if r["id"].startswith("ref-agency-")
+                                else "Referral") + (" follow-up" if follow else " email"), email=e,
                          ptitle=r["title"], co=co_slug(r["company"]), score="@", linklabel="Their LinkedIn",
                          resume="" if follow else assets.get(f'{r["id"]}/resume.pdf', "")))
     elif r["channel"] == "linkedin" and r["status"] in ("prepared", "sent", "accepted", "nudged"):

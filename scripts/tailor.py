@@ -7,7 +7,9 @@ tailoring.yaml keys (all optional):
   headline: new headline
   summary: new summary
   experience_bullet_order: [2, 0, 1, 3]      # indexes into the master bullets of the first job
-  project_order: [bmi, nike, encore, website] # project ids; any left out are dropped
+  project_order: [bmi, nike, encore, website] # project ids; any left out are dropped. May also name
+                                              # ids from the master's extra_projects (seeneemaa, bookmyca,
+                                              # baseline, empath); keep 4 at most for one page.
   project_bullet_order: {nike: [1, 0, 2]}     # per-project bullet order (indexes); omitted = keep
   skills_order: {Design: [UX Design first...]} # items must already exist in the master group
 
@@ -35,12 +37,17 @@ def main(path):
     if "experience_bullet_order" in t:
         b = master["experience"][0]["bullets"]
         r["experience"][0]["bullets"] = [b[i] for i in t["experience_bullet_order"]]
+    pool = master["projects"] + (master.get("extra_projects") or [])
+    r.pop("extra_projects", None)
     if "project_order" in t:
-        by_id = {p["id"]: p for p in r["projects"]}
+        by_id = {p["id"]: copy.deepcopy(p) for p in pool}
+        unknown = [i for i in t["project_order"] if i not in by_id]
+        if unknown:
+            sys.exit(f"project_order names projects not in the master resume: {unknown}")
         r["projects"] = [by_id[i] for i in t["project_order"]]
     for pid, order in (t.get("project_bullet_order") or {}).items():
         p = next(p for p in r["projects"] if p["id"] == pid)
-        orig = next(p for p in master["projects"] if p["id"] == pid)["bullets"]
+        orig = next(p for p in pool if p["id"] == pid)["bullets"]
         p["bullets"] = [orig[i] for i in order]
     for group, items in (t.get("skills_order") or {}).items():
         g = next(s for s in r["skills"] if s["group"] == group)

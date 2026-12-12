@@ -69,6 +69,36 @@ projects:
       - Redesigned and built the Enspirit website solo in Framer, covering brand direction, CMS setup, and development.
       - Replaced generic agency messaging with project-first case studies and a CMS-driven content model, so new work ships without redesigning pages.
 
+# Optional projects (approved by Abrar 2026-12-12). Not on the default resume: a tailoring.yaml pulls
+# one in by listing its id in project_order (e.g. [seeneemaa, nike, bmi, website]). Keep 4 projects max
+# so the resume stays one page. Full notes: profile/projects.md.
+extra_projects:
+  - id: seeneemaa
+    name: Seeneemaa
+    subtitle: Film Industry Talent Platform
+    bullets:
+      - "Owned the project end to end: client calls, research, user flows, admin and user sides, branding and website."
+      - Reworked the client's early screens into cleaner flows with fewer clicks and a better information architecture.
+      - Built a dark, spotlight-themed visual identity to give the product a movie feel.
+  - id: bookmyca
+    name: BookMyCA
+    subtitle: Website & Brand Identity
+    bullets:
+      - Designed the full website in Figma and built it with Claude; live at bookmyca.com.
+      - "Created the logo and brand: the letter \"B\" as a friendly mascot that doubles as a calendar and a check mark."
+  - id: baseline
+    name: Baseline
+    subtitle: Agentic Design System
+    bullets:
+      - "Built a design system that AI agents use to create screens in the team's own style: a Figma library, matching coded components and documentation for the agent."
+      - Now in use at Enspirit on an internal project, so small UI changes no longer need a designer.
+  - id: empath
+    name: Empath
+    subtitle: Brand Identity for a Corporate Travel Platform
+    bullets:
+      - Created the full brand identity, with a glassy look no competitor was using and colors drawn from a Picasso painting.
+      - Kept it friendly and fresh but still corporate, using soft gradients across the product.
+
 skills:
   - group: Design
     items: [UI/UX Design, Product Design, UI Design, Visual Design, UX Research, Accessibility (WCAG), User Flows, Wireframing, Prototyping, Usability Testing, Information Architecture, Interaction Design, Responsive Design, Mobile-First Design, Dashboard Design]
