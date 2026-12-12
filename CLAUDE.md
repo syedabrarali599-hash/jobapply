@@ -142,6 +142,8 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
    Naukri, Indeed, foundit, Instahyre, Wellfound or Cutshort in Abrar's browser. Verify, score and
    prepare those like any other job (open the posting; if the cloud can't open it, score it from
    the notes and mark it a browser job in `why`).
+   Also take every `unverified` row with source `gmail:<site>` (job-alert emails the night run read in
+   Gmail, Part G): verify, score and prepare them like `night:<site>` rows.
    Also take every `unverified` row with source `post:linkedin` and prepare it as an email job
    (see "Hiring-post emails"); score it from the notes (the cloud can't open LinkedIn posts).
    Skip anything already in `data/jobs.csv` (same company + similar title).

@@ -22,3 +22,7 @@ a plus); also a 2-3 yr UI/UX role. Notice immediate to 15 days. Send resume + de
 
 ## Application log
 - 2026-12-12: prepared (email.md + tailored resume.pdf)
+
+## Log
+- 2026-12-12: email scheduled to jhanshi.g@techno-facts.com for 2026-12-14 09:47 IST (Gmail "Send scheduled for Mon 14 Dec, 09:47"), resume.pdf attached
+- Follow-up due: 2026-12-20
