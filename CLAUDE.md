@@ -180,7 +180,7 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
    empty; save a working url back into the file). Any UX/UI/product/experience design role in Hyderabad
    that passes the hard filters is shortlisted from score 60 instead of 70 (the 15-a-day cap still
    applies; mark `why` "big co"). Most need an account (Workday etc.): they are browser jobs.
-   Then the "Referrals" step, the "Recruitment agencies" step (targets, up to 3 agency emails,
+   Then "Outreach for every job" (people for newly approved jobs), the "Referrals" step, the "Recruitment agencies" step (targets, up to 3 agency emails,
    `docs/agencies.md`, new `data/inbox.csv` messages) and the "Design studios" step below.
 6. **Publish**: upload new PDFs with `upload_asset`, add urls to `data/review_assets.json`,
    `python3 scripts/build_review.py data/review_assets.json`, `get_artifact` for the live
@@ -189,7 +189,8 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
 8. **Final reply = the notification Abrar reads on his phone.** At most 4 short lines:
    "N new applications to approve: https://claude.ai/artifact/W3x3KpgUHqzpJNJ9gNJNZe",
    then the top 1-3 as "Company - Role (score)", then "M approved, waiting to be submitted"
-   if any, and "N recruiter messages on Naukri" when data/inbox.csv got new ones. If nothing new:
+   if any, "N recruiter messages on Naukri" when data/inbox.csv got new ones, and "Emails paused until <date>" while
+   data/email_pause.txt is active. If nothing new:
    "No new strong matches today." Nothing else.
 
 ### Submitting approved jobs
@@ -275,12 +276,12 @@ email_source, channel, status, last_update, notes.
   strong-fit product/SaaS companies with a Hyderabad office (B2B, dashboards, design systems).
   Never Enspirit/Enterpi. Add new targets in the morning run as jobs appear; set `closed` when the
   company has no open role and no person is in progress.
-- A person row (`id ref-<company-slug>-<person-slug>`), added by the night run (Part E) with status
-  `found`. `email` only if publicly published (`email_source` says where; never a guessed pattern);
+- A person row (`id ref-<company-slug>-<person-slug>`), added by the night run (Part E) or by the morning
+  run's web research ("Outreach for every job", studios) with status `found`. `email` only if publicly published (`email_source` says where; never a guessed pattern);
   `channel` = `email` if there is one, else `linkedin`. Never anyone currently at Enspirit/Enterpi.
 - Statuses: `target` → `found` → `prepared` (drafts ready, on the review page) →
   email: `approved` → `emailed` → `replied` / `referred` ·
-  LinkedIn: `sent` → `accepted` → `nudged` → `replied` / `referred` · side exits `skipped`, `no_reply`, `closed`.
+  LinkedIn: `sent` → `accepted` → `nudged` → `replied` / `referred` · side exits `skipped`, `no_reply`, `closed`, `bounced` (see "Email safety").
 
 Morning run, "Referrals" step (after preparing jobs, before publishing):
 1. Copy decisions for `ref-*` docs into referrals.csv (`decision` → status; `<decision>_at` → last_update;
@@ -314,6 +315,64 @@ same address twice across jobs and referrals, resume attached, marks `emailed`, 
 finds people for targets in Part E (view only).
 
 Final reply adds "R referral cards" when there are new ones, and "S studio emails" when there are new studio cards.
+
+### Outreach for every job (set by Abrar 2026-12-13)
+
+Applying is never the last step. Every approved job also gets direct, personal outreach to people at that
+company, through the Referrals machinery (person rows in `data/referrals.csv` with that `job_id`).
+
+- **When**: in the morning run that collects a job's `approved` decision (and, once, for jobs already
+  `approved`/`applied` in the last 30 days that have no outreach yet). Email jobs (`post:linkedin`) already
+  write to the hiring manager: count that as the first contact and add at most one more person.
+- **Never delay the application for it.** The job is submitted as usual (Approve means submit). An outreach
+  email for a job is only sent once that job is `applied`, so "I've just applied for <Role>" is true. At big
+  companies with referral programmes the formal referral credit may be lost; the referrer can still message
+  the recruiter, which is what helps.
+- **Who** (research in the cloud: the posting itself, the careers/contact/team pages, the company's hiring
+  posts found by web search, people's portfolios, Dribbble/Behance/Medium/GitHub, talks; the night run's
+  Part E adds LinkedIn names):
+  1. The recruiter / HR / talent-acquisition person handling the role (or design hiring), or the
+     careers@/hr@/jobs@ address published on the company's own site.
+  2. 1-2 design people: design manager / head of design / design lead, or a designer on the team
+     (MLRITM alumni and 2nd-degree connections first).
+  Add each as a person row (`ref-<company-slug>-<person-slug>`, job_id set, status `found`, `email` only
+  if written out publicly, `email_source` = where; else channel `linkedin`). Add the `ref-<company-slug>`
+  target row if it isn't there.
+- **Prepare** in the same run (Referrals step 2): recruiter/HR = "I've just applied for <Role> (link)",
+  2-3 lines why he fits with one matching project, portfolio, resume attached; design person = the
+  referral ask; no email = LinkedIn card. Mark the recruiter one with `label: Recruiter email` in its
+  meta.yaml. Every text personal and different; never the same wording to two people.
+- **At most 2 people per company at a time** (rows in `prepared`/`approved`/`emailed`/`sent`/`accepted`/
+  `nudged`): normally the recruiter/HR + one design person. Extra people stay `found` as backup. An email
+  that got its one follow-up and 7 more days without a reply becomes `no_reply`; only then prepare the next.
+- **Stop on reply**: once anyone at the company replies (a row `replied`/`referred`, or `reply:` in a job's
+  meta.yaml), set the company's other open rows to `closed` ("someone replied <date>") and prepare no one
+  else there. Abrar takes it from there.
+- **The list per job**: `applications/<id>/job.md` gets an `## Outreach` section listing each person (name,
+  role, channel, status), updated each run. The review page shows a job's outreach cards together, with
+  "Approve all" for that company's emails.
+- **Queue**: don't let more than ~10 approved-but-unsent emails pile up (sending is 5 a night); prepare new
+  outreach only when the queue is below that.
+
+### Email safety (Gmail; set by Abrar 2026-12-13)
+
+Abrar's Gmail is the address he uses everywhere: it must never get flagged. Every email Claude prepares
+or schedules follows this.
+- **5 emails a night in total**: job emails, recruiter/referral, studio and agency emails and follow-ups
+  together. Order: (1) follow-ups in existing threads, (2) hiring-post emails and recruiter/HR emails for
+  jobs he applied to, (3) referral asks to design people, (4) studio emails, (5) agency emails; oldest
+  approval first. The rest waits for the next night.
+- **No bounces**: only addresses written out in full on a public page (`email_source` = that page). Never
+  guess or pattern-build one, and never use email-finder tools (Hunter, Apollo, RocketReach, etc.).
+- **Personal**: each email written for that person, plain text, one portfolio link (plus the job link),
+  resume PDF attached, no tracking, no mail-merge tools. Scheduled one by one at different times between
+  9:30 and 10:30 am IST on a weekday.
+- **Never the same address twice**, at most one follow-up, never anyone who said no.
+- **Pause on trouble**: the night run checks Gmail for bounces (mailer-daemon, "Address not found",
+  "message blocked") every night. A bounce, or anyone saying the email landed in spam: that row becomes
+  `bounced`, `data/email_pause.txt` gets "paused until <date + 3 days>: <reason>", no new emails go out
+  until then (replies to people who answered are fine), and Abrar gets an alert. The morning run mentions
+  an active pause in its final reply.
 
 ### Recruitment agencies (free for Abrar; set up 2026-12-12)
 
@@ -370,11 +429,25 @@ review-page card "Studio email", night run sends approved ones (14b), never the 
   website), picking the 1-2 nearest to the studio's general kind of work (apps/mobile → Nike; enterprise,
   SaaS, data → BMI; websites/branding → Enspirit website; booking/multi-role products → Encore). Note
   `match: default (<projects>)` in the row; everything else (email, resume, limits) stays the same.
-- **Who to email**: the careers/jobs/hello address published on the studio's own site (row
-  `ref-studio-<slug>-desk`, `email_source` = that page), or a founder/design lead whose email is written
-  out publicly (`ref-studio-<slug>-<person>`). Never a guessed address. No email → the night run's Part E
-  may find a founder/design lead on LinkedIn (status `target` studios count as targets there): LinkedIn card,
-  Abrar sends it.
+- **Who to reach: people first, not just careers@** (set by Abrar 2026-12-13). For every target studio,
+  research the people: founder(s), creative director, head of design / design director, design lead, and
+  the HR / talent person if they have one. Look in the cloud first: the studio's About/Team page, its
+  blog and posts, founders' personal sites, Dribbble/Behance/Medium, talks and interviews, the Clutch
+  profile (owner's name), LinkedIn profiles found by web search. The night run's Part E adds LinkedIn
+  names for studios still without people. One row each: `ref-studio-<slug>-<person>`; a published
+  careers@/jobs@/hello@ address is its own row `ref-studio-<slug>-desk` (`email_source` = that page).
+  Email only an address written out in full on a public page (see "Email safety"); no email → LinkedIn
+  card, Abrar sends it.
+  **Who first** (at most 2 people per studio at a time, see "Outreach for every job"):
+  - Small studio (under ~50 people): the most senior design person with a public email (founder,
+    creative director, head of design), else the design lead. careers@/hello@ only if no person has a
+    public email.
+  - Bigger studio (~50+): one design person (head of design / design lead) plus the HR/talent person, or
+    the careers@ address when no HR person has a public email.
+  - The next person only after an active one ends with `no_reply`; nobody else once anyone there replies.
+  A person's email is written to them: mention their own work (a project they led, a post or talk of
+  theirs), then the studio email below, ending with a referral-style ask: "would you be open to a quick
+  chat, or pointing me to the right person for design hiring?".
 - **Email** (`referrals/<id>/email.md` + tailored `resume.pdf` with the matching project in `project_order`;
   `meta.yaml` `why` e.g. "their fintech site ↔ BookMyCA · open role" ). Post: line = the studio project page.
   Subject: "<Role> at <Studio> - Syed Abrar Ali" (open role) or "UI/UX designer - Syed Abrar Ali (portfolio)".

@@ -17,6 +17,8 @@ Referrals (data/referrals.csv + referrals/<id>/meta.yaml) show in a Referrals se
                       "## No note", "## After accept", "## Referral blurb", "## Nudge") with Copy buttons, and
                       Sent / Accepted / Replied / Skip (+ Nudge sent) buttons. Shown while status is prepared,
                       sent, accepted or nudged. Their decision doc keeps <decision>_at times, e.g. accepted_at.
+  A company's referral cards sit together under a header; with 2+ undecided emails it offers "Approve all".
+  referrals/<id>/meta.yaml `label:` (e.g. "Recruiter email") overrides the card label.
 """
 import csv, json, sys
 from pathlib import Path
@@ -152,14 +154,17 @@ for r in (csv.DictReader(open(ref_csv)) if ref_csv.exists() else []):
         e = read_email(d / ("followup.md" if follow else "email.md"))
         e.setdefault("to", r["email"]); e.setdefault("post", r["linkedin_url"])
         refs.append(dict(base, id=r["id"] + ("--followup" if follow else ""), kind="email", followup=follow,
-                         label=("Studio" if r["id"].startswith("ref-studio-") else "Agency" if r["id"].startswith("ref-agency-")
-                                else "Referral") + (" follow-up" if follow else " email"), email=e,
+                         label=(m.get("label") or ("Studio" if r["id"].startswith("ref-studio-") else "Agency" if r["id"].startswith("ref-agency-")
+                                else "Referral") + " email").replace(" email", " follow-up") if follow else
+                               (m.get("label") or ("Studio" if r["id"].startswith("ref-studio-") else "Agency" if r["id"].startswith("ref-agency-")
+                                else "Referral") + " email"), email=e,
                          ptitle=r["title"], co=co_slug(r["company"]), score="@", linklabel="Their LinkedIn",
                          resume="" if follow else assets.get(f'{r["id"]}/resume.pdf', "")))
     elif r["channel"] == "linkedin" and r["status"] in ("prepared", "sent", "accepted", "nudged"):
         sec = read_sections(d / "linkedin.md") if (d / "linkedin.md").exists() else {}
         refs.append(dict(base, msgs={v: sec.get(k, "") for k, v in LI_KEYS.items()}))
 
+refs.sort(key=lambda x: (x["company"].lower(), x["job"]))
 date = max((r["found_on"] for r in rows), default="")
 data = json.dumps(dict(jobs=jobs, others=others, approved=approved, refs=refs, total=len(rows), date=date), ensure_ascii=False).replace("<", "\\u003c")
 
@@ -234,6 +239,8 @@ input.in{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;b
 .msg .h b{color:var(--ink);font-weight:600}
 .msg .h button{min-height:36px;padding:0 12px;font-size:14px}
 .steps{color:var(--mute);font-size:14px;margin:8px 0 0}
+.grp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 -2px;color:var(--mute);font-size:14px}
+.grp b{color:var(--ink,inherit);font-size:15px}.grp .b{margin-left:auto}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px 16px;color:var(--mute)}
 .foot{color:var(--mute);font-size:13px;margin-top:24px}
 .viewer{position:fixed;inset:0;z-index:20;background:rgba(10,11,12,.6);display:flex;align-items:stretch;justify-content:center;padding:max(2vh,8px) max(2vw,8px)}
@@ -256,7 +263,7 @@ input.in{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;b
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <section id="s-jobs"><h2>To approve <span id="c-jobs"></span></h2><div class="stack" id="jobs"></div></section>
 <section id="s-mail" hidden><h2>Emails <span id="c-mail"></span></h2><p class="hint">Hiring managers who asked for a portfolio by email. Claude schedules approved ones from your Gmail for a weekday morning.</p><div class="stack" id="mail"></div></section>
-<section id="s-refs" hidden><h2>Referrals <span id="c-refs"></span></h2><p class="hint">Emails: approve and Claude sends them. LinkedIn: you send these yourself; copy, paste, then tap what happened.</p><div class="stack" id="refs"></div></section>
+<section id="s-refs" hidden><h2>Outreach <span id="c-refs"></span></h2><p class="hint">Recruiters, designers and studios at companies you applied to or want to join. Emails: approve and Claude sends them (5 a day at most). LinkedIn: you send these yourself; copy, paste, then tap what happened.</p><div class="stack" id="refs"></div></section>
 <section id="s-appr" hidden><h2>Approved <span id="c-appr"></span></h2><div class="stack" id="appr"></div></section>
 <section id="s-others" hidden><h2>Also found <span id="c-others"></span></h2><p class="hint">Weaker fits. Tap Prepare and Claude gets one ready on the next run.</p><div class="stack" id="others"></div></section>
 <p class="foot" id="foot"></p>
@@ -346,6 +353,25 @@ function liCard(r) {
     <input class="in" id="n-${esc(r.id)}" placeholder="Note for Claude, e.g. 'referred me'" value="${esc(d.note || '')}" aria-label="Note"></article>`;
 }
 const refCard = r => r.kind === 'email' ? emailCard(r) : liCard(r);
+const openMail = xs => xs.filter(r => r.kind === 'email' && !(decisions[r.id] || {}).decision);
+function refGroups(refs) {
+  const g = new Map();
+  for (const r of refs) { if (!g.has(r.company)) g.set(r.company, []); g.get(r.company).push(r); }
+  return [...g];
+}
+function fillRefs(refs) {
+  const box = document.getElementById('refs');
+  box.innerHTML = refGroups(refs).map(([co, xs]) => {
+    const jobs = [...new Set(xs.map(r => r.job).filter(Boolean))], left = openMail(xs);
+    const hdr = xs.length > 1 ? `<div class="grp"><b>${esc(co)}</b><span>${jobs.length ? 'for ' + esc(jobs.join(', ')) + ' · ' : ''}${xs.length} people</span>${left.length > 1 ? `<button class="b ok" data-all="${esc(co)}">Approve all ${left.length} emails</button>` : ''}</div>` : '';
+    return hdr + xs.map(refCard).join('');
+  }).join('');
+  document.getElementById('s-refs').hidden = !refs.length;
+}
+async function approveAll(co) {
+  const xs = openMail((D.refs || []).filter(r => r.company === co));
+  for (const r of xs) await decide(r.id, 'approved');
+}
 
 function otherCard(o) {
   const d = decisions[o.id] || {};
@@ -386,10 +412,10 @@ function render() {
   const total = left + mleft + refs.filter(r => r.kind === 'email' && !(decisions[r.id] || {}).decision).length;
   document.getElementById('h').textContent = D.jobs.length || refs.length ? (total ? `${total} to approve` : 'All done for today') : 'Nothing to approve today';
   fill('jobs', formJobs, jobCard, 'New matches appear here after the next daily run.');
-  fill('mail', mailJobs, emailCard); fill('refs', refs, refCard);
+  fill('mail', mailJobs, emailCard); fillRefs(refs);
   fill('appr', D.approved || [], approvedCard); fill('others', D.others, otherCard);
   const counts = {jobs: [formJobs.length, left], mail: [mailJobs.length, mleft], refs: [refs.length, 0], appr: [(D.approved || []).length, 0], others: [D.others.length, 0]};
-  const names = {jobs: 'To approve', mail: 'Emails', refs: 'Referrals', appr: 'Approved', others: 'Also found'};
+  const names = {jobs: 'To approve', mail: 'Emails', refs: 'Outreach', appr: 'Approved', others: 'Also found'};
   document.getElementById('nav').innerHTML = Object.keys(names).filter(k => counts[k][0]).map(k =>
     `<button data-go="${k}" class="${counts[k][1] ? 'hot' : ''}">${names[k]}<b>${counts[k][1] || counts[k][0]}</b></button>`).join('');
   for (const k in counts) document.getElementById('c-' + k).textContent = counts[k][1] ? `${counts[k][1]} left of ${counts[k][0]}` : counts[k][0] || '';
@@ -486,6 +512,8 @@ document.addEventListener('click', e => {
     return; }
   const m = e.target.closest('[data-more]');
   if (m) { open[m.dataset.more] = !open[m.dataset.more]; render(); return; }
+  const ab = e.target.closest('button[data-all]');
+  if (ab) { approveAll(ab.dataset.all); return; }
   const rb = e.target.closest('button[data-rid]');
   if (rb) { refDecide(rb.dataset.rid, rb.dataset.d); return; }
   const b = e.target.closest('button[data-id]');
