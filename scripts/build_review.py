@@ -724,7 +724,7 @@ function renderKpis(need) {
   const left = need.filter(x => !x.done).length;
   const appr = D.all.filter(r => ['approved', 'scheduled'].includes(liveStatus(r))).length;
   const applied = D.all.filter(r => ['applied', 'interview', 'offer', 'rejected'].includes(liveStatus(r))).length;
-  const emailed = listItems('emails').length, replies = listItems('replies').length;
+  const emailed = listItems('emails').filter(x => !x.sched).length, replies = listItems('replies').length;
   const sch = D.events.filter(e => e.kind === 'sched'), next = sch.map(e => e.date).sort()[0];
   const iv = D.all.filter(r => ['interview', 'offer'].includes(r.status)).length;
   const K = [
@@ -821,7 +821,7 @@ function fillFilters() {
 }
 
 /* ---------- tile lists ---------- */
-const LIST_TITLE = {review: 'To review', approved: 'Approved, being submitted', applied: 'Applied', emails: 'Emails sent', replies: 'Replies', interviews: 'Interviews'};
+const LIST_TITLE = {review: 'To review', approved: 'Approved, being submitted', applied: 'Applied', emails: 'Emails: scheduled and sent', replies: 'Replies', interviews: 'Interviews'};
 function listItems(key) {
   const jobRow = (r, d) => ({k: 'row', id: r.id, icon: '', a: r.company, b: r.title, sc: r.score, d});
   if (key === 'review') return needItems().filter(x => !x.done);
@@ -836,6 +836,8 @@ function listItems(key) {
     const st = key === 'emails' ? ['emailed', 'replied', 'referred', 'no_reply'] : ['replied', 'referred'];
     for (const p of D.people) if (p.name && (key === 'replies' || p.channel === 'email') && st.includes(p.status) && !seen.has(p.id))
       xs.push({k: 'ev', id: p.id, icon: kind, a: `${p.name} · ${p.company}`, b: p.title, d: ''});
+    if (key === 'emails') for (const e of D.events) if (e.kind === 'sched')
+      xs.unshift({k: 'ev', id: e.id, icon: 'clock', sched: true, tip: 'Scheduled in your Gmail, not sent yet', a: e.text.split(' · ')[0], b: 'Scheduled · ' + e.text.split(' · ').slice(1).join(' · '), d: e.date >= TODAY ? rel(e.date) : 'Checking'});
     return xs;
   }
   return [];
