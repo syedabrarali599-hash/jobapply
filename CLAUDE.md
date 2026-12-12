@@ -83,6 +83,10 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
    Set status `prepared`.
 5. **Review page** (artifact slug `eb426da7-3953-4b57-aec9-0b2de8942d31`,
    https://claude.ai/artifact/W3x3KpgUHqzpJNJ9gNJNZe):
+   - It is a one-screen dashboard (set up 2026-12-13): counts, Needs you, Coming up, What happened, stats,
+     All jobs; cards open in a side panel. `build_review.py` computes everything (no tokens). "What happened"
+     reads run commit messages into `data/run_log.json` (commit it): keep subjects as
+     `Daily run YYYY-MM-DD: ...` / `Night run YYYY-MM-DD Part X: ...`.
    - Upload new PDFs with `upload_asset`; add their `/_blob/` urls to `data/review_assets.json`.
    - `python3 scripts/build_review.py data/review_assets.json`, then `publish_files` with
      slug + base_version (`get_artifact` gives the live version), file `out/review/index.html`.
