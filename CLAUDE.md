@@ -361,7 +361,11 @@ review-page card "Studio email", night run sends approved ones (14b), never the 
   founders with Enspirit; never mention Enspirit's clients' internal details.
 - **Research each target**: their Work/Case studies page (pick 1-2 projects) and Careers page (open
   design roles go into data/jobs.csv as normal jobs too). Pick the closest real match from
-  `profile/projects.md`. **No honest match → no email** (set `closed`, note why).
+  `profile/projects.md`. **No close match → still pitch them** (set by Abrar 2026-12-12; never `closed`
+  for this): use the default project list (the 4 default resume projects: Nike, BMI, Encore, Enspirit
+  website), picking the 1-2 nearest to the studio's general kind of work (apps/mobile → Nike; enterprise,
+  SaaS, data → BMI; websites/branding → Enspirit website; booking/multi-role products → Encore). Note
+  `match: default (<projects>)` in the row; everything else (email, resume, limits) stays the same.
 - **Who to email**: the careers/jobs/hello address published on the studio's own site (row
   `ref-studio-<slug>-desk`, `email_source` = that page), or a founder/design lead whose email is written
   out publicly (`ref-studio-<slug>-<person>`). Never a guessed address. No email → the night run's Part E
@@ -371,7 +375,8 @@ review-page card "Studio email", night run sends approved ones (14b), never the 
   `meta.yaml` `why` e.g. "their fintech site ↔ BookMyCA · open role" ). Post: line = the studio project page.
   Subject: "<Role> at <Studio> - Syed Abrar Ali" (open role) or "UI/UX designer - Syed Abrar Ali (portfolio)".
   Body 5-7 short lines, "Write as Abrar": the specific project of theirs he saw, the similar project he did
-  at Enspirit and how it went (from projects.md, simple words, a design term here and there), then either
+  at Enspirit and how it went (with a default project, don't call it "similar": say what he liked about
+  their work, then what he did on his project) (from projects.md, simple words, a design term here and there), then either
   "I think I'd fit your <Role> opening" (open role, link it) or "if you have a design role open now or soon,
   I'd love to be considered"; can join by early January; portfolio https://syedabrar.framer.website;
   resume attached; "Thanks, Abrar" + phone. **At most 3 studio emails a day** on the review page.
