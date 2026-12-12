@@ -16,6 +16,8 @@
 //   "success": "thank you|application (has been )?(received|submitted)"
 // }
 // Writes form_filled.png (before submit) and form_result.png + submit_result.txt (after) next to the plan.
+// With --submit it also writes submitted.yaml: every question as the form labels it and the exact answer
+// sent (the review page shows it as "What I entered").
 const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
@@ -42,9 +44,26 @@ const { chromium } = require('playwright');
   }
   const captcha = await page.evaluate(() => !!document.querySelector('iframe[src*="recaptcha"],iframe[src*="hcaptcha"],.g-recaptcha,.h-captcha,iframe[src*="turnstile"]'));
   if (captcha) throw new Error('captcha on the form: stop and hand this one to Abrar');
+  const entered = [];
+  const labelOf = el => el.evaluate(e => {
+    const clean = t => (t || '').replace(/\bRequired\.?/g, '').replace(/\s+/g, ' ').replace(/\s*\*\s*$/, '').trim();
+    let t = e.id ? (document.querySelector(`label[for="${CSS.escape(e.id)}"]`) || {}).innerText : '';
+    if (!t && e.closest('label')) t = e.closest('label').innerText;
+    t = clean(t || e.getAttribute('aria-label') || e.placeholder || e.name || '');
+    // radios/checkboxes: the question is the group's legend, the label is the option picked
+    const g = (e.type === 'radio' || e.type === 'checkbox') && e.closest('fieldset');
+    const q = g && g.querySelector('legend') ? clean(g.querySelector('legend').innerText) : '';
+    return q && q !== t ? [q, t] : [t, ''];
+  }).catch(() => ['', '']);
   for (const f of plan.fields) {
     const el = page.locator(f.sel).first();
     if (!(await el.count())) throw new Error(`field not found: ${f.sel}`);
+    if (!('click' in f) && !String(f.fill || '').includes('ASK')) {
+      const [q, opt] = await labelOf(el);
+      const a = 'fill' in f ? String(f.fill) : 'select' in f ? f.select : 'file' in f ? `${path.basename(f.file)} (attached)` : (opt || 'Yes (ticked)');
+      // public repo: never store a home address, birth date or ID number in the record
+      entered.push({ q: q || f.sel, a: /address|street|pin ?code|postal|zip|birth|aadhaar|pan\b|passport/i.test(q) && !/e-?mail/i.test(q) ? '(given)' : a });
+    }
     if ('fill' in f) {
       if (String(f.fill).includes('ASK')) {
         if (doSubmit) throw new Error(`unanswered field ${f.sel}`);
@@ -72,11 +91,17 @@ const { chromium } = require('playwright');
   console.log(JSON.stringify({ filled: plan.fields.length, invalid }, null, 1));
   if (!doSubmit) { console.log('Dry run: filled and screenshotted, not submitted.'); await browser.close(); return; }
   if (invalid.length) throw new Error('invalid fields, not submitting: ' + invalid.join(', '));
+  const yaml = require('js-yaml');
+  const rec = { submitted: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Kolkata' }).slice(0, 16) + ' IST',
+    how: 'Claude, cloud form submit', where: plan.url, exact: true, answers: entered };
+  fs.writeFileSync(path.join(dir, 'submitted.yaml'), yaml.dump(rec, { lineWidth: -1 }));
   await page.locator(plan.submit).first().click();
   await page.waitForTimeout(8000);
   const text = (await page.evaluate(() => document.body.innerText)).replace(/\s+\n/g, '\n');
   await page.screenshot({ path: path.join(dir, 'form_result.png'), fullPage: true });
   const ok = new RegExp((plan.success ? plan.success + '|' : '') + 'thank you|received|submitted|already applied', 'i').test(text);
+  rec.confirmation = ok ? (text.match(new RegExp('.{0,80}(' + (plan.success ? plan.success + '|' : '') + 'thank you|received|submitted).{0,120}', 'i')) || [''])[0].trim() : 'none seen (not confirmed)';
+  fs.writeFileSync(path.join(dir, 'submitted.yaml'), yaml.dump(rec, { lineWidth: -1 }));
   fs.writeFileSync(path.join(dir, 'submit_result.txt'), `${new Date().toISOString()}\n${ok ? 'CONFIRMED' : 'UNCONFIRMED'}\n${page.url()}\n\n${text.slice(0, 3000)}\n`);
   console.log(ok ? 'SUBMITTED: confirmation found' : 'SUBMITTED? no confirmation text found, check form_result.png');
   await browser.close();

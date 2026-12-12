@@ -1,0 +1,47 @@
+submitted: 2026-12-10 16:31 IST
+how: Claude, cloud form submit (Teamtailor)
+where: https://careersapac.wsa.com/jobs/8779311-experience-designer
+exact: true
+answers:
+- q: Are you based in Hyderabad/willing to relocate to Hyderabad?
+  a: 'Yes'
+- q: What is your Current CTC?
+  a: 4.2 LPA
+- q: What is your expected CTC?
+  a: 8-12 LPA
+- q: How long is your notice period?
+  a: 30 Days
+- q: How have you used AI-powered tools (e.g., Figma AI, Claude, ChatGPT, Copilot) to improve your design process, research, prototyping, or documentation? Please describe a real example.
+  a: I use Claude as a working partner while I keep the design decisions. On Encore Travel, I gave Claude four Figma screens through the Figma connection and turned them into one design.md (typography, spacing, grid, accessibility notes) that developers built from directly. When a Lottie chat animation showed an empty bubble on mobile, I used Claude to trace it to frame 192, where the bubble and its text started together. I moved the text fade-in 8 frames later and shared a before/after page with the client. I also built Baseline, a design system where Claude assembles working screens from our own tokens and components.
+- q: First name
+  a: Syed Abrar
+- q: Last name
+  a: Ali
+- q: Email
+  a: syedabrarali599@gmail.com
+- q: Phone
+  a: +91 9121478439
+- q: Resume
+  a: resume.pdf (attached)
+- q: Cover letter
+  a: 'Dear Hiring Team,
+
+
+    I''m applying for the Experience Designer role in WSA''s Hyderabad team. The posting asks for someone who can turn complex, medical-grade capabilities into intuitive experiences for both Hearing Care Professionals and consumers. That two-audience problem is the one I''ve worked on most.
+
+
+    At Enspirit I design both sides of two-sided products. For Nike''s Equipment Builder I designed the admin platform where administrators manage leagues, glove types, materials and releases, and the athlete-facing customization flow built on it. Usability testing with real athletes shaped a mobile-first, step-by-step redesign that cut completion time from over six minutes to about two.
+
+
+    I also care about how designs reach production. For BMI I built a hybrid design system that combined their Tonic design language with an in-progress MUI codebase. I extracted colors into semantic tokens, validated them across light and dark themes, and worked with developers so components shipped as designed. That is the token and component-library work your posting describes. I also use Claude and Figma AI in my day-to-day design work, both of which your posting lists among its preferred tools.
+
+
+    Helping people hear better is work I''d be proud of, and I''d value a conversation about how I could contribute to the CXD team. My portfolio, with these projects in more detail, is at syedabrar.framer.website.
+
+
+    Regards,
+
+    Syed Abrar Ali'
+- q: I have read the Privacy Policy and agree that WSA will store, process and use my personal information to process my job application
+  a: Yes (ticked)
+confirmation: none seen (not confirmed). WSA already had your own application from 24 Nov, so this one most likely did not count.

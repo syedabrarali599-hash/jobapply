@@ -24,6 +24,7 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `scripts/pause.sh` | Night run's human pacing: `scripts/pause.sh MIN MAX` sleeps an uneven random gap (own speed each night, some quick, some long; Bash timeout 600000) |
 | `scripts/shuffle.sh` | Random order of sites/keywords each night, so the night run has no pattern |
 | `scripts/notify.sh` | Phone alert via the ntfy app: `scripts/notify.sh "msg" [high]`. Topic is private, in `~/.jobapply_night/ntfy_topic` (never in this public repo) |
+| `applications/<id>/submitted.yaml` | What was entered on a submitted form: every question as worded and the exact answer, plus confirmation. Written by `submit_form.js --submit` and by the night run before each Submit; shown on the review page as "What I entered" (Abrar asked 2026-12-13) |
 | `applications/<id>/email.md` | Email jobs only (LinkedIn hiring posts): To/Subject/Post lines, then `## Body`. `followup.md` same format |
 | `data/referrals.csv` | Referral targets and people, one row each; never delete rows (see "Referrals") |
 | `referrals/<id>/` | Drafts per person: `meta.yaml` (`why`), `email.md` + `resume.pdf` (email) or `linkedin.md` (LinkedIn) |

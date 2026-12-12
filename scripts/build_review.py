@@ -184,10 +184,21 @@ def src_name(s):
     s = (s or "").lower()
     return next((v for k, v in SOURCES if k in s), "Other sites")
 
+def load_entered(i):
+    """applications/<id>/submitted.yaml: what was typed on the submitted form (shown as "What I entered")."""
+    f = ROOT / "applications" / i / "submitted.yaml"
+    if not f.exists():
+        return None
+    e = yaml.safe_load(f.read_text()) or {}
+    return dict(when=str(e.get("submitted", "")), how=str(e.get("how", "")), exact=bool(e.get("exact", True)),
+                note=str(e.get("note", "")), confirm=str(e.get("confirmation", "")),
+                answers=[[str(a.get("q", "")), str(a.get("a", ""))] for a in e.get("answers") or []])
+
 all_jobs = [dict(id=r["id"], company=r["company"], title=r["title"], score=r["score"], status=r["status"],
                  source=src_name(r["source"]), src=r["source"], url=r["url"], found=r["found_on"],
                  loc=short(r["location"]), exp=short(r["experience"]), pay=short(r["salary"]), notes=r["notes"],
-                 resume=assets.get(f'{r["id"]}/resume.pdf', ""), cover=assets.get(f'{r["id"]}/cover_letter.pdf', ""))
+                 resume=assets.get(f'{r["id"]}/resume.pdf', ""), cover=assets.get(f'{r["id"]}/cover_letter.pdf', ""),
+                 entered=load_entered(r["id"]))
             for r in rows]
 
 def ref_kind(i):
@@ -414,6 +425,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.r
 .det{border-top:1px dashed var(--line);margin-top:14px;padding-top:6px;font-size:14px}
 .det h3{font-size:13px;margin:12px 0 4px;color:var(--mute);font-weight:600}.det ul{margin:0;padding-left:18px}.det li{margin:0 0 4px}
 .det table{font-size:14px}.det td{padding:5px 0;cursor:auto}.det td:first-child{color:var(--mute);width:38%;padding-right:8px;padding-left:0}
+.entered{margin-top:12px}.entered h3{font-size:15px;margin:0}.entered .meta{color:var(--mute);font-size:13px;margin:2px 0 8px}
+.entered table{font-size:14px;width:100%;border-collapse:collapse}.entered td{padding:7px 0;vertical-align:top;border-top:1px solid var(--line);cursor:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.entered td:first-child{color:var(--mute);width:40%;padding-right:12px}.entered tr:hover{background:none}.entered .conf{font-size:14px;margin:10px 0 0}
 .det tr:hover{background:none}.det tr.ask td{background:var(--accs)}
 input.in{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:12px}
 .mail{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -657,7 +671,15 @@ function rowCard(r) {
   return `<article class="card">${head(r.company, r.title, r.score)}<div class="kv">${kv}</div>
     ${r.notes ? `<p class="why">${esc(r.notes)}</p>` : ''}
     <div class="files">${pdf(r.resume, 'Resume', 'Syed_Abrar_Ali_Resume.pdf', `Resume · ${r.company}`)}${pdf(r.cover, 'Cover letter', 'Syed_Abrar_Ali_Cover_Letter.pdf', `Cover letter · ${r.company}`)}${link(r.url, 'Job post')}</div>
-    ${r.status === 'found' ? actions(r.id, d, ['Prepare it', 'prepare']) : ''}</article>`;
+    ${r.status === 'found' ? actions(r.id, d, ['Prepare it', 'prepare']) : ''}</article>${enteredCard(r.entered)}`;
+}
+function enteredCard(e) {
+  if (!e || !(e.answers || []).length) return '';
+  return `<article class="card entered"><h3>What I entered</h3>
+    <p class="meta">${esc([e.when, e.how].filter(Boolean).join(' · '))}</p>
+    ${e.exact ? '' : `<p class="why">${esc(e.note || 'A summary from the run notes, not every question word for word.')}</p>`}
+    <table>${e.answers.map(([q, a]) => `<tr><td>${esc(q)}</td><td>${esc(a)}</td></tr>`).join('')}</table>
+    ${e.confirm ? `<p class="conf"><b>${/^none/i.test(e.confirm) ? 'No confirmation' : 'Confirmation'}:</b> ${esc(e.confirm.replace(/^none seen \(not confirmed\)\.?\s*/i, ''))}</p>` : ''}</article>`;
 }
 
 /* ---------- what goes in each list ---------- */
