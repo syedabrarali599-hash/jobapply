@@ -30,3 +30,5 @@
 - **Confirmation:** LinkedIn shows "Application submitted" on the job page.
 - **Sent:** Syed_Abrar_Ali_Resume_NationsBenefits.pdf (tailored). No cover-letter field on this form.
 - **Answers:** design experience 3 yrs; Figma 3 (numeric field); notice 20 days; current CTC 4.2; expected CTC 10; commute to Hyderabad: Yes. Did not follow the company page.
+
+- 2026-12-12: rejected (LinkedIn email: not moving forward with the application)
