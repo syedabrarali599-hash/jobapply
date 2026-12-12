@@ -10,6 +10,7 @@
 #   scripts/night_gate.sh mark PART skipped "reason"   -> only for a real blocker (sign-in, captcha, OTP,
 #                                               extension down, privacy unconfirmed, nothing to do)
 #   scripts/night_gate.sh status             -> the parts still to do and the minutes paused so far
+#   scripts/night_gate.sh next               -> the next 8 pm as ISO time (fireAt for the task's sleep after done)
 #   scripts/night_gate.sh release            -> stop early WITHOUT finishing: the next fire resumes
 #   scripts/night_gate.sh done               -> marks the night finished; refused while parts are open
 # Tonight's parts: CORE every night, plus EXTRA_ODD on odd night-dates, EXTRA_EVEN on even ones.
@@ -58,6 +59,10 @@ case "$1" in
     echo "recorded: $P $S. Still to do: $(open_parts)" ;;
   status)
     echo "Night of $KEY. Still to do: $(open_parts)"; echo "Paused so far: $(paused_min) min" ;;
+  next)
+    # The next 8 pm, as an ISO time for the task's one-time fireAt (the task sleeps until then once a night is done).
+    if [ "$H" -ge 20 ]; then D=$(date -v+1d +%F); else D=$(date +%F); fi
+    echo "${D}T20:00:00$(date +%z | sed -E 's/([0-9]{2})$/:\1/')" ;;
   release)
     rm -f "$LOCK"; echo "lock released; the next fire resumes with: $(open_parts)" ;;
   done)
@@ -65,5 +70,5 @@ case "$1" in
     if [ -n "$LEFT" ]; then echo "REFUSED: parts not recorded yet: $LEFT. Do them (or mark a real blocker), then run done again."; exit 1; fi
     if [ "$(paused_min)" -lt "$MIN_PAUSE_MIN" ]; then echo "WARNING: only $(paused_min) min of pauses tonight (expected $MIN_PAUSE_MIN+): say so in the final reply."; fi
     echo "$KEY" > "$STATE/done"; rm -f "$LOCK"; echo "night of $KEY marked done" ;;
-  *) echo "usage: $0 start|check RUN|mark PART done|skipped [reason]|status|release|done"; exit 1 ;;
+  *) echo "usage: $0 start|check RUN|mark PART done|skipped [reason]|status|next|release|done"; exit 1 ;;
 esac
