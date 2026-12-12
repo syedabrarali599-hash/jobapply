@@ -132,7 +132,9 @@ Abrar only taps Approve/Skip on the review page. Keep everything else off his pl
 2. **Collect decisions**: `db_list` slug `eb426da7-3953-4b57-aec9-0b2de8942d31`, collection `decisions`.
    Write them into `data/jobs.csv`: `approved` → status `approved`, `applied` → `applied`
    (log the date in job.md), `skipped` → `skipped`,
-   `prepare` → prepare that job in step 5. Apply any `note` to that job's files.
+   `prepare` → prepare that job in step 5, then DELETE its `prepare` decision doc (`db_write` op delete)
+   so the page shows it as a fresh card to approve (a leftover `prepare` doc hides it as already decided).
+   Apply any `note` to that job's files.
 3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3` (searches
    Hyderabad only), plus web search for the target titles + Hyderabad on
    company career pages / Greenhouse / Lever / Ashby / Workable. Skip postings older than 45 days.
