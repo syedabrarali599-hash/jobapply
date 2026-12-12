@@ -123,7 +123,7 @@ dashboards, enterprise → BMI · websites → Enspirit website, BookMyCA, Sport
   (Sportster, Landeed Vault...) never go on a resume.
 - Wording: simple sentences, a design term only here and there (user flows, information
   architecture, design system...), never a wall of jargon. No numbers except Nike's 6+ min → ~2 min.
-  No NDA line until Abrar confirms which projects were under NDA.
+  Never write an NDA line ("I can't share numbers because of NDA"): Abrar said no (2026-12-12).
 
 ## Applying rules
 

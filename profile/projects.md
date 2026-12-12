@@ -40,7 +40,7 @@ Rules that come with it:
 ## Told by Abrar himself (voice note, 2026-12-12): safe to describe, not resume bullets without his OK
 
 These come straight from Abrar, so they are as trustworthy as `resume.yaml`. No metrics on any of them:
-never invent one. NDA status not yet confirmed for any of them. **All five were Enspirit client or
+never invent one. Never mention an NDA in any application text (Abrar, 2026-12-12). **All five were Enspirit client or
 internal work, not freelance** (confirmed 2026-12-12): say "at Enspirit" / "for a client at Enspirit".
 
 **Seeneemaa** (he says "Cinema"): a platform for the film industry
