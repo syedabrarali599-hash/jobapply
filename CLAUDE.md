@@ -21,7 +21,8 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `scripts/tailor.py`, `scripts/build_review.py` | Tailored resume; review page |
 | `scripts/form_fields.js` | List an application form's fields: `node scripts/form_fields.js <url> "apply now"` |
 | `scripts/submit_form.js` | Fill a no-login form from `applications/<id>/submit_plan.json`; dry run by default, `--submit` sends |
-| `scripts/pause.sh` | Night run's human pacing: `scripts/pause.sh MIN MAX` sleeps a random, never-repeated gap |
+| `scripts/pause.sh` | Night run's human pacing: `scripts/pause.sh MIN MAX` sleeps an uneven random gap (own speed each night, some quick, some long; Bash timeout 600000) |
+| `scripts/shuffle.sh` | Random order of sites/keywords each night, so the night run has no pattern |
 | `scripts/notify.sh` | Phone alert via the ntfy app: `scripts/notify.sh "msg" [high]`. Topic is private, in `~/.jobapply_night/ntfy_topic` (never in this public repo) |
 | `applications/<id>/email.md` | Email jobs only (LinkedIn hiring posts): To/Subject/Post lines, then `## Body`. `followup.md` same format |
 | `data/referrals.csv` | Referral targets and people, one row each; never delete rows (see "Referrals") |
