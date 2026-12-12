@@ -24,3 +24,5 @@
 
 ## Application log
 - 2026-12-12: prepared
+
+- 2026-12-12 (night run): HOLD. Naukri card shows "Requirement ID: 8472, Job Type: -, Duration: 6 months, Location: Hyderabad": looks like a 6-month contract, not full-time. Do not submit until Abrar confirms.
