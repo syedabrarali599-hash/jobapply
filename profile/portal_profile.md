@@ -42,7 +42,7 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 |---|---|---|
 | Naukri | Blocked companies: Enspirit Technology Services Hyderabad, EnterPi | "Immediately looking for a job" (hidden from blocked companies only) |
 | foundit | Blocked: Enspirit Technology Services Pvt Ltd, Enterpi Software Solutions Pvt Ltd | Visible to other recruiters (mobile verified by Abrar 2026-12-10) |
-| Instahyre | Blocked: EnterPi (Enspirit not in their list) | "Allow all except blocked" |
+| Instahyre | Blocked: EnterPi (Enspirit not in their list; re-checked 2026-12-12) | "Allow all except blocked" |
 | Indeed | No block list | "Employers can't find you" (hidden) |
 | Wellfound | Current company Enspirit: Wellfound never shows it that he's looking | "Open to offers" |
 | Cutshort | No block list | "Open to hearing about interesting roles" (hidden from recruiters) |
@@ -50,8 +50,4 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 
 ## Pending fixes (night run: do once, then delete the line)
 
-
-- All sites with a block list (Naukri, foundit, Instahyre): make sure every company name Abrar's employer uses is blocked: "Enspirit", "Enspirit Technology Services", "EnterPi", "Enterpi Software Solutions" (Abrar confirmed 2026-12-12 there are no other names). Search the site's block list for each and add any match not yet blocked; update the Privacy state table with what is blocked.
-- Naukri: keep "Immediately looking"/actively looking on; set notice period to "15 days or less" (his notice is 15-20 days; Abrar agreed 2026-12-12). Only after the block check above passes.
-- foundit: keep visible to recruiters; set notice period to "15 days" / "15 days or less" if it has that option. Only after the block check passes.
-- Indeed and Cutshort: NO change; they have no block list, so they stay hidden (Abrar's rule).
+(none; 2026-12-12 night run: block lists re-checked on Naukri, foundit and Instahyre for "Enspirit", "Enspirit Technology Services", "EnterPi", "Enterpi Software Solutions": no other matching company names exist on those sites. Naukri notice already "15 Days or less", foundit notice already "15 days", "Immediately looking" kept on. Remote preferences removed on Instahyre, Wellfound and the foundit summary; Indeed was already on-site/hybrid only.)
