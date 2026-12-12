@@ -1,0 +1,28 @@
+id: 2026-12-12-zscaler-spd
+company: Zscaler
+title: Senior Product Designer, Design System
+location: Hyderabad (also Bangalore, Mohali, Pune)
+mode: Hybrid
+posted: 2026-11-02 (Greenhouse first published; updated 2026-12-03)
+url: https://job-boards.greenhouse.io/zscaler/jobs/5271542007
+apply_url: https://job-boards.greenhouse.io/zscaler/jobs/5271542007
+platform: Greenhouse (has a reCAPTCHA, so apply from your browser)
+experience: 6+ years (1-2 on a multi-product design system)
+salary: Not listed
+score: 86
+breakdown:
+  role_fit: 26
+  skills_and_domain: 23
+  seniority_fit: 11
+  location_fit: 10
+  pay_fit: 9
+  company_and_freshness: 7
+fit:
+- 'Posting: reusable components and patterns, how components roll up into templates and apps -> BMI Tonic + MUI hybrid system, semantic tokens mapped to MUI, applied to production dashboards.'
+- 'Posting: AI tools (Cursor, Devin, Claude) daily to build live prototypes, closer to working code -> Baseline (Claude builds working screens from your tokens and components), Adopt Figma plugin, Encore design.md from Figma.'
+- 'Posting: partner with UI engineers, token-driven theming, WCAG 2.1/2.2 -> design-system infrastructure with tokens and Figma Variables across products, light/dark theming, WCAG on all work.'
+gaps:
+- Asks for 6+ years; you have 3 at a 5-6 yr level.
+- Cursor/Devin and React/HTML/CSS are not on your resume, so they are left out.
+- 'Form asks for your full home address (with PIN code): ASK.'
+why: Design-system + AI-native builder role · 6+ yrs · Hyd hybrid · browser (captcha)

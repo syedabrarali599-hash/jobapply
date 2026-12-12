@@ -1,0 +1,36 @@
+# Micron Technology: Senior UI/UX Product Designer
+
+- **Status:** prepared
+- **Score:** 90/100 (role_fit 27, skills_and_domain 22, seniority_fit 15, location_fit 9, pay_fit 9, company_and_freshness 8)
+- **Location:** Hyderabad, Telangana · work mode not stated (not remote)
+- **Posted:** ~2026-11-12 on careers.micron.com; LinkedIn repost ~2026-12-05 · **Experience asked:** 5+ years · **Salary:** Not listed
+- **Posting:** https://www.linkedin.com/jobs/view/4489256058
+- **Apply:** https://careers.micron.com/careers/job/45466523 (Job ID JR117423) · Micron careers (Eightfold -> Workday account): browser job, big co
+
+## Key requirements (near-verbatim)
+- Own end-to-end product design from user research, flows, wireframes and prototypes to final UI and production.
+- Simplify complex enterprise workflows; design for AI-powered applications, GenAI assistants, conversational interfaces and agentic workflows, incl. human-in-the-loop review/confirmation/feedback.
+- Build and maintain reusable components, interaction patterns and design systems; prototype animations and micro-interactions.
+- 5+ years in Product/UX/Interaction design; enterprise, B2B, SaaS, platform or data-intensive apps.
+- Strong Figma: prototyping, components, Auto Layout, design systems. User research and usability testing.
+- Working knowledge of HTML, CSS, JavaScript; CSS keyframe animations.
+- Preferred: GenAI/copilot experience, AI-assisted tools (Figma Make, ChatGPT, Claude, Copilot, UX Pilot), dashboards/analytics/workflow apps, WCAG.
+
+## Why you fit
+- Posting: simplify complex enterprise workflows, data-intensive apps -> BMI royalty dashboard, Encore two-role travel platform, Nike admin platform.
+- Posting: reusable components and design systems in Figma -> BMI Tonic + MUI hybrid with semantic tokens, Figma Variables, light/dark; Nike reusable components.
+- Posting: AI apps, human-in-the-loop, AI-assisted design tools -> Baseline (Claude builds working screens from your tokens), Tenet confidence-level pattern.
+
+## Gaps / things to know
+- HTML/CSS/JS and CSS keyframe animations are asked; not on your resume, so left out.
+- No shipped GenAI assistant/copilot product on the resume; AI story comes from Baseline/Tenet.
+- Needs a Micron/Workday candidate account: apply from your browser.
+
+## Files
+- `resume.pdf`: tailored resume (from `tailoring.yaml`)
+- `cover_letter.pdf`
+- `answers.yaml`: form answers (`ASK` = needs your input)
+- `jd.txt`: the job description as captured
+
+## Application log
+- 2026-12-12: prepared

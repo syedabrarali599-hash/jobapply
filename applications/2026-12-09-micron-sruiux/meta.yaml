@@ -1,0 +1,28 @@
+id: 2026-12-09-micron-sruiux
+company: Micron Technology
+title: Senior UI/UX Product Designer
+location: Hyderabad, Telangana
+mode: Not stated (onsite/hybrid; not remote)
+posted: ~2026-11-12 on careers.micron.com ("a month ago"); LinkedIn repost ~2026-12-05
+url: https://www.linkedin.com/jobs/view/4489256058
+apply_url: https://careers.micron.com/careers/job/45466523 (Job ID JR117423)
+platform: Micron careers (Eightfold -> Workday account, browser job)
+experience: 5+ years
+salary: Not listed
+score: 90
+breakdown:
+  role_fit: 27
+  skills_and_domain: 22
+  seniority_fit: 15
+  location_fit: 9
+  pay_fit: 9
+  company_and_freshness: 8
+fit:
+- 'Posting: simplify complex enterprise workflows, enterprise/B2B/data-intensive apps -> BMI royalty dashboard (dense earnings data into overview + detail), Encore two-role travel platform, Nike admin platform.'
+- 'Posting: build and maintain reusable components and design systems in Figma -> BMI Tonic + MUI hybrid with semantic tokens, Figma Variables, light/dark themes; Nike reusable Figma components.'
+- 'Posting: AI-powered apps, human-in-the-loop, AI-assisted design tools (Claude, ChatGPT) -> Baseline (Claude builds working screens from his tokens), Tenet confidence-level pattern for governance results.'
+gaps:
+- Working knowledge of HTML/CSS/JS and CSS keyframe animations is asked; not on your resume, so it is left out (Lottie and Spline are).
+- No shipped GenAI assistant or copilot product on the resume; the AI story is Baseline/Tenet from ai_usage.md (cover letter only).
+- Needs a Micron/Workday candidate account, so apply from your browser.
+why: Enterprise + AI apps, design systems · MNC · 5+ yrs · big co · browser (Workday)

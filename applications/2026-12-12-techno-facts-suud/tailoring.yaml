@@ -1,0 +1,14 @@
+headline: Senior UI/UX Designer | Enterprise Product Design
+summary: >-
+  UI/UX and Product Designer with 3 years of experience designing enterprise web apps, admin
+  platforms and two-role products, plus mobile-first consumer flows, for clients including Nike and BMI.
+  Takes work from requirements and user flows to wireframes, prototypes, high-fidelity UI and developer
+  handoff, and builds design systems with design tokens and Figma Variables.
+experience_bullet_order: [0, 1, 2, 3]
+project_order: [nike, encore, bmi, website]
+project_bullet_order:
+  nike: [0, 1, 2]
+  bmi: [2, 0]
+  website: [0]
+skills_order:
+  Design: [UI/UX Design, User Flows, Information Architecture, Wireframing, Prototyping, Usability Testing, Interaction Design]

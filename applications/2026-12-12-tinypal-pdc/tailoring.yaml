@@ -1,0 +1,15 @@
+headline: Product Designer
+summary: >-
+  Product Designer with 3 years of experience across mobile-first consumer flows, web apps, websites
+  and enterprise products, for clients including Nike and BMI. Owns work end to end, from problem
+  discovery and user flows to prototypes, usability testing and developer handoff. Built and shipped
+  the Enspirit website solo in Framer, works closely with developers on design systems, and uses
+  Claude and Figma AI in day-to-day design work.
+experience_bullet_order: [0, 2, 1, 3]
+project_order: [nike, website, encore, bmi]
+project_bullet_order:
+  nike: [1, 0, 2]
+  bmi: [0, 2]
+skills_order:
+  Design: [Product Design, UX Research, Mobile-First Design, User Flows, Prototyping, Usability Testing, Interaction Design]
+  Tools: [Framer, Figma (Variables, Auto Layout, Components)]

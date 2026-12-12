@@ -1,0 +1,84 @@
+{
+ "url": "https://indigrators.keka.com/careers/jobdetails/100094",
+ "open": [
+  "apply for this job"
+ ],
+ "note": "Keka form has a required image captcha (#captcha): cannot be submitted from the cloud, browser job. Type the captcha by hand.",
+ "fields": [
+  {
+   "sel": "#resume-upload",
+   "file": "resume.pdf"
+  },
+  {
+   "sel": "#firstName",
+   "fill": "Syed Abrar"
+  },
+  {
+   "sel": "#lastName",
+   "fill": "Ali"
+  },
+  {
+   "sel": "[id=\"mobilePhone.countryCode\"]",
+   "select": "+91"
+  },
+  {
+   "sel": "[id=\"mobilePhone.number\"]",
+   "fill": "9121478439"
+  },
+  {
+   "sel": "#email",
+   "fill": "syedabrarali599@gmail.com"
+  },
+  {
+   "sel": "#gender",
+   "select": "Male"
+  },
+  {
+   "sel": "#nationality",
+   "select": "India"
+  },
+  {
+   "sel": "#workExperience",
+   "fill": "3"
+  },
+  {
+   "sel": "[name=\"workExperience.months\"]",
+   "select": "0"
+  },
+  {
+   "sel": "[id=\"currentSalary.currency\"]",
+   "select": "INR"
+  },
+  {
+   "sel": "#currentSalary",
+   "fill": "420000"
+  },
+  {
+   "sel": "#expectedSalary",
+   "fill": "800000"
+  },
+  {
+   "sel": "#availability",
+   "fill": "20"
+  },
+  {
+   "sel": "#locationPreference",
+   "select": "Hyderabad"
+  },
+  {
+   "sel": "#currentLocation",
+   "fill": "Hyderabad, Telangana, India"
+  },
+  {
+   "sel": "#candidateConsent",
+   "check": true
+  },
+  {
+   "sel": "#captcha",
+   "fill": "ASK-CAPTCHA",
+   "q": "image captcha: typed by hand in the browser"
+  }
+ ],
+ "submit": "button:has-text('Apply Now')",
+ "success": "thank you|application (has been )?(received|submitted)|success"
+}

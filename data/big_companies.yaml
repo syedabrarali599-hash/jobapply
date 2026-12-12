@@ -3,21 +3,21 @@
 # roles in Hyderabad, 2-6 yrs minimum. Fix or add a careers URL here when you find the right one.
 # Big-company jobs are shortlisted from score 60 (not 70), still Hyderabad-only and within the hard filters.
 companies:
-  - {name: Microsoft, careers: "https://jobs.careers.microsoft.com/global/en/search?q=designer&lc=Hyderabad%2C%20Telangana%2C%20India"}
+  - {name: Microsoft, careers: "https://apply.careers.microsoft.com/careers?query=designer&location=Hyderabad%2C%20Telangana%2C%20India&sort_by=timestamp"}  # jobs.careers.microsoft.com redirects here and drops the location; use this
   - {name: Google, careers: "https://www.google.com/about/careers/applications/jobs/results/?q=UX%20designer&location=Hyderabad%2C%20Telangana%2C%20India"}
-  - {name: Amazon, careers: "https://www.amazon.jobs/en/search?base_query=UX+designer&loc_query=Hyderabad%2C+Telangana%2C+India"}
-  - {name: Salesforce, careers: ""}
-  - {name: Oracle, careers: ""}
-  - {name: ServiceNow, careers: ""}
-  - {name: Deloitte, careers: ""}
-  - {name: Micron, careers: ""}
-  - {name: Accenture, careers: ""}
-  - {name: Infosys, careers: ""}
-  - {name: TCS, careers: ""}
-  - {name: Wipro, careers: ""}
-  - {name: Cognizant, careers: ""}
-  - {name: LTIMindtree (LTM), careers: "https://ltm.ripplehire.com/candidate/?token=xviyQvbnyYZdGtozXoNm&lang=en&source=CAREERSITE#list/geo=India"}
-  - {name: Nagarro, careers: ""}
-  - {name: Qualcomm, careers: ""}
-  - {name: Novartis, careers: ""}
-  - {name: Providence, careers: ""}
+  - {name: Amazon, careers: "https://www.amazon.jobs/en/search?base_query=designer&country=IND&city=Hyderabad"}  # amazon.jobs now redirects to atoz.amazon; this form keeps the Hyderabad filter
+  - {name: Salesforce, careers: "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site?q=designer%20hyderabad"}
+  - {name: Oracle, careers: "https://careers.oracle.com/en/sites/jobsearch/jobs?keyword=user%20experience&location=Hyderabad%2C%20Telangana%2C%20India&locationId=300000000294208&locationLevel=city&mode=location&radius=25&radiusUnit=KM"}  # JS page: needs ~9 s to render (fetch_page.js 2.5 s wait shows nothing)
+  - {name: ServiceNow, careers: "https://careers.servicenow.com/jobs/?search=designer&location=Hyderabad"}
+  - {name: Deloitte, careers: "https://usijobs.deloitte.com/en_US/careersUSI/SearchJobs/designer?listFilterMode=1"}
+  - {name: Micron, careers: "https://careers.micron.com/careers?query=UX%20designer&location=Hyderabad"}
+  - {name: Accenture, careers: "https://www.accenture.com/in-en/careers/jobsearch?jk=UX%20designer&jl=Hyderabad"}  # headless render ignores the keyword/location filters; check job ids via web search
+  - {name: Infosys, careers: "https://career.infosys.com/joblist"}  # 403 from the cloud (Akamai); check in browser
+  - {name: TCS, careers: "https://ibegin.tcs.com/iBegin/jobs/search"}  # tunnel blocked from the cloud; check in browser
+  - {name: Wipro, careers: "https://careers.wipro.com/search/?q=UX+designer&locationsearch=Hyderabad"}
+  - {name: Cognizant, careers: "https://careers.cognizant.com/global-en/jobs/?keyword=designer&location=Hyderabad%2C+Telangana%2C+India&radius=50"}
+  - {name: LTIMindtree (LTM), careers: "https://ltm.ripplehire.com/candidate/?token=xviyQvbnyYZdGtozXoNm&lang=en&source=CAREERSITE#list/geo=India"}  # type the keyword in the search box; hash url only filters geo
+  - {name: Nagarro, careers: "https://careers.smartrecruiters.com/Nagarro1"}  # SmartRecruiters; ?search= is ignored, page lists all
+  - {name: Qualcomm, careers: "https://careers.qualcomm.com/careers?query=UX%20designer&location=Hyderabad"}
+  - {name: Novartis, careers: "https://www.novartis.com/careers/career-search?search_api_fulltext=UX&country%5B%5D=LOC_IN"}
+  - {name: Providence, careers: "https://careers.providence.in/search/?q=UX&locationsearch=Hyderabad"}

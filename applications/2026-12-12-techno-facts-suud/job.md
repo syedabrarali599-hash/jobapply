@@ -1,0 +1,24 @@
+# Techno-Facts (HRMS client): Senior UI/UX Designer (email job)
+
+- **Status:** prepared (email, awaiting approval)
+- **Score:** 80/100 (role_fit 27, skills_and_domain 17, seniority_fit 15, location_fit 10, pay_fit 5, company_and_freshness 6)
+- **Post:** https://www.linkedin.com/posts/g-jhanshi-309b44282_hiring-hyderabadjobs-itjobs-share-7537049118641111041-9ixk/
+- **Poster:** G Jhanshi, SAP Recruiter at Techno-Facts · posted 2026-12-11
+- **Email:** jhanshi.g@techno-facts.com
+- **Location:** Hyderabad, onsite, face-to-face interview
+
+## Post summary (from the night run's notes; the cloud can't open LinkedIn posts)
+Multi-role hiring post for a Hyderabad HRMS product team: Senior UI/UX Designer, 4-5 yrs (HRMS domain
+a plus); also a 2-3 yr UI/UX role. Notice immediate to 15 days. Send resume + details by email.
+
+## Why you fit
+- HRMS is an admin + employee product: you design both sides of two-sided products (Nike admin + athlete, Encore organizer + employee).
+- End-to-end UI/UX from requirements to developer handoff at Enspirit.
+- Hyderabad, onsite fine, notice 15-20 days.
+
+## Gaps
+- No HRMS domain work; the client isn't named.
+- They ask immediate-15 days notice; yours is 15-20 days.
+
+## Application log
+- 2026-12-12: prepared (email.md + tailored resume.pdf)

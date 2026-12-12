@@ -1,0 +1,25 @@
+# TinyPal: Product Designer (Design + Code)
+
+- **Status:** prepared
+- **Score:** 75/100 (role_fit 24, skills_and_domain 14, seniority_fit 15, location_fit 10, pay_fit 5, company_and_freshness 7)
+- **Location:** Hyderabad · work mode not stated
+- **Posted:** 2026-12-11 · **Experience asked:** not stated (entry level on LinkedIn) · **Salary:** Not listed
+- **Posting / apply:** https://www.linkedin.com/jobs/view/4499107766 (LinkedIn, browser job; no careers page found)
+
+## Key requirements (near-verbatim)
+- Own product design end-to-end, from problem discovery to execution; work with the founder and product team.
+- Conduct UX research and translate user insights into design decisions.
+- Use AI design tools like Claude Design to accelerate ideation, prototyping and execution.
+- Hands-on coding experience; strong UX/UI fundamentals; ownership mindset in an early-stage startup.
+
+## Why you fit
+- End-to-end ownership at Enspirit, wireframes to handoff.
+- Research-led simplifying: Nike athlete flow 6+ min to ~2 min.
+- Daily Claude + Figma AI use; built the Enspirit site solo in Framer.
+
+## Gaps / things to know
+- Hands-on coding asked; not on your resume, so left out (answers.yaml has it as ASK).
+- Early-stage, entry-level tag: pay may be low.
+
+## Application log
+- 2026-12-12: prepared

@@ -1,0 +1,16 @@
+headline: UX Designer | Web & Enterprise Applications
+summary: >-
+  UX and UI Designer with 3 years of experience designing web-based enterprise applications, admin
+  platforms and customer-facing products for clients including Nike and BMI. Works from requirements and
+  user research to user flows, wireframes, interactive prototypes and high-fidelity UI in Figma, and runs
+  usability testing to improve the experience. Keeps products consistent through design systems and works
+  closely with product managers, developers and stakeholders.
+experience_bullet_order: [0, 3, 1, 2]
+project_order: [nike, encore, bmi, website]
+project_bullet_order:
+  nike: [1, 0, 2]
+  bmi: [2, 0, 1]
+  website: [0]
+skills_order:
+  Design: [UI/UX Design, UX Research, User Flows, Wireframing, Prototyping, Usability Testing, Interaction Design, Information Architecture]
+  Collaboration: [Stakeholder Communication, Requirements Gathering, Cross-functional Collaboration, Developer Handoff]

@@ -1,0 +1,16 @@
+headline: Product Designer | Design Systems & AI-Assisted Design
+summary: >-
+  Product Designer with 3 years of experience building design systems and designing enterprise products
+  for clients including Nike and BMI. Builds design-system infrastructure with design tokens, Figma Variables
+  and reusable component libraries, including a hybrid system mapped onto an MUI (Material UI) codebase,
+  and works closely with developers so components ship as designed. Designs accessible (WCAG), responsive
+  interfaces and uses Claude and Figma AI in day-to-day design work.
+experience_bullet_order: [2, 0, 1, 3]
+project_order: [bmi, nike, encore, website]
+project_bullet_order:
+  bmi: [0, 1, 2]
+  nike: [2, 0, 1]
+  website: [0]
+skills_order:
+  Systems: [Design Systems, Component Libraries, Design Tokens, Figma Variables, Light/Dark Theming, MUI]
+  Design: [Product Design, Interaction Design, Accessibility (WCAG), Responsive Design, Information Architecture, UI Design, Prototyping]

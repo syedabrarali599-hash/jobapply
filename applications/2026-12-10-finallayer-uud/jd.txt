@@ -1,0 +1,6 @@
+URL: https://in.indeed.com/viewjob?jk=593f920f6530f30f
+HTTP: 403 (Indeed blocks the cloud)
+---
+From notes only: Indeed (Easily apply), UI/UX Designer, Hyderabad, 50k-80k/month, date unclear.
+
+The full job description could not be read from the cloud. Check it in the browser before applying.

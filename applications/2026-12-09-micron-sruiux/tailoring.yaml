@@ -1,0 +1,16 @@
+headline: UI/UX Product Designer | Enterprise Products & Design Systems
+summary: >-
+  UI/UX and Product Designer with 3 years of experience owning end-to-end design for enterprise
+  dashboards, admin platforms and customer-facing products, for clients including Nike and BMI. Turns
+  complex workflows into clear, accessible (WCAG) interfaces, from requirements, user flows and
+  prototypes to developer handoff, and validates them in usability testing. Builds design systems with
+  design tokens, Figma Variables and component libraries. Uses Claude and Figma AI in day-to-day design work.
+experience_bullet_order: [0, 2, 1, 3]
+project_order: [bmi, nike, encore, website]
+project_bullet_order:
+  bmi: [2, 0, 1]
+  nike: [0, 1, 2]
+  website: [0]
+skills_order:
+  Design: [Product Design, UI/UX Design, Interaction Design, Information Architecture, UX Research, Usability Testing, User Flows, Prototyping, Wireframing, Visual Design, Dashboard Design, Accessibility (WCAG)]
+  Systems: [Design Systems, Component Libraries, Design Tokens, Figma Variables, Light/Dark Theming, MUI]

@@ -1,0 +1,7 @@
+company: Zscaler
+role: Senior Product Designer, Design System
+paragraphs:
+- I'm applying for the Senior Product Designer, Design System role in Hyderabad. Design systems are the part of my work I care about most, and I already use AI as a normal part of how I build them, so this posting read like a description of what I want to spend my time on.
+- For BMI I created a hybrid design system that joined their Tonic design language with an MUI codebase that was already half built. I pulled Tonic's colors into semantic tokens in Figma Variables, mapped them to MUI's palette and naming, and checked them in light and dark themes on their production royalty dashboard. The point was to line up design and code without throwing either one away.
+- I also built Baseline, a design system where I set the tokens, components and patterns and Claude puts together working screens from them, so what gets built stays in line with the system. Before that I made Adopt, a Figma plugin, which showed me that teams want components that follow their own tokens automatically. On Encore I used Claude with the Figma connection to turn screens into a design.md that developers built from directly.
+- I work closely with developers so components ship as designed, and I design to WCAG standards. My work is at syedabrar.framer.website, and I can join within 15-20 days.

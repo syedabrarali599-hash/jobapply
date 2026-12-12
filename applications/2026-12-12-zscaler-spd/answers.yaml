@@ -1,0 +1,36 @@
+platform: Greenhouse (has a reCAPTCHA, so apply from your browser)
+apply_url: https://job-boards.greenhouse.io/zscaler/jobs/5271542007
+full_name: Syed Abrar Ali
+first_name: Syed Abrar
+last_name: Ali
+email: syedabrarali599@gmail.com
+phone: +91 9121478439
+country: India
+current_location: Hyderabad, Telangana, India
+total_experience: 3 years
+current_employer: Enspirit (formerly Enterpi)
+current_title: UI/UX Designer
+current_ctc: 4.2 LPA
+expected_ctc: "9 LPA (free text - 7-10 LPA, negotiable based on the role)"  # NASDAQ-listed US MNC, design-systems-heavy senior role
+notice_period: 15-20 days
+willing_to_relocate: 'Yes'
+authorized_to_work_in_india: 'Yes'
+requires_sponsorship: 'No'
+gender: Male
+portfolio: https://syedabrar.framer.website
+linkedin: https://linkedin.com/in/syedabrar23
+resume_file: resume.pdf (this folder)
+cover_letter_file: cover_letter.pdf (this folder)
+ai_tools_used: Claude, ChatGPT, Figma AI
+work_location: Hyderabad
+how_did_you_hear: 'Other: Instahyre (found on Instahyre; Instahyre is not in their list)'
+legal_right_to_work_in_india: 'Yes'
+needs_work_permit: 'No'
+primary_residence_city_state: Hyderabad, Telangana
+worked_for_zscaler: No, I have never worked for Zscaler
+government_procurement_involvement: 'No'
+home_address: ASK  # cloud has no address; the night run can use the one in profile/private.yaml on your Mac (as for Cohere)
+sex: Male
+confidential_information_agreement: I Agree (normal application terms)
+privacy_policy: I Agree
+demographic_data_consent: Checked

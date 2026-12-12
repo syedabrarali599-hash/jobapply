@@ -1,0 +1,32 @@
+platform: Micron careers (Eightfold -> Workday account, browser job)
+apply_url: https://careers.micron.com/careers/job/45466523
+job_id: JR117423
+full_name: Syed Abrar Ali
+preferred_name: Abrar
+email: from profile/resume.yaml
+phone: +91 9121478439
+current_location: Hyderabad, Telangana, India
+total_experience: 3 years
+relevant_experience: 3 years
+current_employer: Enspirit (formerly Enterpi)
+current_title: UI/UX Designer
+current_ctc: 4.2 LPA
+expected_ctc: "9 LPA (free text - 7-10 LPA, negotiable based on the role)"  # 9: large US MNC, senior-leaning role, no range posted
+notice_period: 15-20 days
+earliest_start: within 15-20 days of offer
+willing_to_relocate: 'Yes'
+authorized_to_work_in_india: 'Yes'
+requires_sponsorship: 'No'
+employment_type: Full-time
+gender: Male
+highest_education: B.Tech Mechanical Engineering, MLR Institute of Technology and Management (MLRITM), Hyderabad, 2020-2023
+portfolio: https://syedabrar.framer.website
+linkedin: https://linkedin.com/in/syedabrar23
+resume_file: resume.pdf (this folder)
+cover_letter_file: cover_letter.pdf (this folder)
+ai_tools_used: Claude, ChatGPT, Figma AI
+how_did_you_hear: LinkedIn job listing
+previously_worked_at_micron: 'No'
+date_of_birth: LOCAL   # profile/private.yaml on the Mac; cloud: ASK
+disability_status: ASK
+reason_for_change: ASK   # draft in profile/answers.yaml

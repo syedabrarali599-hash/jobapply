@@ -1,0 +1,130 @@
+{
+ "url": "https://job-boards.greenhouse.io/zscaler/jobs/5271542007",
+ "open": [],
+ "note": "Greenhouse page loads reCAPTCHA Enterprise: submit_form.js stops on it, so this is a browser job (plan kept as the field map).",
+ "fields": [
+  {
+   "sel": "#first_name",
+   "fill": "Syed Abrar"
+  },
+  {
+   "sel": "#last_name",
+   "fill": "Ali"
+  },
+  {
+   "sel": "#email",
+   "fill": "syedabrarali599@gmail.com"
+  },
+  {
+   "sel": "[id=\"country\"]",
+   "click": true
+  },
+  {
+   "sel": "[id=\"react-select-country-listbox\"] [role=option]:text-is(\"India +91\")",
+   "click": true
+  },
+  {
+   "sel": "#phone",
+   "fill": "9121478439"
+  },
+  {
+   "sel": "#resume",
+   "file": "resume.pdf"
+  },
+  {
+   "sel": "#cover_letter",
+   "file": "cover_letter.pdf"
+  },
+  {
+   "sel": "#question_13204619007",
+   "fill": "https://syedabrar.framer.website"
+  },
+  {
+   "sel": "#question_13204620007",
+   "fill": "https://linkedin.com/in/syedabrar23"
+  },
+  {
+   "sel": "[id=\"question_13204621007[]\"]",
+   "click": true
+  },
+  {
+   "sel": "[id=\"react-select-question_13204621007[]-listbox\"] [role=option]:text-is(\"Other\")",
+   "click": true
+  },
+  {
+   "sel": "#question_13204622007",
+   "fill": "Instahyre"
+  },
+  {
+   "sel": "[id=\"question_13204623007\"]",
+   "click": true
+  },
+  {
+   "sel": "[id=\"react-select-question_13204623007-listbox\"] [role=option]:text-is(\"Yes\")",
+   "click": true
+  },
+  {
+   "sel": "[id=\"question_13204624007\"]",
+   "click": true
+  },
+  {
+   "sel": "[id=\"react-select-question_13204624007-listbox\"] [role=option]:text-is(\"No\")",
+   "click": true
+  },
+  {
+   "sel": "#question_13204626007",
+   "fill": "Hyderabad, Telangana"
+  },
+  {
+   "sel": "[id=\"question_13204627007\"]",
+   "click": true
+  },
+  {
+   "sel": "[id=\"react-select-question_13204627007-listbox\"] [role=option]:text-is(\"No, I have never worked for Zscaler\")",
+   "click": true
+  },
+  {
+   "sel": "#question_13204628007",
+   "fill": "Enspirit (formerly Enterpi)"
+  },
+  {
+   "sel": "#question_13204629007",
+   "fill": "UI/UX Designer"
+  },
+  {
+   "sel": "[id=\"question_13204630007[]_35939768007\"]",
+   "check": true
+  },
+  {
+   "sel": "[id=\"question_13204631007[]_35939769007\"]",
+   "check": true
+  },
+  {
+   "sel": "[id=\"question_13204632007\"]",
+   "click": true
+  },
+  {
+   "sel": "[id=\"react-select-question_13204632007-listbox\"] [role=option]:text-is(\"No\")",
+   "click": true
+  },
+  {
+   "sel": "#question_13204633007",
+   "fill": "ASK",
+   "q": "Full home address incl. city, state, PIN code (Zscaler requires it)"
+  },
+  {
+   "sel": "[id=\"4014225007\"]",
+   "click": true
+  },
+  {
+   "sel": "[id=\"react-select-4014225007-listbox\"] [role=option]:text-is(\"Male\")",
+   "click": true
+  },
+  {
+   "sel": "#gdpr_demographic_data_consent_given_1",
+   "check": true
+  }
+ ],
+ "submit": "button:has-text('Submit application')",
+ "success": "thank you|application (has been )?(received|submitted)"
+}

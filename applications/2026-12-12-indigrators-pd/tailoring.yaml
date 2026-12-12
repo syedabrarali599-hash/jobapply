@@ -1,0 +1,16 @@
+headline: Product Designer | Complex Enterprise Workflows & Design Systems
+summary: >-
+  Product Designer with 3 years of experience designing complex web and mobile workflows for enterprise
+  and consumer products, with clients including Nike and BMI. Owns work end to end, from requirements and
+  user flows to wireframes, prototypes, high-fidelity UI and developer handoff, and validates designs through
+  usability testing. Contributes to design systems with design tokens, Figma Variables and reusable component
+  libraries, designs to accessibility (WCAG) standards, and uses Claude and Figma AI in day-to-day work.
+experience_bullet_order: [0, 1, 2, 3]
+project_order: [nike, bmi, encore, website]
+project_bullet_order:
+  nike: [0, 1, 2]
+  bmi: [0, 1, 2]
+  website: [0]
+skills_order:
+  Design: [Product Design, User Flows, Wireframing, Prototyping, Usability Testing, UX Research, Interaction Design, Information Architecture, Accessibility (WCAG)]
+  Systems: [Design Systems, Component Libraries, Design Tokens, Figma Variables, Light/Dark Theming, MUI]

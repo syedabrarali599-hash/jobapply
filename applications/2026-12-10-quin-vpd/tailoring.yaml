@@ -1,0 +1,18 @@
+headline: Visual Product Designer | UI & Design Systems
+summary: >-
+  UI/UX and Product Designer with 3 years of experience crafting high-fidelity, accessible (WCAG) interfaces
+  for web apps, mobile-first consumer flows and websites, for clients including Nike and BMI. Pairs visual
+  design with UX: user flows, prototypes and usability testing. Builds design systems with design tokens,
+  Figma Variables and component libraries, and handled brand direction and the build of the Enspirit
+  website in Framer.
+experience_bullet_order: [2, 0, 3, 1]
+project_order: [bmi, nike, website, encore]
+project_bullet_order:
+  bmi: [0, 1, 2]
+  nike: [1, 2, 0]
+  website: [0, 1]
+  encore: [1]
+skills_order:
+  Design: [UI Design, Visual Design, UI/UX Design, Product Design, Interaction Design, Prototyping, Mobile-First Design, Responsive Design, User Flows, Usability Testing, Accessibility (WCAG)]
+  Systems: [Design Systems, Component Libraries, Design Tokens, Figma Variables, Light/Dark Theming]
+  Tools: [Figma (Variables, Auto Layout, Components), Photoshop, Illustrator, Framer, Lottie, Spline]

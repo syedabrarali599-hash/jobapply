@@ -1,0 +1,51 @@
+Product Designer
+4-8
+Hyderabad, Remote
+Full-Time
+PRODUCT DESIGNER
+
+POSITION OVERVIEW
+Intelex is seeking an experienced Product Designer to help shape intuitive, effective digital experiences for organizations working to protect people and the environment.
+
+In this role, you will design end-to-end workflows for complex web and mobile applications, partnering closely with Product Management, Engineering, and Validation teams. You will use customer insights, research, product analytics, behavioral data, and industry knowledge to create solutions that are practical, accessible, and aligned to real user goals.
+
+The ideal candidate has experience designing complex SaaS products, simplifying legacy workflows, contributing to design systems, and using evidence-based design practices to improve outcomes.
+
+They are comfortable working in a fast-paced environment, balancing user needs, business goals, and technical constraints while leveraging modern tools, including AI-assisted workflows, to improve efficiency and effectiveness.
+
+RESPONSIBILITIES:
+•Design end-to-end experiences for complex workflows across web and mobile applications
+•Apply user-centered design principles, customer insights, research, product analytics, and usage data to identify opportunities and guide product direction
+•Create and iterate on user flows, wireframes, prototypes, and high-fidelity designs
+•Validate concepts through testing, experimentation, customer feedback, and behavioral data
+•Collaborate with Product Management, Engineering, and Product Experience Validation (PXV) teams throughout discovery, delivery, and iteration
+•Design scalable solutions that consider shared components, design systems, accessibility requirements, and broader product ecosystem impacts
+•Contribute to and evolve the design system, reusable components, and shared patterns
+•Use AI-assisted tools where appropriate to support research, ideation, synthesis, prototyping, documentation, and workflow efficiency
+•Effectively communicate design rationale through presentations, storytelling, documentation, and facilitation
+•Contribute to the continuous improvement of design practices, workflows, tools, and team effectiveness
+
+QUALIFICATIONS
+• 4-6 years of experience in Product Design, User Experience Design, or a related field
+• Strong portfolio demonstrating:  
+End-to-end product design
+Complex workflow design
+Interaction and visual design
+Research-informed decision making
+Iterative problem solving and measurable design outcomes
+• Experience designing business software, enterprise SaaS products, or highly configurable platforms
+• Experience working within mature or legacy software products and improving existing user experiences
+• Experience creating, maintaining, or contributing to design systems and reusable component libraries in Figma
+• Experience using customer insights, research, product analytics, behavioral data, customer feedback, or experimentation results to inform design decisions and evaluate outcomes
+• Strong understanding of interaction design, information architecture, accessibility, visual hierarchy, and systems thinking
+• Experience collaborating with Product Managers, Engineers, and other cross-functional stakeholders in fast-paced product environments
+• Experience using AI-assisted tools to support design workflows
+• Working knowledge of HTML, CSS, JavaScript, or modern front-end frameworks
+• Proficiency with Figma, familiarity with collaboration and project management tools such as Jira and Miro, and an understanding of GitHub and      modern front-end development workflows
+
+EDUCATION
+Bachelor's degree, diploma, or post-secondary training in Product Design, User Experience, Human-Computer Interaction, or a related field preferred
+COMPANY OVERVIEW  
+Indigrators is a trusted technology partner delivering end-to-end solutions across software product development, enterprise applications, and global capability centers. We specialize in building scalable, high-performance systems and providing consulting, implementation, and support for enterprise solutions. Our GCC-as-a-Service model enables organizations to establish and operate dedicated technology and shared services hubs in India with agility and cost efficiency.
+
+With a strong focus on innovation and operational excellence, Indigrators combines deep domain expertise with advanced technologies to help businesses accelerate digital transformation. Our culture emphasizes transparency, collaboration, and empowering teams to deliver impactful results for clients worldwide.

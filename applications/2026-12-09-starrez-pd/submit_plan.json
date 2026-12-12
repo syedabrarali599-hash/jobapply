@@ -1,0 +1,69 @@
+{
+ "url": "https://job-boards.greenhouse.io/starrez/jobs/5381463008",
+ "open": [],
+ "note": "Greenhouse page loads reCAPTCHA Enterprise: submit_form.js stops on it, so this is a browser job (plan kept as the field map).",
+ "fields": [
+  {
+   "sel": "#first_name",
+   "fill": "Syed Abrar"
+  },
+  {
+   "sel": "#last_name",
+   "fill": "Ali"
+  },
+  {
+   "sel": "#email",
+   "fill": "syedabrarali599@gmail.com"
+  },
+  {
+   "sel": "[id=\"country\"]",
+   "click": true
+  },
+  {
+   "sel": "[id=\"react-select-country-listbox\"] [role=option]:text-is(\"India +91\")",
+   "click": true
+  },
+  {
+   "sel": "#phone",
+   "fill": "9121478439"
+  },
+  {
+   "sel": "#resume",
+   "file": "resume.pdf"
+  },
+  {
+   "sel": "#cover_letter",
+   "file": "cover_letter.pdf"
+  },
+  {
+   "sel": "[id=\"question_18190565008\"]",
+   "click": true
+  },
+  {
+   "sel": "[id=\"react-select-question_18190565008-listbox\"] [role=option]:text-is(\"No\")",
+   "click": true
+  },
+  {
+   "sel": "#question_18190566008",
+   "fill": "No"
+  },
+  {
+   "sel": "#question_18190567008",
+   "fill": "No"
+  },
+  {
+   "sel": "#question_18190568008",
+   "fill": "15-20 days"
+  },
+  {
+   "sel": "#question_18190569008",
+   "fill": "https://linkedin.com/in/syedabrar23"
+  },
+  {
+   "sel": "#question_18190570008",
+   "fill": "https://syedabrar.framer.website"
+  }
+ ],
+ "submit": "button:has-text('Submit application')",
+ "success": "thank you|application (has been )?(received|submitted)"
+}

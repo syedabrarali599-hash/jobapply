@@ -1,0 +1,24 @@
+platform: Indeed (log in, browser job)
+apply_url: https://in.indeed.com/viewjob?jk=212854815db16411
+full_name: Syed Abrar Ali
+email: from profile/resume.yaml
+phone: +91 9121478439
+current_location: Hyderabad, Telangana, India
+total_experience: 3 years
+current_employer: Enspirit (formerly Enterpi)
+current_title: UI/UX Designer
+current_ctc: 4.2 LPA
+expected_ctc: "12 LPA (free text - 12 LPA, negotiable based on the role)"  # 12: top of the posted 5-12 LPA range (CLAUDE.md top-of-range rule)
+notice_period: 15-20 days
+willing_to_relocate: 'Yes'
+authorized_to_work_in_india: 'Yes'
+requires_sponsorship: 'No'
+gender: Male
+highest_education: B.Tech Mechanical Engineering, MLR Institute of Technology and Management (MLRITM), Hyderabad, 2020-2023
+portfolio: https://syedabrar.framer.website
+linkedin: https://linkedin.com/in/syedabrar23
+resume_file: resume.pdf (this folder)
+cover_letter_file: cover_letter.pdf (this folder)
+ai_tools_used: Claude, ChatGPT, Figma AI
+comfortable_in_office_nanakramguda: 'Yes'
+screening_questions: ASK   # JD/screener not visible from the cloud; answer from profile/answers.yaml, stop on anything not covered

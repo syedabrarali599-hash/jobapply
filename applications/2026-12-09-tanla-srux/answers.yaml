@@ -1,0 +1,29 @@
+platform: LinkedIn Easy Apply (company form has a captcha, browser job)
+apply_url: https://www.linkedin.com/jobs/view/4500127209
+alt_apply_url: https://www.tanla.com/job-info/sr-uxdesigner   # Full Name, Email, Mobile, Designation, Department, CV + captcha
+full_name: Syed Abrar Ali
+email: from profile/resume.yaml
+phone: +91 9121478439
+mobile: +91 9121478439
+designation: UI/UX Designer          # Tanla form field
+department: Design / User Experience # Tanla form field
+current_location: Hyderabad, Telangana, India
+total_experience: 3 years
+relevant_experience: 3 years
+current_employer: Enspirit (formerly Enterpi)
+current_title: UI/UX Designer
+current_ctc: 4.2 LPA
+expected_ctc: "8.5 LPA (free text - 7-10 LPA, negotiable based on the role)"  # 8.5: large listed CPaaS company, senior-leaning role, no range posted
+notice_period: 15-20 days
+willing_to_relocate: 'Yes'
+authorized_to_work_in_india: 'Yes'
+requires_sponsorship: 'No'
+gender: Male
+highest_education: B.Tech Mechanical Engineering, MLR Institute of Technology and Management (MLRITM), Hyderabad, 2020-2023
+portfolio: https://syedabrar.framer.website
+linkedin: https://linkedin.com/in/syedabrar23
+resume_file: resume.pdf (this folder)
+cover_letter_file: cover_letter.pdf (this folder)
+ai_tools_used: Claude, ChatGPT, Figma AI
+years_figma: '3'
+years_sketch_whimsical: ASK   # not on resume; don't claim

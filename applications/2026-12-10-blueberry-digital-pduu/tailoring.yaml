@@ -1,0 +1,15 @@
+headline: Product Designer (UI/UX)
+summary: >-
+  UI/UX and Product Designer with 3 years of experience designing web apps, mobile-first consumer flows,
+  websites, a corporate travel platform and enterprise dashboards for clients including Nike and BMI.
+  Owns work end to end, from requirements and user flows to prototypes, high-fidelity, accessible (WCAG)
+  UI and developer handoff, and validates it in usability testing. Builds design systems with design
+  tokens, Figma Variables and component libraries.
+experience_bullet_order: [0, 1, 2, 3]
+project_order: [nike, bmi, encore, website]
+project_bullet_order:
+  nike: [1, 0, 2]
+  bmi: [0, 1, 2]
+  website: [0]
+skills_order:
+  Design: [Product Design, UI/UX Design, UI Design, User Flows, Wireframing, Prototyping, Usability Testing, Interaction Design, Visual Design, Mobile-First Design, Responsive Design]

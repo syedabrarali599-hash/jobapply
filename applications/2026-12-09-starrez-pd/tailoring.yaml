@@ -1,0 +1,16 @@
+headline: Product Designer | Data-Rich B2B SaaS & Design Systems
+summary: >-
+  Product Designer with 3 years of experience designing data-heavy enterprise dashboards, admin platforms
+  and multi-role products for clients including Nike and BMI. Turns dense data and complex workflows into
+  clear, accessible (WCAG) interfaces, from requirements and user flows to high-fidelity UI and developer
+  handoff. Builds design systems with design tokens, Figma Variables and component libraries, and uses
+  Claude and Figma AI in day-to-day design work.
+experience_bullet_order: [0, 1, 2, 3]
+project_order: [bmi, encore, nike, website]
+project_bullet_order:
+  bmi: [2, 0, 1]
+  nike: [0, 1, 2]
+  website: [0]
+skills_order:
+  Design: [Dashboard Design, Information Architecture, Interaction Design, Product Design, UX Research, Usability Testing, Accessibility (WCAG), User Flows, Prototyping]
+  Systems: [Design Systems, Component Libraries, Design Tokens, Figma Variables, Light/Dark Theming, MUI]

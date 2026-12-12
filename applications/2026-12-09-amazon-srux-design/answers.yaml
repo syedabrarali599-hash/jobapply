@@ -1,0 +1,22 @@
+platform: amazon.jobs (Amazon account needed)
+apply_url: https://www.amazon.jobs/en/jobs/10610255
+full_name: Syed Abrar Ali
+email: from profile/resume.yaml
+phone: +91 9121478439
+current_location: Hyderabad, Telangana, India
+total_experience: 3 years
+current_employer: Enspirit (formerly Enterpi)
+current_title: UI/UX Designer
+current_ctc: 4.2 LPA
+expected_ctc: "9 LPA (free text - 7-10 LPA, negotiable based on the role)"  # MNC + senior-leaning role -> 9
+notice_period: 15-20 days
+willing_to_relocate: 'Yes'
+authorized_to_work_in_india: 'Yes'
+requires_sponsorship: 'No'
+gender: Male
+portfolio: https://syedabrar.framer.website
+linkedin: https://linkedin.com/in/syedabrar23
+resume_file: resume.pdf (this folder)
+cover_letter_file: cover_letter.pdf (this folder)
+previously_worked_at_amazon: 'No'
+ai_tools_used: Claude, ChatGPT, Figma AI

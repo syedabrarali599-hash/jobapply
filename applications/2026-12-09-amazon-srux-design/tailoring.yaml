@@ -1,0 +1,15 @@
+headline: UX Designer | B2B Admin and Enterprise Products
+summary: >-
+  UI/UX and Product Designer with 3 years of experience designing B2B admin platforms, enterprise
+  analytics and two-role products, plus mobile-first consumer flows, for clients including Nike and BMI.
+  Works with stakeholders from requirements and user flows to prototypes, usability testing and
+  developer handoff, across desktop and mobile. Builds design systems with design tokens and Figma
+  Variables, and uses Claude and Figma AI in day-to-day work.
+experience_bullet_order: [1, 0, 3, 2]
+project_order: [nike, bmi, encore, website]
+project_bullet_order:
+  nike: [0, 1, 2]
+  bmi: [2, 0]
+  website: [0]
+skills_order:
+  Design: [UX Research, User Flows, Interaction Design, Information Architecture, Prototyping, Usability Testing, Wireframing]
