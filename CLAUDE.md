@@ -353,9 +353,11 @@ Same machinery as referrals: ids `ref-studio-<slug>` in `data/referrals.csv`, dr
 review-page card "Studio email", night run sends approved ones (14b), never the same address twice.
 - **Targets** (morning run, keep ~20-30 active): web search "UI UX design studio Hyderabad", "product
   design agency Hyderabad", "branding and digital agency Hyderabad", Clutch/GoodFirms/DesignRush lists, and
-  the studios' own sites. Start from `docs/studio-sources.md` (Abrar asked 2026-12-13): go through every
-  Clutch Hyderabad list there plus DesignRush/GoodFirms, take each studio's own website from its profile,
-  and verify the seed list; add a `website:` to each row's notes. Keep only studios with an office in Hyderabad, **roughly 15-20+ people** (LinkedIn
+  the studios' own sites. Also use every source in `docs/studio-sources.md` (Abrar asked 2026-12-13):
+  the Clutch Hyderabad lists (how to read them), other directories, Dribbble/Behance, studios that are
+  hiring (incl. studio employers already in jobs.csv), awards/community lists, and the night run's
+  LinkedIn finds, at the pace that page gives; verify its seed list. Take each studio's own website from
+  its profile and add `website: <url>` to the row's notes. Keep only studios with an office in Hyderabad, **roughly 15-20+ people** (LinkedIn
   company size, team page or Clutch), real client work on their site, and a likely budget of **6 LPA or
   more** (skip tiny freelancer outfits). Never Enspirit/Enterpi. Row: id `ref-studio-<slug>`, company,
   status `target`, notes `studio · ~<size> · work: <1-2 of their projects> · roles: <open design roles or none> · match: <Abrar's project>`.
