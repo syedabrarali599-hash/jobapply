@@ -40,7 +40,16 @@ Setup in a fresh session: `npm install` (Lato font, js-yaml; Playwright + Chromi
 
 `unverified` (found in search, page not read) → `found` (posting read, live) →
 `shortlisted` (score ≥ threshold) → `prepared` (folder ready, awaiting review) →
-`approved` → `applied` → `interview` / `rejected` / `offer`.
+`approved` → (`scheduled`) → `applied` → `interview` / `rejected` / `offer`.
+`scheduled` = an email job sitting in Gmail's Scheduled folder: not sent yet, never counted as applied.
+
+**`applied` means it really reached the company** (set by Abrar 2026-12-13). Set it only with proof, and write
+the proof into job.md: a confirmation page or message from the company's form ("thank you, received"), a
+confirmation email from the company, or, for email jobs, the email visible in Gmail's **Sent** folder (not
+Scheduled). No proof = the job stays `approved` (or `scheduled`) and Abrar hears about it. "You already applied"
+proves an application exists, but check Gmail for the company's confirmation and its date and write down
+whether the application was ours or Abrar's own earlier one (WSA 2026-11-24 was his own).
+Referral emails follow the same rule: `scheduled` until seen in Sent, then `emailed`.
 Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (posting gone).
 
 Sources: LinkedIn / company sites from the morning run; `night:<site>` (job sites, night run);
@@ -211,9 +220,9 @@ Two kinds of approved job:
   left (put the note into the ASK field first): `node scripts/submit_form.js <plan> --submit`,
   a few minutes apart. Exit 0 = confirmed: status `applied`, write the date and
   `submit_result.txt` summary into job.md, and `db_write` decision `applied` for it.
-  Teamtailor may show no thank-you page: exit 2 there can still be a real application (WSA was).
-  Exit 1 (captcha, missing field) or 2 (no confirmation): leave it `approved`, mention it
-  in the final reply, never retry blindly (a second submit can duplicate the application).
+  Exit 1 (captcha, missing field) or 2 (no confirmation): leave it `approved`, note "submit unconfirmed
+  <date>" in job.md, mention it in the final reply, never retry blindly (a second submit can duplicate the
+  application). Only a confirmation email from the company (the night run checks Gmail) turns it `applied`.
 - **Browser** (needs an account: LinkedIn Easy Apply, Naukri, Workday, amazon.jobs...). These
   can't be submitted from the cloud. The review page offers Save resume / Save cover letter,
   Copy steps (a prompt for Claude in Chrome that stops before Submit) and a Submitted button
@@ -260,8 +269,9 @@ ever sent without his Approve on the review page.
 - **Review page** shows it as an Email card: recipient, post link, subject, full text, Approve email /
   Skip, and a note box (a note is an edit to the email, applied before sending).
 - **Night run** (Part A) schedules approved emails from his Gmail in Dia, resume attached, for the
-  next weekday 9:30-10:30 am IST, then sets status `applied` and `sent:` / `followup_due:` (+6 days)
-  in meta.yaml. Never the same address twice. It also records replies as `reply:` in meta.yaml.
+  next weekday 9:30-10:30 am IST, then sets status `scheduled` and `scheduled_for:` / `followup_due:` (+6 days)
+  in meta.yaml. Once the send time has passed and the email shows in Gmail's Sent folder, it sets `applied`
+  and `sent: <date>`. Never the same address twice. It also records replies as `reply:` in meta.yaml.
 - **Follow-up**: when `followup_due` <= today, status is `applied`, and meta.yaml has no `reply` and
   no `followup_sent`, the morning run writes `applications/<id>/followup.md` (same format; a 2-3 line
   polite nudge, no new claims). The review page shows a Follow-up card (decision doc `<id>--followup`);
@@ -284,7 +294,7 @@ email_source, channel, status, last_update, notes.
   run's web research ("Outreach for every job", studios) with status `found`. `email` only if publicly published (`email_source` says where; never a guessed pattern);
   `channel` = `email` if there is one, else `linkedin`. Never anyone currently at Enspirit/Enterpi.
 - Statuses: `target` → `found` → `prepared` (drafts ready, on the review page) →
-  email: `approved` → `emailed` → `replied` / `referred` ·
+  email: `approved` → `scheduled` (in Gmail's Scheduled folder) → `emailed` (seen in Sent) → `replied` / `referred` ·
   LinkedIn: `sent` → `accepted` → `nudged` → `replied` / `referred` · side exits `skipped`, `no_reply`, `closed`, `bounced` (see "Email safety").
 
 Morning run, "Referrals" step (after preparing jobs, before publishing):

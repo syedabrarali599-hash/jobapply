@@ -1,6 +1,6 @@
 # WSA (Wonderful Sound for All): Experience Designer
 
-- **Status:** approved 2026-12-09, waiting to be submitted
+- **Status:** applied (by Abrar himself, 2026-11-24)
 - **Score:** 84/100 (role_fit 27, skills_and_domain 22, seniority_fit 15, location_fit 10, pay_fit 6, company_and_freshness 4)
 - **Location:** Hyderabad · Not stated (Hyderabad hub)
 - **Posted:** 2026-11-23 · **Experience asked:** 3+ years · **Salary:** Not listed
@@ -27,3 +27,4 @@
 - 2026-12-10: auto-submit ran (Teamtailor). Dry run filled all 12 fields; on --submit no confirmation text appeared and the form reloaded empty at /applications/new (exit 2, see submit_result.txt, form_result.png). Status left `approved`; NOT retried to avoid a duplicate. Check for a WSA confirmation email; if none, apply in the browser.
 - 2026-12-10: no confirmation email, so the auto-submit didn't go through. Plan renamed to submit_plan.unconfirmed.json so no run retries it; applying in Abrar's Chrome instead (he clicks Submit).
 - 2026-12-10: **Applied.** The 07:46 IST auto-submit went through. A second try at 16:4x IST was refused by WSA with "You already applied for this job", which confirms it (no duplicate created). Status `applied`.
+- 2026-12-13 correction: Gmail has WSA's "We have received your application!" email dated **24 Nov 2026**, i.e. Abrar applied himself before this system. The 2026-12-10 auto-submit was never confirmed (no email from it), so the "You already applied" message proved the 24 Nov application, not ours. Status stays `applied` (one real application exists).

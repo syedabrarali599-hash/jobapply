@@ -62,7 +62,7 @@ for d in sorted((ROOT / "applications").glob("*/meta.yaml")):
     m = yaml.safe_load(d.read_text())
     st = status.get(m["id"], "prepared")
     if m.get("platform") == "email" and st == "applied" and (d.parent / "followup.md").exists() \
-            and not m.get("followup_sent") and not m.get("reply"):
+            and not m.get("followup_sent") and not m.get("followup_scheduled") and not m.get("reply"):
         e = read_email(d.parent / "followup.md")
         e.setdefault("to", m.get("to", "")); e.setdefault("post", m.get("url", ""))
         jobs.append(dict(id=m["id"] + "--followup", company=m["company"], title=m["title"], score=m.get("score", ""),
@@ -151,7 +151,7 @@ for r in (csv.DictReader(open(ref_csv)) if ref_csv.exists() else []):
                 status=r["status"])
     if r["channel"] == "email":
         follow = (r["status"] == "emailed" and (d / "followup.md").exists()
-                  and not m.get("followup_sent") and not m.get("reply"))
+                  and not m.get("followup_sent") and not m.get("followup_scheduled") and not m.get("reply"))
         if r["status"] != "prepared" and not follow:
             continue
         e = read_email(d / ("followup.md" if follow else "email.md"))
@@ -212,7 +212,9 @@ for folder in ("applications", "referrals"):
         if m.get("sent"):
             sent += 1
             events.append(dict(date=str(m["sent"]), kind="send", text=label, id=m.get("id", f.parent.name)))
-        if m.get("followup_due") and not m.get("reply") and not m.get("followup_sent"):
+        elif m.get("scheduled_for"):
+            events.append(dict(date=str(m["scheduled_for"])[:10], kind="sched", text=label, id=m.get("id", f.parent.name)))
+        if m.get("followup_due") and not m.get("reply") and not m.get("followup_sent") and not m.get("followup_scheduled"):
             events.append(dict(date=str(m["followup_due"]), kind="follow", text=label, id=m.get("id", f.parent.name)))
 events.sort(key=lambda e: e["date"])
 
@@ -558,6 +560,7 @@ function actions(id, d, labels) {
   if (d.decision === 'approved') return `<div class="state"><span>Approved ✓ Claude takes it from here</span><button class="b" data-id="${esc(id)}" data-d="">Undo</button></div>`;
   if (d.decision === 'skipped') return `<div class="state sk"><span>Skipped</span><button class="b" data-id="${esc(id)}" data-d="">Undo</button></div>`;
   if (d.decision === 'prepare') return `<div class="state"><span>Will prepare on the next run</span><button class="b" data-id="${esc(id)}" data-d="">Undo</button></div>`;
+  if (d.decision === 'scheduled') return `<div class="state"><span>Scheduled in your Gmail, not sent yet</span></div>`;
   if (d.decision === 'applied') return `<div class="state"><span>Submitted ✓</span><button class="b" data-id="${esc(id)}" data-d="approved">Undo</button></div>`;
   return `<div class="acts"><button class="b ok" data-id="${esc(id)}" data-d="${labels[1]}">${labels[0]}</button><button class="b" data-id="${esc(id)}" data-d="skipped">Skip</button></div>`;
 }
@@ -639,12 +642,12 @@ function approvedCard(a, i) {
     <div class="acts">${self && a.steps && !sent ? `<button class="b ok" data-copy="${i}">${copied === 'steps' + i ? 'Copied ✓' : 'Copy steps'}</button>` : ''}${sent ? `<button class="b on" data-id="${esc(a.id)}" data-d="approved">Submitted ✓ · Undo</button>` : `<button class="b" data-id="${esc(a.id)}" data-d="applied">I submitted it myself</button>`}</div></article>`;
 }
 const ST = {unverified: ['To check', 'var(--faint)'], found: ['Found', 'var(--faint)'], shortlisted: ['Shortlisted', 'var(--faint)'],
-  prepared: ['To review', 'var(--acc)'], approved: ['Approved', 'var(--ok)'], applied: ['Applied', 'var(--blue)'],
+  prepared: ['To review', 'var(--acc)'], approved: ['Approved', 'var(--ok)'], scheduled: ['Scheduled', 'var(--ok)'], applied: ['Applied', 'var(--blue)'],
   interview: ['Interview', 'var(--warn)'], offer: ['Offer', 'var(--warn)'], rejected: ['Rejected', 'var(--red)'],
   skipped: ['Skipped', 'var(--line)'], closed: ['Closed', 'var(--line)']};
 const liveStatus = r => { const d = (decisions[r.id] || {}).decision;
   if (r.status === 'prepared' && (d === 'approved' || d === 'skipped')) return d;
-  if (r.status === 'approved' && d === 'applied') return 'applied';
+  if (r.status === 'approved' && (d === 'applied' || d === 'scheduled')) return d;
   return r.status; };
 const statTag = s => `<span class="stat"><span class="dot" style="background:${(ST[s] || ST.found)[1]}"></span>${esc((ST[s] || [s])[0])}</span>`;
 function rowCard(r) {
@@ -690,8 +693,8 @@ function upItems() {
     out.push({k: j.kind === 'email' ? 'mail' : 'job', id: j.id, icon: 'check', tip: 'Approved just now · goes out on the next run', a: j.company, b: j.title, d: 'Next run'});
   for (const r of D.refs || []) if (isEmailRef(r) && (decisions[r.id] || {}).decision === 'approved')
     out.push({k: 'ref', id: r.id, icon: 'check', tip: 'Approved email · the night run sends it from your Gmail (5 a night)', a: `${r.person ? r.person + ' · ' : ''}${r.company}`, b: `${refKindLabel(r)} · ${forLine(r)}`, d: 'Tonight'});
-  for (const e of D.events) if (e.date >= TODAY)
-    out.push({k: 'ev', id: e.id, icon: e.kind === 'send' ? 'send' : 'reply', tip: e.kind === 'send' ? 'Email scheduled from your Gmail (9:30–10:30 am)' : 'Follow-up due if they have not replied', a: e.text.split(' · ')[0], b: (e.kind === 'send' ? 'Email · ' : 'Follow-up · ') + e.text.split(' · ').slice(1).join(' · '), d: rel(e.date), sort: e.date});
+  for (const e of D.events) if (e.kind === 'sched' || (e.kind === 'follow' && e.date >= TODAY))
+    out.push({k: 'ev', id: e.id, icon: e.kind === 'sched' ? 'send' : 'reply', tip: e.kind === 'sched' ? 'Scheduled in your Gmail, not sent yet. Counts as applied once the night run sees it in Sent.' : 'Follow-up due if they have not replied', a: e.text.split(' · ')[0], b: (e.kind === 'sched' ? 'Email scheduled · ' : 'Follow-up · ') + e.text.split(' · ').slice(1).join(' · '), d: e.date >= TODAY ? rel(e.date) : 'Checking', sort: e.date});
   for (const r of D.refs || []) if (!isEmailRef(r) && ['sent', 'nudged'].includes(liState(r).st))
     out.push({k: 'ref', id: r.id, icon: 'clock', tip: 'Waiting on LinkedIn · open it and tap Accepted when they accept', a: `${r.person} · ${r.company}`, b: `Waiting to accept · ${forLine(r)}`, d: ''});
   return out;
@@ -719,15 +722,15 @@ function renderTop() {
 }
 function renderKpis(need) {
   const left = need.filter(x => !x.done).length;
-  const appr = D.all.filter(r => liveStatus(r) === 'approved').length;
+  const appr = D.all.filter(r => ['approved', 'scheduled'].includes(liveStatus(r))).length;
   const applied = D.all.filter(r => ['applied', 'interview', 'offer', 'rejected'].includes(liveStatus(r))).length;
   const emailed = listItems('emails').length, replies = listItems('replies').length;
   const iv = D.all.filter(r => ['interview', 'offer'].includes(r.status)).length;
   const K = [
     ['review', 'inbox', 'To review', left, left ? 'waiting on you' : 'all clear', 'Applications, emails and messages waiting for your Approve or Skip', left ? 'hot' : ''],
     ['approved', 'check', 'Approved', appr, WEEKEND ? 'submits Monday' : 'being submitted', 'You approved these; Claude is submitting them'],
-    ['applied', 'send', 'Applied', applied, `of ${D.all.length} jobs checked`, 'Applications actually submitted (incl. rejected and interviews)'],
-    ['emails', 'mail', 'Emails sent', emailed, 'from your Gmail', 'Hiring-manager, recruiter, referral, studio and agency emails scheduled or sent'],
+    ['applied', 'send', 'Applied', applied, `of ${D.all.length} jobs checked`, 'Only applications that really reached the company: a confirmation page or email, or an email that left your Gmail (incl. rejected and interviews). Scheduled emails are not counted.'],
+    ['emails', 'mail', 'Emails sent', emailed, 'from your Gmail', 'Hiring-manager, recruiter, referral, studio and agency emails that have left your Gmail (scheduled ones are under Coming up)'],
     ['replies', 'reply', 'Replies', replies, emailed ? `${Math.round(replies / Math.max(emailed, 1) * 100)}% reply rate` : '', 'People who wrote back to an email or LinkedIn message'],
     ['interviews', 'talk', 'Interviews', iv, '', 'Jobs that reached an interview or offer']];
   $('kpis').innerHTML = K.map(([key, ic, l, n, s, tip, cls], i) => `<button class="kpi ${cls || ''}" data-open="list" data-oid="${key}" aria-label="${esc(l)}: ${n}. Show the list"><span class="l">${I(ic)}${l}<span class="ic kinfo ${i === 5 ? 'tr' : ''}" data-tip="${esc(tip)} · Click the tile to see them.">${I('info')}</span></span><span class="n">${n}</span><span class="s">${esc(s)}</span></button>`).join('');
@@ -756,7 +759,7 @@ function renderRuns() {
 }
 function renderStats() {
   /* where jobs stand */
-  const G = [['To review', ['prepared'], 'var(--acc)'], ['Approved', ['approved'], 'var(--ok)'], ['Applied', ['applied'], 'var(--blue)'],
+  const G = [['To review', ['prepared'], 'var(--acc)'], ['Approved', ['approved'], 'var(--ok)'], ['Scheduled', ['scheduled'], 'light-dark(#7cc49a,#3f8a5e)'], ['Applied', ['applied'], 'var(--blue)'],
     ['Interview / offer', ['interview', 'offer'], 'var(--warn)'], ['Rejected', ['rejected'], 'var(--red)'], ['Still checking', ['unverified', 'found', 'shortlisted'], 'var(--faint)'],
     ['Skipped', ['skipped'], 'light-dark(#d5d8dc,#3a3e44)'], ['Closed', ['closed'], 'light-dark(#e8eaed,#2a2d32)']];
   const n = D.all.length || 1, cnt = G.map(([l, ss, c]) => [l, D.all.filter(r => ss.includes(liveStatus(r))).length, c, ss.join(',')]);
@@ -771,7 +774,7 @@ function renderStats() {
   const sc = D.all.map(r => +r.score).filter(x => x > 0);
   bars('scores', [['85 and up', sc.filter(x => x >= 85).length], ['70 to 84', sc.filter(x => x >= 70 && x < 85).length], ['60 to 69', sc.filter(x => x >= 60 && x < 70).length], ['Under 60', sc.filter(x => x < 60).length]]);
   /* routes for jobs still in play */
-  const live = D.all.filter(r => ['prepared', 'approved', 'applied', 'interview', 'offer'].includes(liveStatus(r)));
+  const live = D.all.filter(r => ['prepared', 'approved', 'scheduled', 'applied', 'interview', 'offer'].includes(liveStatus(r)));
   const autoIds = new Set([...formJobs.filter(j => j.auto).map(j => j.id), ...(D.approved || []).filter(a => a.auto).map(a => a.id)]);
   const emailN = live.filter(r => r.src === 'post:linkedin').length, autoN = live.filter(r => autoIds.has(r.id)).length;
   bars('routes', [['Auto-submit', autoN], ['Your browser', live.length - autoN - emailN], ['By email', emailN]]);
@@ -783,7 +786,7 @@ function renderStats() {
   /* outreach */
   const P2 = D.people, named = P2.filter(p => p.name);
   bars('outreach', [['Companies', P2.filter(p => !p.name && p.status === 'target').length], ['People found', named.filter(p => p.status === 'found').length],
-    ['Ready to send', named.filter(p => p.status === 'prepared').length + (D.refs || []).filter(r => (decisions[r.id] || {}).decision === 'approved').length],
+    ['Ready to send', named.filter(p => ['prepared', 'scheduled'].includes(p.status)).length + (D.refs || []).filter(r => (decisions[r.id] || {}).decision === 'approved').length],
     ['Sent', named.filter(p => ['emailed', 'sent', 'accepted', 'nudged', 'no_reply'].includes(p.status)).length],
     ['Replied', named.filter(p => ['replied', 'referred'].includes(p.status)).length]]);
 }
@@ -821,7 +824,7 @@ const LIST_TITLE = {review: 'To review', approved: 'Approved, being submitted', 
 function listItems(key) {
   const jobRow = (r, d) => ({k: 'row', id: r.id, icon: '', a: r.company, b: r.title, sc: r.score, d});
   if (key === 'review') return needItems().filter(x => !x.done);
-  if (key === 'approved') return D.all.filter(r => liveStatus(r) === 'approved').map(r => { const a = (D.approved || []).find(x => x.id === r.id);
+  if (key === 'approved') return D.all.filter(r => ['approved', 'scheduled'].includes(liveStatus(r))).map(r => { if (liveStatus(r) === 'scheduled') return jobRow(r, 'Email scheduled'); const a = (D.approved || []).find(x => x.id === r.id);
     return jobRow(r, !a ? 'Next run' : a.email ? 'Tonight' : a.auto ? (WEEKEND ? 'Monday' : 'Next morning') : (dow === 6 ? 'Sunday night' : 'Tonight')); });
   if (key === 'applied') return D.all.filter(r => ['applied', 'interview', 'offer', 'rejected'].includes(liveStatus(r))).map(r => jobRow(r, (ST[liveStatus(r)] || [''])[0]));
   if (key === 'interviews') return D.all.filter(r => ['interview', 'offer'].includes(r.status)).map(r => jobRow(r, ST[r.status][0]));

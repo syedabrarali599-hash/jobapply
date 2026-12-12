@@ -1,6 +1,6 @@
 # Techno-Facts (HRMS client): Senior UI/UX Designer (email job)
 
-- **Status:** prepared (email, awaiting approval)
+- **Status:** scheduled (email in Gmail for Mon 14 Dec 09:47 IST, not sent yet)
 - **Score:** 80/100 (role_fit 27, skills_and_domain 17, seniority_fit 15, location_fit 10, pay_fit 5, company_and_freshness 6)
 - **Post:** https://www.linkedin.com/posts/g-jhanshi-309b44282_hiring-hyderabadjobs-itjobs-share-7537049118641111041-9ixk/
 - **Poster:** G Jhanshi, SAP Recruiter at Techno-Facts · posted 2026-12-11
@@ -26,3 +26,4 @@ a plus); also a 2-3 yr UI/UX role. Notice immediate to 15 days. Send resume + de
 ## Log
 - 2026-12-12: email scheduled to jhanshi.g@techno-facts.com for 2026-12-14 09:47 IST (Gmail "Send scheduled for Mon 14 Dec, 09:47"), resume.pdf attached
 - Follow-up due: 2026-12-20
+- 2026-12-13: status corrected from `applied` to `scheduled`: the email is still in Gmail's Scheduled folder. It becomes `applied` only once it shows in Sent.

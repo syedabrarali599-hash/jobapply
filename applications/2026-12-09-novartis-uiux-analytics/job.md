@@ -1,6 +1,6 @@
 # Novartis: UI/ UX Expert - Performance Analytics & Reporting
 
-- **Status:** approved 2026-12-09, waiting to be submitted
+- **Status:** rejected (Abrar applied himself 2026-10-12; rejected 2026-11-02)
 - **Score:** 82/100 (role_fit 27, skills_and_domain 23, seniority_fit 12, location_fit 10, pay_fit 6, company_and_freshness 4)
 - **Location:** Hyderabad (Office) · Office
 - **Posted:** 2026-11-29 · **Experience asked:** Not stated (Senior Analyst level) · **Salary:** Not listed
@@ -29,3 +29,4 @@
 - Workday says "You've already applied for this job." Candidate Home > Inactive lists
   REQ-10088128, submitted **October 12, 2026**, status "Application no longer under consideration".
 - Workday does not allow a second application to the same requisition. Nothing was sent today.
+- 2026-12-13 correction: this application was Abrar's own, made 2026-10-12 (Novartis email), rejected 2026-11-02. Claude submitted nothing here.
