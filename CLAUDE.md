@@ -311,6 +311,11 @@ ids `ref-agency-<agency-slug>` in `data/referrals.csv`.
   `docs/agencies.md` for Abrar to register himself. Never create accounts for him.
 - **Agency recruiters on LinkedIn**: the night run (Part E, 24b2) adds them as person rows; they get
   LinkedIn cards like referral people (Abrar sends).
+- **Published recruiter emails** (night run Part F, every night): agency recruiters' emails written out in a
+  LinkedIn post, their Contact info/About, or a Naukri listing (`email_source` = that URL). Rows
+  `ref-agency-<agency>-<person>`, channel `email`: prepare an agency email card for them (same template,
+  mention the role they posted if any; up to 3 agency emails a day). Never guess or pattern-build an address.
+- **One-time CV forms** (approved 2026-12-12): Xpheno, Randstad, CIEL HR, filled by the night run (Part F1).
 - **Naukri inbox**: the night run logs recruiter/consultant messages to `data/inbox.csv` (status `new`).
   The morning run lists new ones in the final reply ("N recruiter messages on Naukri"), sets them `seen`,
   and prepares any Hyderabad design role they name like any other job. Flag fee/Aadhaar/PAN/WhatsApp-only

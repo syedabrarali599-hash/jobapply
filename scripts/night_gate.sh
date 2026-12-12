@@ -21,7 +21,7 @@ if [ "$H" -ge 20 ]; then KEY=$(date -v+1d +%F); else KEY=$(date +%F); fi
 PROG="$STATE/progress-$KEY.txt"; PAUSED="$STATE/paused-$KEY"; LOCK="$STATE/lock"
 STALE=1800      # a run with no heartbeat for 30 min is gone (laptop slept/closed); the next fire takes over
 MIN_PAUSE_MIN=20
-CORE="A-jobs A-emails B-naukri B-indeed B-instahyre C-naukri"
+CORE="A-jobs A-emails B-naukri B-indeed B-instahyre C-naukri F-agencies"
 EXTRA_ODD="B-foundit B-wellfound B-cutshort C-indeed C-foundit C-instahyre C-wellfound C-cutshort"
 EXTRA_EVEN="D-linkedin-posts E-referral-people"
 ALL="$CORE $EXTRA_ODD $EXTRA_EVEN"
