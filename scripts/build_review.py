@@ -394,10 +394,12 @@ function approvedCard(a, i) {
       <p class="why">${state}</p>${ask}<div class="files">${link(a.url, 'Job post')}</div></article>`;
   }
   const rn = `Syed_Abrar_Ali_Resume_${a.co}.pdf`, cn = `Syed_Abrar_Ali_Cover_Letter_${a.co}.pdf`;
-  return `<article class="card ${sent ? 'applied' : ''}">${head(co, rest.join(' · '), '✓')}<div class="chips"><span class="chip br">Needs your browser</span></div>
-    <p class="steps">1. Open and save both files  2. Copy steps  3. Paste into Claude in Chrome, check, submit  4. Tap Submitted.</p>
-    <div class="files">${pdf(a.resume, 'Resume', rn, `Resume · ${co}`)}${pdf(a.cover, 'Cover letter', cn, `Cover letter · ${co}`)}${link(a.url, 'Job post')}</div>
-    <div class="acts">${a.steps ? `<button class="b ok" data-copy="${i}">${copied === 'steps' + i ? 'Copied ✓' : 'Copy steps'}</button>` : ''}${sent ? `<button class="b on" data-id="${esc(a.id)}" data-d="approved">Submitted ✓ · Undo</button>` : `<button class="b" data-id="${esc(a.id)}" data-d="applied">Submitted</button>`}</div></article>`;
+  const self = open['self' + a.id];
+  return `<article class="card ${sent ? 'applied' : 'approved'}">${head(co, rest.join(' · '), '✓')}<div class="chips"><span class="chip br">Night run · your Dia browser</span></div>
+    <p class="why">${sent ? 'Submitted ✓' : 'Claude submits this in your Dia browser on the next night run (weekdays and Sunday night). Nothing to do. If it needs you (captcha, sign-in), you get a phone alert.'}</p>
+    <div class="files">${pdf(a.resume, 'Resume', rn, `Resume · ${co}`)}${pdf(a.cover, 'Cover letter', cn, `Cover letter · ${co}`)}${link(a.url, 'Job post')}${sent ? '' : `<button class="fl ghost" data-more="self${esc(a.id)}" aria-expanded="${!!self}">${self ? 'Hide' : 'Do it yourself'}</button>`}</div>
+    ${self && !sent ? `<p class="steps">Only if you'd rather apply yourself: copy the steps, paste them into Claude in Chrome, check and submit, then tap Submitted so the night run skips it.</p>` : ''}
+    <div class="acts">${self && a.steps && !sent ? `<button class="b ok" data-copy="${i}">${copied === 'steps' + i ? 'Copied ✓' : 'Copy steps'}</button>` : ''}${sent ? `<button class="b on" data-id="${esc(a.id)}" data-d="approved">Submitted ✓ · Undo</button>` : `<button class="b" data-id="${esc(a.id)}" data-d="applied">I submitted it myself</button>`}</div></article>`;
 }
 
 function fill(key, items, fn, empty) {
