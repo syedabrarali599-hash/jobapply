@@ -725,12 +725,13 @@ function renderKpis(need) {
   const appr = D.all.filter(r => ['approved', 'scheduled'].includes(liveStatus(r))).length;
   const applied = D.all.filter(r => ['applied', 'interview', 'offer', 'rejected'].includes(liveStatus(r))).length;
   const emailed = listItems('emails').length, replies = listItems('replies').length;
+  const sch = D.events.filter(e => e.kind === 'sched'), next = sch.map(e => e.date).sort()[0];
   const iv = D.all.filter(r => ['interview', 'offer'].includes(r.status)).length;
   const K = [
     ['review', 'inbox', 'To review', left, left ? 'waiting on you' : 'all clear', 'Applications, emails and messages waiting for your Approve or Skip', left ? 'hot' : ''],
     ['approved', 'check', 'Approved', appr, WEEKEND ? 'submits Monday' : 'being submitted', 'You approved these; Claude is submitting them'],
     ['applied', 'send', 'Applied', applied, `of ${D.all.length} jobs checked`, 'Only applications that really reached the company: a confirmation page or email, or an email that left your Gmail (incl. rejected and interviews). Scheduled emails are not counted.'],
-    ['emails', 'mail', 'Emails sent', emailed, 'from your Gmail', 'Hiring-manager, recruiter, referral, studio and agency emails that have left your Gmail (scheduled ones are under Coming up)'],
+    ['emails', 'mail', 'Emails sent', emailed, sch.length ? `${sch.length} scheduled · ${next >= TODAY ? rel(next).replace(/^T/, 't') : 'checking'}` : 'from your Gmail', 'Hiring-manager, recruiter, referral, studio and agency emails that have left your Gmail (scheduled ones are under Coming up)'],
     ['replies', 'reply', 'Replies', replies, emailed ? `${Math.round(replies / Math.max(emailed, 1) * 100)}% reply rate` : '', 'People who wrote back to an email or LinkedIn message'],
     ['interviews', 'talk', 'Interviews', iv, '', 'Jobs that reached an interview or offer']];
   $('kpis').innerHTML = K.map(([key, ic, l, n, s, tip, cls], i) => `<button class="kpi ${cls || ''}" data-open="list" data-oid="${key}" aria-label="${esc(l)}: ${n}. Show the list"><span class="l">${I(ic)}${l}<span class="ic kinfo ${i === 5 ? 'tr' : ''}" data-tip="${esc(tip)} · Click the tile to see them.">${I('info')}</span></span><span class="n">${n}</span><span class="s">${esc(s)}</span></button>`).join('');
