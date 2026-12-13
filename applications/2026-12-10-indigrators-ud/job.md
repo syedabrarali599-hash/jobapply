@@ -27,3 +27,4 @@
 ## Application log
 - 2026-12-12: prepared
 - 2026-12-12: dry run OK: all fields filled (Preferred Location Hyderabad, expected 8,00,000 INR), only the image captcha left blank, see form_filled.png. Keka's required image captcha means this can't be submitted from the cloud: browser job (type the captcha by hand).
+- 2026-12-14 01:55: filled in Dia, waiting for Abrar's Submit (Keka; only the image captcha is left). Answers in filled.yaml.

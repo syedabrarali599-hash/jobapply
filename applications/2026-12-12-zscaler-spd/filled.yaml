@@ -1,0 +1,53 @@
+filled: 2026-12-14 02:10 IST
+how: night run, Dia (Greenhouse)
+where: https://job-boards.greenhouse.io/zscaler/jobs/5271542007
+exact: true
+answers:
+  - q: First Name
+    a: Syed Abrar
+  - q: Last Name
+    a: Ali
+  - q: Email
+    a: syedabrarali599@gmail.com
+  - q: Country
+    a: India (+91)
+  - q: Phone
+    a: "9121478439"
+  - q: Resume/CV
+    a: resume.pdf (attached)
+  - q: Cover Letter
+    a: cover_letter.pdf (attached)
+  - q: Website
+    a: https://syedabrar.framer.website
+  - q: LinkedIn Profile
+    a: https://linkedin.com/in/syedabrar23
+  - q: How did you learn about this job?
+    a: Other
+  - q: If you selected Other please tell us how you learned about this job.
+    a: Instahyre
+  - q: Do you have the legal right to work in the country where you are applying to work?
+    a: "Yes"
+  - q: Do you, now or in the future, require a work permit, visa, or additional right to work support for the country where you are applying to work?
+    a: "No"
+  - q: "If yes, please advise what support is needed:"
+    a: (left empty)
+  - q: In what city and state is your primary residence? (e.g. San Jose, CA)
+    a: Hyderabad, Telangana
+  - q: Do you currently work for, or have you previously worked for Zscaler?
+    a: No, I have never worked for Zscaler
+  - q: Current Company
+    a: Enspirit (formerly Enterpi)
+  - q: Current Title
+    a: UI/UX Designer
+  - q: Zscaler Confidential Information - I Agree
+    a: "(left for you to tick: it's a confidentiality agreement, more than a normal application consent)"
+  - q: Zscaler Privacy Policy - I Agree
+    a: ticked
+  - q: Have you been involved in procurement or contract award activities involving Zscaler as a government employee or official?
+    a: "No"
+  - q: Home Address
+    a: (your home address, from profile/private.yaml)
+  - q: Sex
+    a: Male
+  - q: By checking this box, I consent to Zscaler collecting, storing and processing my demographic data
+    a: ticked

@@ -1,0 +1,39 @@
+filled: 2026-12-14 01:55 IST
+how: night run, Dia (Keka)
+where: https://indigrators.keka.com/careers/applyjob/99670
+exact: true
+answers:
+  - q: Resume
+    a: resume.pdf (attached first; Keka filled some fields from it, then I set every answer below)
+  - q: First Name
+    a: Syed Abrar
+  - q: Middle Name
+    a: (left empty)
+  - q: Last Name
+    a: Ali
+  - q: Mobile Phone
+    a: "+91 9121478439"
+  - q: Email
+    a: syedabrarali599@gmail.com
+  - q: Gender
+    a: Male
+  - q: Nationality
+    a: India
+  - q: Experience (in years)
+    a: 3 years, 0 months
+  - q: Current Salary
+    a: INR 4,20,000
+  - q: Expected Salary
+    a: INR 8,00,000
+  - q: Available To Join (in days)
+    a: "20"
+  - q: Preferred Location
+    a: Hyderabad
+  - q: Current Location
+    a: Hyderabad, Telangana, India
+  - q: Date of Birth / Experience Details / Skills / Education Details / Status
+    a: (optional; Date of Birth left empty, the rest as Keka read them from the resume)
+  - q: By applying, you hereby accept the data processing terms under the Privacy Policy and give consent to processing of the data as part of this job application
+    a: ticked
+  - q: Captcha
+    a: (left for Abrar: image captcha)
