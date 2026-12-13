@@ -1,0 +1,31 @@
+headline: Product Designer
+summary: Product Designer with 3 years of experience on B2B web apps, enterprise dashboards and websites, for clients including
+  Nike and BMI. Designed and built the website for BookMyCA, a CA, GST and legal-services platform for businesses, and built
+  Baseline, a design system AI agents use to create screens. Turns complex workflows into clear, accessible interfaces, from
+  user flows to developer handoff.
+experience_bullet_order:
+- 0
+- 2
+- 1
+- 3
+project_order:
+- bmi
+- bookmyca
+- baseline
+- nike
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 0
+  - 2
+  baseline:
+  - 0
+skills_order:
+  Design:
+  - Product Design
+  - UI/UX Design
+  - User Flows
+  - Information Architecture
+  - Dashboard Design

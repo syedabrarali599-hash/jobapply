@@ -1,0 +1,31 @@
+headline: Product Designer
+summary: Product Designer with 3 years of client-facing experience at Enspirit, designing web apps, mobile-first consumer
+  flows, websites and enterprise dashboards for clients including Nike and BMI. Leads client discussions, requirements gathering
+  and design presentations, and takes work from user flows and prototypes to accessible, developer-ready UI and design systems.
+experience_bullet_order:
+- 3
+- 0
+- 2
+- 1
+project_order:
+- nike
+- bmi
+- encore
+- website
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 2
+  - 0
+  encore:
+  - 0
+  website:
+  - 0
+skills_order:
+  Collaboration:
+  - Stakeholder Communication
+  - Requirements Gathering
+  - Developer Handoff
+  - Cross-functional Collaboration

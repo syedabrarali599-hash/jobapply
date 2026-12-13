@@ -29,7 +29,7 @@ needs_work_permit: 'No'
 primary_residence_city_state: Hyderabad, Telangana
 worked_for_zscaler: No, I have never worked for Zscaler
 government_procurement_involvement: 'No'
-home_address: ASK  # cloud has no address; the night run can use the one in profile/private.yaml on your Mac (as for Cohere)
+home_address: PRIVATE  # Abrar answered on the review page 2026-12-12; not stored in this public repo. Night run: use profile/private.yaml on the Mac
 sex: Male
 confidential_information_agreement: I Agree (normal application terms)
 privacy_policy: I Agree

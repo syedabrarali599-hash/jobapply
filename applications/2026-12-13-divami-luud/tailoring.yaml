@@ -1,0 +1,35 @@
+headline: Lead UI/UX Designer
+summary: 'UI/UX and Product Designer with 3 years of experience at Enspirit on client products for brands including Nike and
+  BMI: web apps, mobile-first consumer flows, websites and enterprise dashboards. Led the Tonic design-system work for BMI
+  and created its Tonic + MUI hybrid, built Baseline, a design system AI agents use to build screens, and leads client discussions,
+  requirements and design presentations from discovery to developer handoff.'
+experience_bullet_order:
+- 0
+- 3
+- 2
+- 1
+project_order:
+- nike
+- bmi
+- baseline
+- encore
+project_bullet_order:
+  nike:
+  - 0
+  - 1
+  bmi:
+  - 0
+  - 2
+  baseline:
+  - 0
+  - 1
+  encore:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - UX Research
+  - Usability Testing
+  - Accessibility (WCAG)
+  - User Flows

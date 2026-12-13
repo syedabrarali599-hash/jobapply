@@ -1,0 +1,32 @@
+headline: UI/UX Designer
+summary: UI/UX Designer with 3 years of experience on enterprise dashboards, web apps and AI-assisted design, for clients
+  including Nike and BMI. Built Baseline, a design system with a Figma library and matching coded components (built with Claude)
+  that AI agents use to create screens, and designed and built the BookMyCA website with Claude. Works closely with developers
+  so components ship as designed.
+experience_bullet_order:
+- 2
+- 0
+- 1
+- 3
+project_order:
+- baseline
+- bmi
+- bookmyca
+- nike
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 0
+  - 2
+  bookmyca:
+  - 0
+skills_order:
+  AI Tools:
+  - Claude
+  - Figma AI
+  Systems:
+  - Design Systems
+  - Component Libraries
+  - MUI

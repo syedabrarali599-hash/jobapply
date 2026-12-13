@@ -1,0 +1,31 @@
+headline: UX Designer
+summary: UX Designer with 3 years of experience designing enterprise dashboards, admin tools and web apps, for clients including
+  Nike and BMI. Turns complex workflows into clear, accessible (WCAG) interfaces, from user flows and wireframes to Figma
+  prototypes and developer handoff, and builds design systems with developers (design tokens, Figma Variables, MUI).
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- bmi
+- nike
+- baseline
+- encore
+project_bullet_order:
+  nike:
+  - 0
+  - 1
+  baseline:
+  - 0
+  - 1
+  encore:
+  - 0
+skills_order:
+  Design:
+  - UX Research
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Information Architecture
+  - Interaction Design

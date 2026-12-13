@@ -1,0 +1,35 @@
+headline: User Experience Designer
+summary: User Experience Designer with 3 years of experience on two-sided platforms, mobile-first consumer flows and web apps,
+  for clients including Nike. Designed Seeneemaa end to end, a platform that connects casting teams with performers, and rebuilt
+  Nike's athlete flow as a mobile-first experience that cut completion time from 6+ minutes to ~2 minutes in testing with
+  real athletes. Builds design systems and works closely with developers.
+experience_bullet_order:
+- 1
+- 0
+- 2
+- 3
+project_order:
+- seeneemaa
+- nike
+- baseline
+- website
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  seeneemaa:
+  - 0
+  - 1
+  - 2
+  baseline:
+  - 0
+  website:
+  - 0
+skills_order:
+  Design:
+  - UX Research
+  - User Flows
+  - Prototyping
+  - Usability Testing
+  - Mobile-First Design
+  - Visual Design

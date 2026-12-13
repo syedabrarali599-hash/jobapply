@@ -1,0 +1,32 @@
+headline: UX Designer
+summary: UX Designer with 3 years of experience on enterprise dashboards, data-heavy web apps and design systems, for clients
+  including BMI and Nike. Restructured BMI's royalty analytics dashboard into a clear hierarchy of overview metrics and detail
+  views, and built the Tonic + MUI hybrid design system behind it (semantic tokens, Figma Variables, light and dark themes).
+experience_bullet_order:
+- 0
+- 2
+- 1
+- 3
+project_order:
+- bmi
+- nike
+- bookmyca
+- encore
+project_bullet_order:
+  nike:
+  - 0
+  - 1
+  bookmyca:
+  - 0
+  encore:
+  - 1
+  bmi:
+  - 2
+  - 0
+  - 1
+skills_order:
+  Design:
+  - Dashboard Design
+  - Information Architecture
+  - UI/UX Design
+  - Accessibility (WCAG)

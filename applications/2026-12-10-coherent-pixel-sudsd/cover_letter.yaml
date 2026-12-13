@@ -1,0 +1,12 @@
+company: Coherent Pixel Systems
+role: Senior UI / Design Systems Designer
+paragraphs:
+- I'm applying for the Senior UI / Design Systems Designer role at Coherent Pixel Systems. Design systems are the part of
+  my job I care most about, so this role caught my eye.
+- For BMI I led the Tonic design system work and built the Tonic + MUI hybrid myself. I pulled Tonic's colors into semantic
+  tokens, mapped them to MUI's palette and naming in Figma Variables, and checked them in light and dark themes on the royalty
+  dashboard. That let the brand and the existing MUI codebase work together without replacing either.
+- 'I also built Baseline at Enspirit: a Figma component library, matching coded components and documentation that an AI agent
+  reads to build screens in our style. It is in use on an internal project now. I work closely with developers so components
+  ship the way they were designed.'
+- My work is at syedabrar.framer.website.

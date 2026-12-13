@@ -1,0 +1,31 @@
+headline: UI/UX Designer
+summary: 'UI/UX Designer with 3 years of experience and a strong visual side: web apps, websites, brand identities and mobile-first
+  flows, for clients including Nike. Designed the BookMyCA website and brand, and the dark, spotlight-themed product and identity
+  for Seeneemaa, a platform that connects casting teams with performers. Builds design systems and hands off developer-ready
+  UI.'
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- bookmyca
+- seeneemaa
+- nike
+- bmi
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 0
+  seeneemaa:
+  - 0
+  - 2
+skills_order:
+  Design:
+  - UI Design
+  - Visual Design
+  - UI/UX Design
+  - Mobile-First Design
+  - Responsive Design

@@ -1,0 +1,32 @@
+headline: Product & Experience Designer
+summary: Product and experience designer with 3 years of client-facing work at Enspirit for clients including Nike and BMI.
+  Leads client discussions, requirements gathering and design presentations, maps multi-step, multi-party journeys (a two-role
+  corporate travel platform) and tests designs with real users, then turns them into clear, developer-ready products.
+experience_bullet_order:
+- 3
+- 0
+- 1
+- 2
+project_order:
+- encore
+- nike
+- bmi
+- website
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 2
+  website:
+  - 0
+  - 1
+skills_order:
+  Collaboration:
+  - Stakeholder Communication
+  - Requirements Gathering
+  - Cross-functional Collaboration
+  Design:
+  - UX Research
+  - User Flows
+  - Information Architecture

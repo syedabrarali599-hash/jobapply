@@ -1,0 +1,7 @@
+headline: UI/UX Designer | Product Designer
+project_order: [nike, bmi, encore, website]
+project_bullet_order:
+  nike: [1, 0]
+  bmi: [0, 2]
+  encore: [0]
+  website: [0]

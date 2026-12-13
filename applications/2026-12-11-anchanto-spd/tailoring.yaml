@@ -1,0 +1,35 @@
+headline: Senior Product Designer
+summary: 'Product Designer with 3 years of experience on enterprise products: admin platforms, dashboards and two-sided workflows,
+  for clients including Nike and BMI. Builds and scales design systems (design tokens, Figma Variables, MUI) with developers,
+  and built Baseline, a design system AI agents use to create screens in the team''s style. Turns complex business requirements
+  into clear user flows and information architecture.'
+experience_bullet_order:
+- 2
+- 0
+- 1
+- 3
+project_order:
+- bmi
+- baseline
+- nike
+- encore
+project_bullet_order:
+  nike:
+  - 0
+  - 1
+  encore:
+  - 0
+  bmi:
+  - 0
+  - 1
+  - 2
+skills_order:
+  Design:
+  - Product Design
+  - Information Architecture
+  - User Flows
+  - Interaction Design
+  Systems:
+  - Design Systems
+  - Design Tokens
+  - Component Libraries
