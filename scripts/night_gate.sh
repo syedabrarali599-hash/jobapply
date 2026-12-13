@@ -29,6 +29,8 @@ ALL="$CORE $EXTRA_ODD $EXTRA_EVEN"
 DAY=$((10#${KEY:8:2}))
 if [ $((DAY % 2)) -eq 1 ]; then PARTS="$CORE $EXTRA_ODD"; else PARTS="$CORE $EXTRA_EVEN"; fi
 open_parts() { for p in $PARTS; do grep -q "^$p " "$PROG" 2>/dev/null || printf '%s ' "$p"; done; }
+# Printed with "Still to do" while A-jobs is open, so a run started before the 2026-12-14 change also sees the rule.
+ajobs_rule() { case " $(open_parts) " in *" A-jobs "*) echo "A-jobs rule (Abrar, 2026-12-14): FILL ONLY, never click the final Submit. Re-read $HOME/.claude/scheduled-tasks/night-login-applications/SKILL.md steps 4-8 and 25-26 now and follow them: up to 10 oldest approved login jobs, write filled.yaml, leave each tab open in Dia, one phone alert listing the forms at the end.";; esac; }
 paused_min() { echo $(( $(cat "$PAUSED" 2>/dev/null || echo 0) / 60 )); }
 lock_read() { read -r L_EP L_ID < "$LOCK" 2>/dev/null; L_EP=${L_EP:-0}; }
 in_window() { [ "$H" -ge 20 ] || [ "$H" -lt 7 ]; }
@@ -41,7 +43,7 @@ case "$1" in
     fi
     RUN="r$(date +%s)$$"; echo "$(date +%s) $RUN" > "$LOCK"
     echo "GO RUN=$RUN"
-    echo "Night of $KEY. Parts still to do: $(open_parts)"
+    echo "Night of $KEY. Parts still to do: $(open_parts)"; ajobs_rule
     [ -s "$PROG" ] && { echo "Already recorded tonight (an earlier run did these; don't redo them):"; cat "$PROG"; }
     echo "Paused so far: $(paused_min) min" ;;
   check)
@@ -56,9 +58,9 @@ case "$1" in
     grep -v "^$P " "$PROG" 2>/dev/null > "$PROG.tmp"; mv "$PROG.tmp" "$PROG"
     echo "$P $S $(date +%H:%M) $R" >> "$PROG"
     [ -f "$LOCK" ] && { lock_read; echo "$(date +%s) $L_ID" > "$LOCK"; }
-    echo "recorded: $P $S. Still to do: $(open_parts)" ;;
+    echo "recorded: $P $S. Still to do: $(open_parts)"; ajobs_rule ;;
   status)
-    echo "Night of $KEY. Still to do: $(open_parts)"; echo "Paused so far: $(paused_min) min" ;;
+    echo "Night of $KEY. Still to do: $(open_parts)"; echo "Paused so far: $(paused_min) min"; ajobs_rule ;;
   next)
     # The next 8 pm, as an ISO time for the task's one-time fireAt (the task sleeps until then once a night is done).
     if [ "$H" -ge 20 ]; then D=$(date -v+1d +%F); else D=$(date +%F); fi
@@ -67,7 +69,7 @@ case "$1" in
     rm -f "$LOCK"; echo "lock released; the next fire resumes with: $(open_parts)" ;;
   done)
     LEFT=$(open_parts)
-    if [ -n "$LEFT" ]; then echo "REFUSED: parts not recorded yet: $LEFT. Do them (or mark a real blocker), then run done again."; exit 1; fi
+    if [ -n "$LEFT" ]; then echo "REFUSED: parts not recorded yet: $LEFT. Do them (or mark a real blocker), then run done again."; ajobs_rule; exit 1; fi
     if [ "$(paused_min)" -lt "$MIN_PAUSE_MIN" ]; then echo "WARNING: only $(paused_min) min of pauses tonight (expected $MIN_PAUSE_MIN+): say so in the final reply."; fi
     echo "$KEY" > "$STATE/done"; rm -f "$LOCK"; echo "night of $KEY marked done" ;;
   *) echo "usage: $0 start|check RUN|mark PART done|skipped [reason]|status|next|release|done"; exit 1 ;;
