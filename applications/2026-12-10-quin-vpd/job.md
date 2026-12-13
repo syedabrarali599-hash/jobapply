@@ -33,3 +33,4 @@
 
 ## Application log
 - 2026-12-12: prepared
+- 2026-12-14: night run found a rejection email from Quin (no-reply@kekamail.com, Fri 11 Dec 19:32) for the Visual Product Designer application. That application was made before the night run touched this job (not ours). Status: rejected; not applying again.

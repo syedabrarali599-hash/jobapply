@@ -27,3 +27,4 @@
 ## Application log
 - 2026-12-12: prepared
 - 2026-12-12: dry run OK (cloud check skipped past the reCAPTCHA only to test selectors): all 15 fields filled, none invalid, see form_filled.png. The real submit_form.js stops on Greenhouse's reCAPTCHA, so this is a browser job; submit_plan.json is the field map.
+- 2026-12-14: night run filled the whole Greenhouse form in Dia (answers in filled_not_submitted.yaml) and left the tab open; its own Submit click was blocked by Claude's permission check, so Abrar must press Submit. Still approved.
