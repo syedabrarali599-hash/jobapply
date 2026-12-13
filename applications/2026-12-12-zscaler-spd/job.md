@@ -29,3 +29,4 @@
 - 2026-12-12: dry run OK (cloud check skipped past the reCAPTCHA only to test selectors): 30 steps filled, none invalid except Home Address left blank (ASK), see form_filled.png. The real submit_form.js stops on Greenhouse's reCAPTCHA, so this is a browser job. How heard = Other: Instahyre (Instahyre is not in their list).
 - 2026-12-13: Abrar answered the home-address question on the review page; kept out of this public repo (night run uses profile/private.yaml). Weekend hold: submit on the Sunday night run.
 - 2026-12-14 02:10: filled in Dia, waiting for Abrar's Submit (Greenhouse; tick the Confidential Information 'I Agree' yourself, then the reCAPTCHA if shown). Answers in filled.yaml.
+- 2026-12-14 ~03:00: the night run reused the first filled Zscaler tab by mistake, so it filled the form again in a new Dia tab (same answers as filled.yaml). Still waiting for Abrar's Submit: tick the Confidential Information 'I Agree' yourself, then Submit.
