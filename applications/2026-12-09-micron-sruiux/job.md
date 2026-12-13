@@ -35,3 +35,4 @@
 ## Application log
 - 2026-12-12: prepared
 - 2026-12-14: night run opened the Micron (Eightfold) form in Dia, no sign-in needed; resume uploaded. Stopped: the form asks questions answers.yaml does not cover (bond with current company, non-compete, ever terminated, friends/relatives at Micron, board of directors, US government employee in last 5 yrs, current variable/bonus, RSUs, race/ethnicity, citizenship status, disability). Tab left open for Abrar; still approved.
+- 2026-12-14 00:41: Micron emailed "[Action Required] Please Create your Candidate Home": to complete the application, create a Workday applicant account from that email. Not complete yet; still approved.
