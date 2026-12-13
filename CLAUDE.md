@@ -144,7 +144,8 @@ dashboards, enterprise → BMI · websites → Enspirit website, BookMyCA, Sport
 
 - Never submit without Abrar's explicit approval for that specific job. His Approve on the review
   page is that approval: after it, fill and submit the job yourself without asking again.
-- Never pay fees, never accept terms beyond a normal application, never share passwords.
+- Never pay fees, never accept terms beyond a normal application, never share passwords. Privacy-policy, data-consent
+  and cookie popups that appear while filling or submitting a job application: click Accept / Agree (Abrar, 2026-12-14).
 - Stop and ask on captchas, OTPs, assessments, or questions not covered by `answers.yaml`.
 - Pace applications like a person (a few minutes apart); don't bulk-apply on LinkedIn.
 - Write every free-text answer, bio and cover letter as Abrar writing it himself: first person ("I", "my"),
