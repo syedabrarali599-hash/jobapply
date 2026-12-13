@@ -236,11 +236,14 @@ Two kinds of approved job:
   blocked or the profile is hidden (`profile/portal_profile.md` has the text and privacy state). It also searches
   LinkedIn posts for hiring managers asking for portfolios by email (source `post:linkedin`, see
   "Hiring-post emails"), schedules approved emails and follow-ups from his Gmail, works at a slow
-  human pace (`scripts/pause.sh`; ~1.5-2 h a night, Naukri: last 7 days, up to 12 searches x 3 pages, at most 60 Naukri page loads, full stop for the night at any captcha or warning; one-click "I'm interested" on up to 6 well-fitting Hyderabad design jobs a night, never a form), and fills and submits
-  approved browser jobs (weekend hold: not on the Saturday night run; the Sunday night run submits them) in Abrar's **Dia** browser (the Claude extension runs there; tools are
-  named `mcp__claude-in-chrome__*`), then marks them `applied`. His
-  Approve is the go-ahead: don't ask him again before Submit. Stop only for sign-in, captcha, OTP,
-  assessment, fees or a question `answers.yaml` doesn't cover. Everything else (decisions, no-login submits, search, prepare, publish) stays in
+  human pace (`scripts/pause.sh`; ~1.5-2 h a night, Naukri: last 7 days, up to 12 searches x 3 pages, at most 60 Naukri page loads, full stop for the night at any captcha or warning; one-click "I'm interested" on up to 6 well-fitting Hyderabad design jobs a night, never a form), and fills
+  approved browser jobs (weekend hold: not on the Saturday night run; the Sunday night run fills them) in Abrar's **Dia** browser (the Claude extension runs there; tools are
+  named `mcp__claude-in-chrome__*`). **It never clicks the final Submit** (set by Abrar 2026-12-14: Claude's
+  safety check blocks that click in the unattended run): it fills every step, writes `applications/<id>/filled.yaml`
+  (shown as "What I entered"), leaves the tab open in Dia and sends one phone alert listing the forms; Abrar presses
+  Submit himself and taps Submitted on the review page. The job stays `approved` until then; a Submitted decision or
+  the company's confirmation email makes it `applied` (rename filled.yaml to submitted.yaml). Stop only for sign-in, OTP,
+  assessment, fees or a question `answers.yaml` doesn't cover (a captcha is fine: he solves it at Submit). Everything else (decisions, no-login submits, search, prepare, publish) stays in
   the 7:45 am cloud run.
 
 ### Hiring-post emails (source `post:linkedin`)

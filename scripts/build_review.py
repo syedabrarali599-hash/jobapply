@@ -187,10 +187,12 @@ def src_name(s):
 def load_entered(i):
     """applications/<id>/submitted.yaml: what was typed on the submitted form (shown as "What I entered")."""
     f = ROOT / "applications" / i / "submitted.yaml"
-    if not f.exists():
-        return None
+    if not f.exists():  # night run filled it in Dia and left Submit to Abrar
+        f = ROOT / "applications" / i / "filled.yaml"
+        if not f.exists():
+            return None
     e = yaml.safe_load(f.read_text()) or {}
-    return dict(when=str(e.get("submitted", "")), how=str(e.get("how", "")), exact=bool(e.get("exact", True)),
+    return dict(when=str(e.get("submitted") or f'filled {e.get("filled", "")}, waiting for your Submit'), how=str(e.get("how", "")), exact=bool(e.get("exact", True)),
                 note=str(e.get("note", "")), confirm=str(e.get("confirmation", "")),
                 answers=[[str(a.get("q", "")), str(a.get("a", ""))] for a in e.get("answers") or []])
 
