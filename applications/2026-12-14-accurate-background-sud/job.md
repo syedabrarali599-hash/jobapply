@@ -28,3 +28,4 @@
 - 2026-12-14: prepared
 - 2026-12-14: dry run stopped on hCaptcha, so this is a browser job. One question needs you: does any relative work at a background-verification company?
 - 2026-12-14 23:38: Abrar answered the BGV-relative question (No). Filled in Dia, waiting for Abrar's Submit (tab: Accurate Background - Senior UX Designer; hCaptcha then Submit application)
+- 2026-12-14 23:41: applied; proof: Lever "Application submitted!" page + email "Thank you for your application to Accurate Background" 23:39.

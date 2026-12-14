@@ -23,3 +23,4 @@
 - 2026-12-13: prepared (you tapped Prepare on the review page)
 
 - 2026-12-14: filled in Dia, waiting for Abrar's Submit (tab: JMI | Careers-India, UI/UX Designer dialog; press Apply Now). Posting lists India only, no city.
+- 2026-12-14 23:41: applied; proof: Abrar confirmed in chat that he pressed Apply Now (no confirmation page or email from Jean Martin).

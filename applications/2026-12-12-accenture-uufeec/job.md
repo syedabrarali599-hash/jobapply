@@ -24,3 +24,4 @@
 - 2026-12-13: prepared (you tapped Prepare on the review page)
 
 - 2026-12-14: Apply leads to the Accenture candidate sign-in (email + password). Needs Abrar to sign in or sign up; tab left open.
+- 2026-12-14 23:41: applied; proof: myCareer "Thank you, your application form has been successfully submitted" + Accenture Careers email "It's great that you're interested in Accenture!" 23:31.
