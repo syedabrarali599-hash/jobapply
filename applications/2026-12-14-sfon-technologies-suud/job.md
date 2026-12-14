@@ -23,3 +23,6 @@
 
 ## Application log
 - 2026-12-14: prepared email (needs your Approve; the night run schedules it from Gmail)
+
+- 2026-12-14: email scheduled to admin@sfontechnologies.com for 2026-12-15 09:38 IST
+- Follow-up due: 2026-12-21

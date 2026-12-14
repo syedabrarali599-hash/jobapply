@@ -31,3 +31,5 @@
 - 2026-12-14 02:10: filled in Dia, waiting for Abrar's Submit (Greenhouse; tick the Confidential Information 'I Agree' yourself, then the reCAPTCHA if shown). Answers in filled.yaml.
 - 2026-12-14 ~03:00: the night run reused the first filled Zscaler tab by mistake, so it filled the form again in a new Dia tab (same answers as filled.yaml). Still waiting for Abrar's Submit: tick the Confidential Information 'I Agree' yourself, then Submit.
 - 2026-12-14 (day, interactive): filled again in Dia (same answers as filled.yaml; phone 91214 78439). Waiting for Abrar: tick Confidential Information 'I Agree', then Submit (+ reCAPTCHA if shown).
+
+- 2026-12-14: confirmed by email (Abrar pressed Submit): "Thank you for your application to Zscaler!" 01:08

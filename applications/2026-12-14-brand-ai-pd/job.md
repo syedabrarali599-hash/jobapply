@@ -25,3 +25,6 @@
 
 ## Application log
 - 2026-12-14: you found it and approved it; email prepared. The night run schedules it from Gmail (status `scheduled`, then `applied` once it's in Sent).
+
+- 2026-12-14: email scheduled to careers@brand.ai for 2026-12-15 10:23 IST
+- Follow-up due: 2026-12-21

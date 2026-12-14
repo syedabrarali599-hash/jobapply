@@ -20,3 +20,6 @@ Multi-role hiring post for an Enterprise/Odoo team in Hyderabad (PM, UI/UX Desig
 
 ## Application log
 - 2026-12-13: prepared email (needs your Approve; the night run schedules it from Gmail)
+
+- 2026-12-14: email scheduled to shruti.goyal@sansidsolutions.com for 2026-12-15 09:52 IST
+- Follow-up due: 2026-12-21

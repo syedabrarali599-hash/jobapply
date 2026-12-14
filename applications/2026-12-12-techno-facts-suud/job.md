@@ -27,3 +27,5 @@ a plus); also a 2-3 yr UI/UX role. Notice immediate to 15 days. Send resume + de
 - 2026-12-12: email scheduled to jhanshi.g@techno-facts.com for 2026-12-14 09:47 IST (Gmail "Send scheduled for Mon 14 Dec, 09:47"), resume.pdf attached
 - Follow-up due: 2026-12-20
 - 2026-12-13: status corrected from `applied` to `scheduled`: the email is still in Gmail's Scheduled folder. It becomes `applied` only once it shows in Sent.
+
+- 2026-12-14: confirmed in Gmail Sent (09:47 IST)
