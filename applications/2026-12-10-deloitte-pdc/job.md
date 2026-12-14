@@ -21,3 +21,4 @@
 ## Application log
 - 2026-12-13: prepared (you tapped Prepare on the review page)
 - 2026-12-14: Naukri already shows 'Applied' for this job (not applied by Claude in this session; likely Abrar's own earlier apply or a Naukri one-click). Date/confirmation not checked; not resubmitted.
+- 2026-12-14: status applied on the strength of Naukri's "Applied" marker (Abrar's own earlier apply; no confirmation email found in Gmail).

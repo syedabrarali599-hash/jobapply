@@ -1,0 +1,10 @@
+submitted: 2026-12-14 (pressed by Abrar)
+confirmation: Naukri "Apply Confirmation" page (myapply/saveApply, response 200), 2026-12-14
+how: night run, Dia (Naukri; Apply sends straight away with the Naukri profile)
+where: https://www.naukri.com/job-listings-ui-ux-designer-designlensux-studio-hyderabad-bengaluru-mumbai-all-areas-2-to-6-years-121226000089
+exact: true
+answers:
+  - q: Apply (Naukri one-click; uses the Naukri profile and resume on file)
+    a: (not clicked; left for Abrar)
+  - q: Note from the posting
+    a: they ask applicants to follow their LinkedIn recruitment page (StepOne Foundry); Claude never follows pages, Abrar can if he wants

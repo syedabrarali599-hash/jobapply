@@ -1,0 +1,31 @@
+filled: 2026-12-14 23:24 IST
+how: Dia (Accenture myCareer; Abrar signed in himself)
+where: https://mycareer.accenture.com/candidate-profile (job R00289581)
+exact: true
+answers:
+  - q: 1. Upload Resume
+    a: resume.pdf (attached)
+  - q: 2. Nationality / Citizenship
+    a: India / Citizen (India)
+  - q: PAN Card / Date of Birth
+    a: (given; prefilled in Abrar's account, not typed by Claude)
+  - q: 3. How did you hear about us?
+    a: Other > Not Listed (found on accenture.com careers)
+  - q: Have you previously been employed by Accenture?
+    a: No (prefilled)
+  - q: First / Middle / Last name, Email, Phone, Gender, Disability
+    a: SYED / ABRAR / ALI, syedabrarali599@gmail.com, 9121478439, Male, No (all prefilled)
+  - q: 4. Address
+    a: (prefilled, step already complete)
+  - q: 5. Skills
+    a: User Experience (UX), User Experience (UX) Design, User Interface (UI) Design, User Interface (UI) Process Flow Design, Wireframing (prefilled)
+  - q: Do you have work experience? / Total years in experience
+    a: Yes / 3-4 years (changed from 2-3)
+  - q: Current Fixed Annual Salary (INR) / Variable pay
+    a: 420000 (changed from prefilled 450000, per answers.yaml 4.2 LPA) / 0
+  - q: How much notice must you provide your current employer before leaving?
+    a: "≤ 30 days (prefilled)"
+  - q: Latest Experience
+    a: I currently work here; UI/UX designer; ENSPIRIT TECHNOLOGY SERVICES PRIVATE LIMITED; from 11/2023 (prefilled)
+  - q: Work-history declaration dialog, Education, Picture Upload, Review, Submit
+    a: (left for Abrar; Claude's safety check blocked the declaration click)

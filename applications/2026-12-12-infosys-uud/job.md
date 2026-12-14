@@ -20,3 +20,5 @@
 
 ## Application log
 - 2026-12-13: prepared (you tapped Prepare on the review page)
+
+- 2026-12-14: closed: foundit listing says "This job is no longer accepting applications"

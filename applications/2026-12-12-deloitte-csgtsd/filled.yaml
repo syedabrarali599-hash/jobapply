@@ -1,0 +1,43 @@
+filled: 2026-12-14 23:22 IST
+how: Dia (Deloitte USI careers, Register step 2 of 5; Abrar present)
+where: https://usijobs.deloitte.com/en_US/careersUSI/Register?jobId=352781
+exact: true
+answers:
+  - q: Resume (From Device)
+    a: resume.pdf (attached)
+  - q: First name (legal)
+    a: Syed Abrar
+  - q: Last name
+    a: Ali
+  - q: Preferred email
+    a: syedabrarali599@gmail.com
+  - q: Phone number
+    a: "+919121478439"
+  - q: Candidate Photo
+    a: (left for Abrar: passport-size photo)
+  - q: Address line 1 / Country / State / City / Zip
+    a: (your home address), India, Telangana, Hyderabad, (given)
+  - q: Gender
+    a: Male
+  - q: Have you completed your graduate degree?
+    a: "Yes"
+  - q: What is the name of your college?
+    a: Other -> MLR Institute of Technology and Management (MLRITM), city Hyderabad
+  - q: What was your stream/ branch/ specialization?
+    a: Mechanical Engineering
+  - q: Education Level
+    a: Bachelor's Degree
+  - q: Month & Year of completion
+    a: (left for Abrar; resume only says 2023)
+  - q: Have you completed your postgraduate degree?
+    a: "No"
+  - q: What is your total work experience in months?
+    a: "37"
+  - q: Job Title / Employer / Start Date / City / Current Job?
+    a: UI/UX Designer / Other -> Enspirit (formerly Enterpi) / November 2023 / Hyderabad / Yes
+  - q: Do you hold an Indian Passport? / Do you hold a US work-permit?
+    a: (left for Abrar)
+  - q: Are you a former employee of Deloitte India (Offices of the US)?
+    a: "No"
+  - q: Password / Confirm password / I acknowledge
+    a: (left for Abrar)

@@ -6,3 +6,5 @@ channel: email
 to: supriya.p@keka.com
 label: Recruiter email
 why: Keka recruiter; her post asks for portfolios by email · DS role
+scheduled_for: '2026-12-15 10:07'
+followup_due: '2026-12-21'

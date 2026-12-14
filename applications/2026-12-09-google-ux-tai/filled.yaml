@@ -1,0 +1,40 @@
+filled: 2026-12-14 23:16 IST
+how: night run, Dia (Google Careers)
+where: https://www.google.com/about/careers/applications/apply/89c2b644-e24b-4e15-a95a-311d12654386/review
+exact: true
+answers:
+  - q: Careers profile (resume, legal name, address, email, phone, website, education, worked at Alphabet before, skills)
+    a: (prefilled from the existing Google careers profile, not changed; resume "Syed Abrar_Resume.pdf"; legal name shown as "Syed Abrar Ali JR"; education "MLR Institute of Technology, Bachelor in Engineering, Incomplete"; address (your home address); worked at Alphabet before = No) - CHECK the name, education and resume before Apply
+  - q: The role is offered in multiple locations. Please select one preferred location from the list below.
+    a: Hyderabad, Telangana, India (prefilled)
+  - q: Are you legally eligible to work in the country of employment?
+    a: "Yes"
+  - q: Do you currently need, or will you someday require, Google to sponsor work authorization for you to work in the country of employment?
+    a: "No"
+  - q: Please indicate your gender
+    a: Male
+  - q: Please indicate your race/ethnic group (choose all that apply)
+    a: I choose not to disclose
+  - q: Please indicate your disability status
+    a: I choose not to disclose
+  - q: Please indicate if you are currently serving in a military or have served in the past
+    a: I choose not to disclose
+  - q: I consent to the processing of my self-identification information as disclosed above...
+    a: ticked
+profile_updates_2026-12-14 (Abrar asked to update the Google careers profile before he submits):
+  - q: Résumé
+    a: old "Syed Abrar_Resume.pdf" removed; Abrar uploads applications/2026-12-09-google-ux-tai/resume.pdf himself (Google opens the Mac file picker)
+  - q: Suffix
+    a: (cleared; was "JR")
+  - q: Degree Status
+    a: Graduated (was Incomplete); degree kept "Bachelor of Engineering" (no B.Tech option), school "MLR Institute of Technology", major "Mechanical engineering"
+  - q: Applying for your first job?
+    a: "No" (was Yes)
+  - q: Work experience
+    a: Enspirit (formerly Enterpi), UI/UX Designer, start November 2023, current job, India, Hyderabad, Telangana
+  - q: Skills added
+    a: Figma, Design Systems, User Research, Interaction Design, Information Architecture (kept the 8 existing)
+  - q: Personalize your Google Careers profile with job recommendations?
+    a: No (prefilled)
+  - q: I hereby certify that, to the best of my knowledge, the provided information is true and accurate.
+    a: (left for Abrar)
