@@ -1,0 +1,35 @@
+headline: Product Designer
+summary: Product designer with 3 years of experience on B2B SaaS, web apps and mobile-first flows for clients including
+  Nike and BMI. Builds design systems with developers (design tokens, Figma Variables, MUI), including an AI-driven
+  design system that agents use to build screens, and takes work from user research and information architecture to
+  accessible, developer-ready interfaces.
+experience_bullet_order:
+- 0
+- 2
+- 1
+- 3
+project_order:
+- baseline
+- nike
+- bmi
+- empath
+project_bullet_order:
+  baseline:
+  - 0
+  - 1
+  nike:
+  - 0
+  - 1
+  bmi:
+  - 0
+  - 1
+  empath:
+  - 0
+skills_order:
+  Design:
+  - Product Design
+  - UX Research
+  - Information Architecture
+  - Prototyping
+  - Visual Design
+  - Interaction Design
