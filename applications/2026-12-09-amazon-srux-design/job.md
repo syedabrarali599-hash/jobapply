@@ -24,3 +24,4 @@
 
 ## Application log
 - 2026-12-12: prepared
+- 2026-12-14: applied on amazon.jobs (Abrar signed in; Claude filled and submitted in this session). Proof: 'Your application has been submitted!', status Under consideration. Answers in submitted.yaml.

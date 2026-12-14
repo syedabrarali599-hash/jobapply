@@ -22,3 +22,4 @@
 
 ## Application log
 - 2026-12-13: prepared (you tapped Prepare on the review page)
+- 2026-12-14: NOT applied. Indeed screener asks 'Are you willing and able to come into the Bangalore office 5 days a week?' -> fails Hyderabad-only filter; skipped.

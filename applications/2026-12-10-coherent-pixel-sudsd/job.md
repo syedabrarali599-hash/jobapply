@@ -20,3 +20,4 @@
 
 ## Application log
 - 2026-12-13: prepared (you tapped Prepare on the review page)
+- 2026-12-14: applied via Apply with Indeed (Claude, Dia). Proof: Indeed 'Your application has been submitted!' page. No screening questions.

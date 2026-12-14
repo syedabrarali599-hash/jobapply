@@ -29,3 +29,4 @@
 - 2026-12-12: dry run OK: all fields filled (Preferred Location Hyderabad, expected 8,00,000 INR), only the image captcha left blank, see form_filled.png. Keka's required image captcha means this can't be submitted from the cloud: browser job (type the captcha by hand).
 - 2026-12-14 01:55: filled in Dia, waiting for Abrar's Submit (Keka; only the image captcha is left). Answers in filled.yaml.
 - 2026-12-14: no confirmation email yet for this one (the Product Designer one is confirmed). The Dia tab from tonight was closed; if you didn't submit it, the next night run fills it again.
+- 2026-12-14: Keka form shows 'as per the organization's policy, a candidate can't be part of multiple jobs simultaneously' after the resume upload: Abrar is already in Indigrators' pipeline for the Product Designer (Intelex) role (applied, confirmed). Not submitted; status skipped.

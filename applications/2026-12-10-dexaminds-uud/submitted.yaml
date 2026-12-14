@@ -1,0 +1,13 @@
+submitted: 2026-12-14
+platform: DexaMinds careers site form (dexaminds.com/careers/ui-ux-designer, reached from foundit -> LinkedIn -> company site)
+confirmation: 'On-page message "Thank you for your application! We''ll get back to you soon." (2026-12-14)'
+answers:
+  - q: Full Name
+    a: Syed Abrar Ali
+  - q: Email Address
+    a: Abrar's Gmail
+  - q: Why are you interested in this role?
+    a: "I am a UI UX designer in Hyderabad with 3 years at Enspirit, designing web apps, mobile flows and admin tools for clients like Nike and BMI. Your role is close to what I do every day, client work, testing with users and design systems. For Nike I redesigned the athlete flow after user testing and it went from over 6 minutes to about 2. I can join in 15 to 20 days. My portfolio is syedabrar.framer.website"
+  - q: Resume
+    a: Syed_Abrar_Ali_Resume_dexaminds.pdf (tailored resume.pdf)
+note: The form rejects '/', ':' and similar characters and messages over ~500 chars. The same role is on LinkedIn (posted ~5 months ago), so it may be an evergreen posting.

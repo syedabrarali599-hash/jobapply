@@ -1,0 +1,22 @@
+submitted: 2026-12-14
+platform: LinkedIn Easy Apply (PyjamaHR)
+confirmation: LinkedIn job page shows "Application status: Application submitted" (2026-12-14)
+answers:
+  - q: First name / Last name
+    a: Syed / Abrar Ali (LinkedIn profile)
+  - q: Phone / Email / Location (city)
+    a: India (+91) 9121478439 / Abrar's Gmail / Hyderabad, Telangana, India
+  - q: Resume
+    a: Syed_Abrar_Ali_Resume_Tetrahed.pdf (tailored resume.pdf)
+  - q: Work experience
+    a: from LinkedIn profile (UI/UX Designer, Enspirit; User Interface Designer, EnterPi Software Solutions 11/2023-5/2024)
+  - q: Notice period in days
+    a: "20"
+  - q: Current CTC in INR
+    a: "420000"
+  - q: Expected CTC in INR
+    a: "800000"
+  - q: Total years / additional months of experience
+    a: 3 years / 0 month
+  - q: LinkedIn profile URL
+    a: https://www.linkedin.com/in/syedabrar23

@@ -24,3 +24,4 @@
 
 ## Application log
 - 2026-12-13: prepared (you tapped Prepare on the review page)
+- 2026-12-14: applied via LinkedIn Easy Apply (Claude, Dia). Proof: LinkedIn 'Application submitted' status on the job page. Answered 'No' to 'start immediately' (15-20 day notice).

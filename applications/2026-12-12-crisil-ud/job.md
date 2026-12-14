@@ -20,3 +20,4 @@
 
 ## Application log
 - 2026-12-13: prepared
+- 2026-12-14: applied on Crisil careers (Claude, Dia). Proof: 'Thank You - Your profile got submited sucessfully' confirm page. Third-party payroll: Yes (Abrar said so). Posting shows 'Posted 1 year ago'.

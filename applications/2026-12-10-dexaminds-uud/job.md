@@ -24,3 +24,4 @@
 
 ## Application log
 - 2026-12-12: prepared
+- 2026-12-14: applied on dexaminds.com careers form (interactive session, Abrar asked). Proof: 'Thank you for your application!' on the page. Answers in submitted.yaml.

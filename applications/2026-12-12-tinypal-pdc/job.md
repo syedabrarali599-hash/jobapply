@@ -23,3 +23,4 @@
 
 ## Application log
 - 2026-12-12: prepared
+- 2026-12-14: applied via LinkedIn Easy Apply (interactive session, Abrar asked). Proof: LinkedIn shows 'Application submitted'. Answers in submitted.yaml.

@@ -24,3 +24,4 @@
 
 ## Application log
 - 2026-12-12: prepared
+- 2026-12-14: applied via Indeed (interactive session, Abrar asked). Proof: Indeed 'Your application has been submitted'. JD: on-site, 1-3 yrs. Answers in submitted.yaml.

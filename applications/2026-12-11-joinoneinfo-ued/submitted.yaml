@@ -1,0 +1,19 @@
+job_id: 2026-12-11-joinoneinfo-ued
+submitted_on: 2026-12-14
+platform: LinkedIn Easy Apply
+by: Claude in Abrar's Dia browser (approved on review page)
+resume: Syed_Abrar_Ali_Resume_JoinOneInfo.pdf (tailored)
+answers:
+  - q: Email address
+    a: Abrar's Gmail
+  - q: Phone country code / Mobile phone number
+    a: India (+91) / 9121478439
+  - q: "Have you completed the following level of education: Bachelor's Degree?"
+    a: "Yes"
+  - q: How many years of work experience do you have with User Experience (UX)?
+    a: "3"
+  - q: We must fill this position urgently. Can you start immediately?
+    a: "No (notice period 15-20 days)"
+  - q: Follow JoinOneInfo
+    a: unticked
+confirmation: "LinkedIn job page: Application status 'Application submitted'"

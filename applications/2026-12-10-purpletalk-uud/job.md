@@ -24,3 +24,4 @@
 
 ## Application log
 - 2026-12-12: prepared
+- 2026-12-14: Naukri's 'Apply on company site' goes to purpletalk.com/careers, where the only way to apply is email to Careers@xcubelabs.com (mailto). Naukri logged a click-through, not an application. Turned into an email job: email.md drafted, back to prepared for Abrar's Approve email.
