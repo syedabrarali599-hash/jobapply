@@ -41,3 +41,33 @@ answers:
     a: "No"
   - q: Password / Confirm password / I acknowledge
     a: (left for Abrar)
+step3_job_specific_questions (after Abrar registered):
+  - q: How did you hear about this job?
+    a: (left for Abrar; no option matches "Deloitte careers site")
+  - q: Resume *
+    a: Ali_SyedAbrar_Resume_2026-12-14.pdf (attached; copy of resume.pdf in Deloitte's naming format)
+  - q: Cover Letter
+    a: Ali_SyedAbrar_CoverLetter_2026-12-14.pdf (attached)
+  - q: Candidate picture
+    a: Profile Picture.png (added by Abrar)
+  - q: First Location Preference
+    a: Hyderabad
+  - q: Second Location Preference
+    a: (left empty)
+  - q: What percentage of time are you willing to travel?
+    a: Up to 25% (picked by Abrar)
+step4_additional_information:
+  - q: Do you have any professional Certifications?
+    a: "No"
+  - q: What is your total work experience? (in months)
+    a: "37"
+  - q: What is your current CTC? / Fixed Salary / Variable Salary (Bonus)
+    a: 420000 / 420000 / 0
+  - q: Additional Bonus/ Stocks?
+    a: "No"
+  - q: What is your notice period? (in days)?
+    a: "20"
+  - q: What is your expected compensation?
+    a: 900000 (9 LPA, MNC, per answers.yaml)
+  - q: Step 5 Review and submit
+    a: (reached; Abrar presses Submit)
