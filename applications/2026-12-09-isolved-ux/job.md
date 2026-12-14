@@ -23,3 +23,6 @@
 
 ## Application log
 - 2026-12-13: prepared (you tapped Prepare on the review page)
+
+- 2026-12-14: night run opened https://isolved.isolvedhire.com/jobs/1878867-33949.html; it needs phone/email one-time-code verification first. Tab left open in Dia, alert sent.
+- 2026-12-14: after Abrar verified by email, isolvedhire showed "you already completed your application" (status Complete). Proof: isolved email "Thank you for applying with isolved" dated 2026-10-09 (plus LinkedIn "application was sent to isolved", 9 Oct). This was Abrar's own earlier application, not the night run's. Status applied.

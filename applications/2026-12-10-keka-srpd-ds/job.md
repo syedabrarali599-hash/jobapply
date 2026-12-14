@@ -28,3 +28,6 @@
 
 ## Outreach
 - Supriya Patanjali, recruiter (posted Senior & Lead Product Designer openings) · email supriya.p@keka.com · prepared
+
+- 2026-12-14: filled in Dia, waiting for Abrar's Submit (tab: hr.keka.com applyjob 121834; type the captcha, then Apply Now)
+- 2026-12-14 23:04: Abrar pressed Submit; confirmed by Keka confirmation page "Application Submitted! Thank you for submitting your application." (/careers/success/121834). Status applied.

@@ -25,3 +25,5 @@
 
 ## Application log
 - 2026-12-14: prepared
+
+- 2026-12-14: closed: LinkedIn shows "Not currently accepting applications"

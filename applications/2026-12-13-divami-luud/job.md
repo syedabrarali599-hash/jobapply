@@ -24,3 +24,5 @@
 
 ## Application log
 - 2026-12-13: prepared
+
+- 2026-12-14: filled in Dia, waiting for Abrar's Submit (tab: Divami Design Labs Private Limited - Lead UI/UX Designer in Hyderabad; type the captcha, then Submit Application)

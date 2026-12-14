@@ -1,0 +1,42 @@
+submitted: 2026-12-14 23:04 IST (pressed by Abrar)
+confirmation: Keka confirmation page "Application Submitted! Thank you for submitting your application." (/careers/success/121834)
+how: night run, Dia (Keka careers)
+where: https://hr.keka.com/careers/applyjob/121834
+exact: true
+answers:
+  - q: Upload resume
+    a: resume.pdf (attached)
+  - q: First Name
+    a: SYED (prefilled from resume)
+  - q: Middle Name
+    a: ABRAR (prefilled from resume)
+  - q: Last Name
+    a: ALI (prefilled from resume)
+  - q: Mobile Phone
+    a: +91 9121478439 (number prefilled; country code India +91 picked)
+  - q: Email
+    a: syedabrarali599@gmail.com (prefilled)
+  - q: Gender
+    a: Male
+  - q: Additional Documents
+    a: (left empty)
+  - q: Experience
+    a: 3 Years 2 Months (prefilled from resume)
+  - q: Current Salary
+    a: INR 4,20,000
+  - q: Expected Salary
+    a: INR 9,00,000
+  - q: Available To Join (in days)
+    a: 20
+  - q: Preferred Location
+    a: (left empty; the only option is Bengaluru)
+  - q: Current Location
+    a: Hyderabad
+  - q: Skills
+    a: Collaboration, Cross-Functional Collaboration, Stakeholder Communication, Information Architecture, Requirements Gathering, Mobile-First Design, Interaction Design, Responsive Design, Usability Testing, Dashboard Design, Customer-Facing, Design Language, Design Systems, Product Design, Documentation, Visual Design, UI/UX Design, Prototyping, Analytics, Photoshop, UI Design, Codebase, Figma, AI (prefilled from resume; removed "Building Design" and "Managing Events", which were parsing mistakes)
+  - q: Last Working Day
+    a: (left empty)
+  - q: By applying, you hereby accept the data processing terms under the Privacy Policy and give consent to processing of the data as part of this job application.
+    a: ticked
+  - q: Captcha
+    a: (left for Abrar)
