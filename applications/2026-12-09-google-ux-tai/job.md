@@ -26,3 +26,4 @@
 - 2026-12-13: prepared (you tapped Prepare on the review page)
 
 - 2026-12-14: filled in Dia, waiting for Abrar's Submit (tab: Review — Google Careers; press Apply). Profile shows legal name 'Syed Abrar Ali JR', education 'Bachelor in Engineering, Incomplete' and old resume: check first.
+- 2026-12-14 23:38: Abrar submitted; confirmed by Google Careers dashboard: UX Designer, Tools Automation and Infrastructure - Hyderabad, Submitted. Status applied.

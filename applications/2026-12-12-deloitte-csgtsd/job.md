@@ -26,3 +26,4 @@
 - 2026-12-14: Apply Now leads to Deloitte USI Login / "Create profile!" (email + password; no Google option). Needs Abrar to register; tab left open.
 
 - 2026-12-14: filled in Dia, waiting for Abrar's Submit (tab: Application Review and Submit | Deloitte)
+- 2026-12-14 23:38: Abrar submitted; confirmed by Deloitte USI "Application Successful / Thank you for applying" page. Status applied.
