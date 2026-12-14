@@ -36,3 +36,6 @@
 - 2026-12-12: prepared
 - 2026-12-14 01:45: filled in Dia, waiting for Abrar's Submit (LinkedIn Easy Apply, page 3 of 4). Needs you: the AI communication-flows question, the last-working-day field, and swap the resume to this folder's resume.pdf. Answers in filled.yaml.
 - 2026-12-14: confirmed by email (Abrar pressed Submit): LinkedIn email "Syed, your application was sent to Tanla Platforms Limited" (2026-12-14 00:42). Status: applied.
+
+## Outreach
+- Harish Chappa, Sr Manager Talent Acquisition (posted the role) · LinkedIn · prepared

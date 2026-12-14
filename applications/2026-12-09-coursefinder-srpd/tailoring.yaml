@@ -1,0 +1,34 @@
+headline: Product Designer
+summary: Product Designer with 3 years of experience designing web apps, mobile-first flows and multi-sided platforms for
+  clients including Nike and BMI. Owns work end to end, from research, user flows and information architecture to final UI,
+  prototypes and developer handoff, and builds design systems (design tokens, Figma Variables, component libraries).
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- seeneemaa
+- encore
+- bmi
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  seeneemaa:
+  - 0
+  - 1
+  encore:
+  - 0
+  - 1
+  bmi:
+  - 0
+skills_order:
+  Design:
+  - Product Design
+  - User Flows
+  - Information Architecture
+  - Interaction Design
+  - UI/UX Design
+  - Prototyping

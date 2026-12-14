@@ -1,0 +1,38 @@
+headline: Senior UX Designer
+summary: UI/UX and Product Designer with 3 years of experience on enterprise dashboards, admin tools and web apps for clients
+  including Nike and BMI. Builds design systems (design tokens, Figma Variables, MUI) with developers, including an agentic
+  design system that AI agents use to create screens, and takes work from research and user flows to accessible (WCAG), developer-ready
+  interfaces.
+experience_bullet_order:
+- 0
+- 2
+- 1
+- 3
+project_order:
+- bmi
+- baseline
+- nike
+- encore
+project_bullet_order:
+  bmi:
+  - 0
+  - 2
+  - 1
+  baseline:
+  - 0
+  - 1
+  nike:
+  - 0
+  - 1
+  encore:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - UX Research
+  - Usability Testing
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Accessibility (WCAG)
+  - Responsive Design

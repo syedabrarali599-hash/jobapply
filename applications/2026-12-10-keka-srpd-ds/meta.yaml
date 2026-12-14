@@ -1,0 +1,30 @@
+id: 2026-12-10-keka-srpd-ds
+company: Keka HR
+title: Senior Product Designer - Design System
+location: Bengaluru on the listing; recruiter's post says Bangalore/Hyderabad (Keka HQ is Hyderabad)
+mode: Onsite
+posted: listed by 2026-12-10; recruiter post ~2026-12-12
+url: https://hr.keka.com/careers/jobdetails/121834
+apply_url: https://hr.keka.com/careers/jobdetails/121834
+platform: Keka (no login, but the form has an image captcha, so apply from your browser)
+experience: 5-8 yrs
+salary: Not listed
+score: 88
+breakdown:
+  role_fit: 28
+  skills_and_domain: 24
+  seniority_fit: 15
+  location_fit: 6
+  pay_fit: 8
+  company_and_freshness: 7
+fit:
+- 'Real design system -> led Tonic at BMI (built about half) and created the Tonic + MUI hybrid: semantic tokens, light/dark
+  themes.'
+- 'Systems that help squads ship faster -> Baseline: agentic design system (Figma library + coded components + docs) in use
+  at Enspirit.'
+- HR/payroll SaaS with dense data -> BMI royalty analytics dashboard; Figma Variables and token mapping with developers.
+gaps:
+- Listing names Bengaluru; Hyderabad only per Supriya Patanjali's post (Keka is Hyderabad-based). Confirm the location before
+  Submit.
+- 5-8 yrs asked (you have 3, at a 5-6 yr level).
+why: HR-tech SaaS design-system role · Hyd per recruiter · captcha, browser

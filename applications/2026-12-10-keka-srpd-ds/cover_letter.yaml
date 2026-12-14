@@ -1,0 +1,13 @@
+company: Keka
+role: Senior Product Designer - Design System
+paragraphs:
+- I'm applying for the Senior Product Designer - Design System role at Keka. A role whose job is to help every squad ship
+  faster is the part of design I enjoy most.
+- At Enspirit I led the design-system work on Tonic for BMI and built about half of it. I then created a hybrid of Tonic and
+  MUI on my own, pulling Tonic's colors into semantic tokens, mapping them to MUI's palette and checking them in light and
+  dark themes on their royalty dashboard. Working that closely with the developers is what kept components shipping the way
+  they were designed.
+- I also built Baseline, a design system that AI agents use to create screens in our team's style, with a Figma library, matching
+  coded components and docs for the agent. It's in use on an internal project now, so small UI changes no longer need a designer
+  each time.
+- I'm based in Hyderabad and can join by early January. My work is at syedabrar.framer.website.

@@ -1,0 +1,34 @@
+headline: Product Designer, Design Systems
+summary: Product Designer with 3 years of experience building design systems and the products that use them, for clients including
+  BMI and Nike. Led BMI's Tonic design system work and created a Tonic + MUI hybrid (semantic tokens, Figma Variables, light
+  and dark themes), and built Baseline, an agentic design system with a Figma library, matching coded components and documentation.
+experience_bullet_order:
+- 2
+- 0
+- 1
+- 3
+project_order:
+- bmi
+- baseline
+- nike
+- encore
+project_bullet_order:
+  bmi:
+  - 0
+  - 1
+  - 2
+  baseline:
+  - 0
+  - 1
+  nike:
+  - 2
+  - 0
+  encore:
+  - 0
+skills_order:
+  Design:
+  - Product Design
+  - Interaction Design
+  - UI/UX Design
+  - Accessibility (WCAG)
+  - Information Architecture

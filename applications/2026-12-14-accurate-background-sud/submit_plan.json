@@ -1,0 +1,59 @@
+{
+ "url": "https://jobs.lever.co/accurate/9e0ce22b-a733-4ea5-9999-2536903d0147/apply",
+ "open": [],
+ "note": "Lever form with hCaptcha: submit_form.js dry run stopped on the captcha (2026-12-14), so this is a browser job (plan kept as the field map).",
+ "fields": [
+  {
+   "sel": "#resume-upload-input",
+   "file": "resume.pdf"
+  },
+  {
+   "sel": "input[name=name]",
+   "fill": "Syed Abrar Ali"
+  },
+  {
+   "sel": "input[name=email]",
+   "fill": "syedabrarali599@gmail.com"
+  },
+  {
+   "sel": "input[name=phone]",
+   "fill": "+91 9121478439"
+  },
+  {
+   "sel": "input[name=org]",
+   "fill": "Enspirit (formerly Enterpi)"
+  },
+  {
+   "sel": "input[name='urls[LinkedIn]']",
+   "fill": "https://linkedin.com/in/syedabrar23"
+  },
+  {
+   "sel": "input[name='urls[Portfolio]']",
+   "fill": "https://syedabrar.framer.website"
+  },
+  {
+   "sel": "textarea[name='cards[95a48a5e-19bf-4769-81d6-bc38b06c5069][field0]']",
+   "fill": "B.Tech in Mechanical Engineering, MLR Institute of Technology and Management (MLRITM), Dundigal, Hyderabad, 2020-2023"
+  },
+  {
+   "sel": "select[name='cards[95a48a5e-19bf-4769-81d6-bc38b06c5069][field1]']",
+   "select": "ASK",
+   "fill": "ASK",
+   "q": "Does any relative of yours work at a background-verification company? (Yes/No; if yes, name and company)"
+  },
+  {
+   "sel": "input[name='cards[95a48a5e-19bf-4769-81d6-bc38b06c5069][field3]']",
+   "fill": "4.2 LPA"
+  },
+  {
+   "sel": "input[name='cards[95a48a5e-19bf-4769-81d6-bc38b06c5069][field5]']",
+   "fill": "15-20 days"
+  },
+  {
+   "sel": "input[name='cards[95a48a5e-19bf-4769-81d6-bc38b06c5069][field6]']",
+   "fill": "9 LPA, negotiable based on the role"
+  }
+ ],
+ "submit": "button#btn-submit, button[type=submit]",
+ "success": "thank you|application (has been )?(received|submitted)|applied"
+}

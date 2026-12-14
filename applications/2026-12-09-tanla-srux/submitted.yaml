@@ -27,4 +27,4 @@ answers:
     a: "Yes"
   - q: When is your Last working day if you are currently serving notice period [DDMMYYYY] ?
     a: "(left for Abrar: you're not serving notice and the field only takes a date)"
-confirmation: "LinkedIn email "Syed, your application was sent to Tanla Platforms Limited" (2026-12-14 00:42)"
+confirmation: 'LinkedIn email "Syed, your application was sent to Tanla Platforms Limited" (2026-12-14 00:42)'
