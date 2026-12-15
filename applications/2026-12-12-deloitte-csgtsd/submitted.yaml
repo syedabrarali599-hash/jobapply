@@ -15,7 +15,7 @@ answers:
   - q: Phone number
     a: "+919121478439"
   - q: Candidate Photo
-    a: (left for Abrar: passport-size photo)
+    a: "(left for Abrar: passport-size photo)"
   - q: Address line 1 / Country / State / City / Zip
     a: (your home address), India, Telangana, Hyderabad, (given)
   - q: Gender

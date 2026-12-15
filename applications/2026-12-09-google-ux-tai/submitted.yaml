@@ -1,5 +1,5 @@
 submitted: 2026-12-14 23:38 IST (pressed by Abrar)
-confirmation: Google Careers dashboard: UX Designer, Tools Automation and Infrastructure - Hyderabad, Submitted
+confirmation: "Google Careers dashboard: UX Designer, Tools Automation and Infrastructure - Hyderabad, Submitted"
 how: night run, Dia (Google Careers)
 where: https://www.google.com/about/careers/applications/apply/89c2b644-e24b-4e15-a95a-311d12654386/review
 exact: true
@@ -30,7 +30,7 @@ profile_updates_2026-12-14 (Abrar asked to update the Google careers profile bef
   - q: Degree Status
     a: Graduated (was Incomplete); degree kept "Bachelor of Engineering" (no B.Tech option), school "MLR Institute of Technology", major "Mechanical engineering"
   - q: Applying for your first job?
-    a: "No" (was Yes)
+    a: "\"No\" (was Yes)"
   - q: Work experience
     a: Enspirit (formerly Enterpi), UI/UX Designer, start November 2023, current job, India, Hyderabad, Telangana
   - q: Skills added

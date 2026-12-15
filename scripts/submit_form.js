@@ -58,7 +58,7 @@ const { chromium } = require('playwright');
   for (const f of plan.fields) {
     const el = page.locator(f.sel).first();
     if (!(await el.count())) throw new Error(`field not found: ${f.sel}`);
-    if (!('click' in f) && !String(f.fill || '').includes('ASK')) {
+    if (!('click' in f) && !String(f.fill || '').includes('ASK') && !String(f.select || '').includes('ASK')) {
       const [q, opt] = await labelOf(el);
       const a = 'fill' in f ? String(f.fill) : 'select' in f ? f.select : 'file' in f ? `${path.basename(f.file)} (attached)` : (opt || 'Yes (ticked)');
       // public repo: never store a home address, birth date or ID number in the record
@@ -71,7 +71,13 @@ const { chromium } = require('playwright');
       }
       await el.fill(String(f.fill));
     } else if ('check' in f) await el.check({ force: true });
-    else if ('select' in f) await el.selectOption({ label: f.select });
+    else if ('select' in f) {
+      if (String(f.select).includes('ASK')) {
+        if (doSubmit) throw new Error(`unanswered field ${f.sel}`);
+        console.log(`unanswered (left blank): ${f.sel}`); continue;
+      }
+      await el.selectOption({ label: f.select });
+    }
     else if ('file' in f) {
       await el.setInputFiles(path.resolve(dir, f.file));
       // Dropzone forms (Teamtailor) upload first and store the url in a hidden field: wait for it.

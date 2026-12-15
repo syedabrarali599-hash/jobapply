@@ -1,0 +1,38 @@
+headline: UX Designer
+summary: UX Designer with 3 years of client work at a design and development studio, for brands including Nike and BMI. Leads
+  client and requirement discussions, turns business needs into user flows, wireframes and high-fidelity prototypes, and builds
+  design libraries and systems (design tokens, Figma Variables, MUI) for mobile-first and responsive web products, from B2B
+  admin platforms to consumer flows.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- bmi
+- encore
+- website
+project_bullet_order:
+  nike:
+  - 0
+  - 1
+  - 2
+  bmi:
+  - 0
+  - 2
+  encore:
+  - 0
+  website:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Mobile-First Design
+  - Responsive Design
+  - Interaction Design
+  - UX Research
+  - Usability Testing

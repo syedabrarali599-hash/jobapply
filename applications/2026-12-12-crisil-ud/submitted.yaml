@@ -14,8 +14,10 @@ answers:
   - {q: Current CTC (in INR), a: 3 L to 6 L}
   - {q: Total Experience (in years), a: "3"}
   - {q: Current Organisation, a: Enspirit (formerly Enterpi)}
-  - {q: Have you previously worked with us?, a: "No"}
-  - {q: Are you authorized to work permanently in location in which you are expressing an interest?, a: "Yes"}
+  - q: "Have you previously worked with us?"
+    a: "No"
+  - q: "Are you authorized to work permanently in location in which you are expressing an interest?"
+    a: "Yes"
   - {q: Total Expereince, a: 3 years}
   - {q: Current CTC, a: 4.2 LPA}
   - {q: Expected CTC, a: 9 LPA}

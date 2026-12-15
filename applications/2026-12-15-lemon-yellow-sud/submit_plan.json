@@ -1,0 +1,94 @@
+{
+ "url": "https://lydesign.keka.com/careers/jobdetails/170510",
+ "open": [
+  "apply for this job"
+ ],
+ "note": "Keka form has a required image captcha (#captcha): cannot be submitted from the cloud, browser job. Type the captcha by hand.",
+ "fields": [
+  {
+   "sel": "#resume-upload",
+   "file": "resume.pdf"
+  },
+  {
+   "sel": "#firstName",
+   "fill": "Syed Abrar"
+  },
+  {
+   "sel": "#lastName",
+   "fill": "Ali"
+  },
+  {
+   "sel": "[id=\"mobilePhone.countryCode\"]",
+   "select": "+91"
+  },
+  {
+   "sel": "[id=\"mobilePhone.number\"]",
+   "fill": "9121478439"
+  },
+  {
+   "sel": "#email",
+   "fill": "syedabrarali599@gmail.com"
+  },
+  {
+   "sel": "#gender",
+   "select": "Male"
+  },
+  {
+   "sel": "#workExperience",
+   "fill": "3"
+  },
+  {
+   "sel": "[name=\"workExperience.months\"]",
+   "select": "0"
+  },
+  {
+   "sel": "[id=\"currentSalary.currency\"]",
+   "select": "INR"
+  },
+  {
+   "sel": "#currentSalary",
+   "fill": "420000"
+  },
+  {
+   "sel": "#expectedSalary",
+   "fill": "800000"
+  },
+  {
+   "sel": "#availability",
+   "fill": "20"
+  },
+  {
+   "sel": "#locationPreference",
+   "select": "Hyderabad"
+  },
+  {
+   "sel": "#currentLocation",
+   "fill": "Hyderabad, Telangana, India"
+  },
+  {
+   "sel": "[id=\"00ca4202-a5bc-4b16-82a7-ac58dccc77ab\"]",
+   "select": "ASK",
+   "q": "Do you have any pre-existing medical conditions? (Yes / No / Do not wish to disclose)"
+  },
+  {
+   "sel": "[id=\"61de339b-bb55-48d8-a251-571ad4fb5766\"]",
+   "fill": "ASK",
+   "q": "Your percentages / CGPA from 10th to B.Tech (form requires it)"
+  },
+  {
+   "sel": "[id=\"a022d973-83d0-4ce7-a288-5f52455e2df9\"]",
+   "fill": "https://syedabrar.framer.website"
+  },
+  {
+   "sel": "#candidateConsent",
+   "check": true
+  },
+  {
+   "sel": "#captcha",
+   "fill": "ASK-CAPTCHA",
+   "q": "image captcha: typed by hand in the browser"
+  }
+ ],
+ "submit": "button:has-text('Apply Now')",
+ "success": "thank you|application (has been )?(received|submitted)|success"
+}

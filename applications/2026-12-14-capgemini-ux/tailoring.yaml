@@ -1,0 +1,35 @@
+headline: UX Designer
+summary: UX Designer with 3 years of experience designing enterprise dashboards, admin platforms and consumer flows for clients
+  including Nike and BMI. Works end to end, from research, user flows and usability testing to prototypes and developer handoff,
+  and builds design systems (design tokens, Figma Variables, MUI) that keep products consistent across teams.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- bmi
+- encore
+project_bullet_order:
+  nike:
+  - 0
+  - 1
+  - 2
+  bmi:
+  - 0
+  - 1
+  - 2
+  encore:
+  - 0
+  - 1
+skills_order:
+  Design:
+  - UI/UX Design
+  - UX Research
+  - Usability Testing
+  - User Flows
+  - Information Architecture
+  - Interaction Design
+  - Prototyping
+  - Accessibility (WCAG)

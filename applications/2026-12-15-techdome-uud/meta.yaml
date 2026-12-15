@@ -1,0 +1,31 @@
+id: 2026-12-15-techdome-uud
+company: Techdome
+title: UI/UX Designer
+location: Hyderabad / Indore (you pick Hyderabad)
+mode: In-office
+posted: '~2026-11-13 (Keka: 32 days ago)'
+url: https://techdome.keka.com/careers/jobdetails/170144
+apply_url: https://techdome.keka.com/careers/applyjob/170144
+platform: Keka (no login, but the form has an image captcha and asks Date of Birth, so apply from your browser)
+experience: 4-8 yrs
+salary: Not listed
+score: 89
+breakdown:
+  role_fit: 29
+  skills_and_domain: 24
+  seniority_fit: 15
+  location_fit: 9
+  pay_fit: 6
+  company_and_freshness: 6
+fit:
+- AI products, dashboards and scorecards for analysts and executives -> BMI royalty analytics dashboard (overview to track-level
+  data); Baseline, the design system AI agents build screens from.
+- Component library and design system aligned with client brand -> BMI Tonic + MUI hybrid with semantic tokens in light and
+  dark themes.
+- Research, journeys, usability tests, React handoff -> Nike sessions with real athletes (6+ min to ~2 min), MUI-aligned components
+  for developers.
+gaps:
+- Keka says your email is already in another Techdome job pipeline (one job at a time), so this can't be applied to now.
+- Life sciences / healthcare, Power BI or Tableau and regulated review workflows are not on your resume (left out).
+- Services company (Indore HQ) building AI products for clients; posting is a month old.
+why: 'Skipped: you are already in a Techdome Keka pipeline'

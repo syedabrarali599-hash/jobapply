@@ -1,0 +1,38 @@
+headline: UI/UX Designer, Enterprise and AI Products
+summary: UI/UX Designer with 3 years of experience designing enterprise dashboards, admin tools and the end-user products
+  they power, for clients including Nike and BMI. Works end to end, from research, user flows and usability testing to high-fidelity
+  Figma UI and developer handoff, and builds design systems (design tokens, Figma Variables, MUI) that React teams ship from.
+  Uses Claude and Figma AI every day and built Baseline, a design system AI agents use to build screens.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- bmi
+- nike
+- baseline
+- encore
+project_bullet_order:
+  bmi:
+  - 2
+  - 0
+  - 1
+  nike:
+  - 0
+  - 1
+  baseline:
+  - 0
+  - 1
+  encore:
+  - 1
+skills_order:
+  Design:
+  - Dashboard Design
+  - UI/UX Design
+  - UX Research
+  - Usability Testing
+  - User Flows
+  - Information Architecture
+  - Prototyping
+  - Accessibility (WCAG)

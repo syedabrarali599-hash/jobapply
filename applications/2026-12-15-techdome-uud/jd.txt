@@ -1,0 +1,40 @@
+URL: https://techdome.keka.com/careers/jobdetails/170144
+HTTP: 200
+---
+UI/UX Designer
+4 - 8
+Indore, Hyderabad
+Full-Time
+Why this role matters
+AI is only useful if people understand it, trust it, and can act on it. As our UI/UX Designer, you’ll shape how analysts, reviewers, and executives work alongside AI, from conversational interfaces to evidence-rich review workspaces and dashboards built for every level of decision-making.
+Experience: 4 to 8 years in product or UX design, with a portfolio showing enterprise, data-heavy, or B2B applications.
+What you’ll do
+Run user research across personas including analysts, data stewards, reviewers, functional leads, and executives
+Map persona journeys and end-to-end task flows for each user tier
+Design conversational and prompt-driven experiences, including chat, routing, and agent response patterns
+Design reviewer workspaces that present AI findings with evidence, rationale, confidence, and recommended actions
+Design human-in-the-loop interactions for accepting, rejecting, editing, escalating, and commenting
+Design dashboards and scorecards at every altitude, from executive summaries to detailed and standard reporting, with clear status, trend, and exception views
+Produce wireframes, interactive prototypes, and high-fidelity UI in Figma
+Build and maintain a component library and design system aligned with client brand standards
+Run usability tests with real users and iterate on what you learn
+Prepare developer handoff specs and support React front-end engineers through build and UAT
+What you bring
+A strong end-to-end UX process: research, information architecture, interaction design, and usability testing
+Expert-level Figma (or similar) for wireframes, prototypes, and design systems
+Data visualization and dashboard design for complex, data-dense content
+Working knowledge of WCAG 2.1 AA accessibility and responsive design
+Compelling storytelling to explain design decisions to business and executive stakeholders
+An understanding of front-end constraints, especially React component patterns
+Bonus points for
+Designing for GenAI or agentic products, including conversational UX, explainability, and trust and confidence cues
+Designing for regulated or audit-heavy workflows such as review, approval, compliance, and governance
+Familiarity with Power BI or Tableau design conventions
+Life sciences or healthcare domain exposure
+Basic HTML/CSS or code-based prototyping
+Apply for this job
+Share with someone awesome
+SIMILAR OPENINGS
+Graphic Designer
+Hyderabad +1 location
+View all job openings
