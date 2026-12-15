@@ -29,3 +29,6 @@
 
 - 2026-12-14: filled in Dia, waiting for Abrar's Submit (tab: KC Overseas Education - Senior Product Designer (UI/UX) - Application)
 - 2026-12-14 23:04: Abrar pressed Submit; confirmed by Recruitee confirmation page "All done! Your application has been successfully submitted!" (/applied). Status applied.
+
+## Outreach
+- Prachet Agrawal (Head of Product) · linkedin · prepared

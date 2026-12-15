@@ -25,3 +25,6 @@
 
 - 2026-12-14: filled in Dia, waiting for Abrar's Submit (tab: UI/UX Designer at CredX, Wellfound; press Send application)
 - 2026-12-14: Abrar pressed Send application; Wellfound Applications lists it. Status applied.
+
+## Outreach
+- CredX careers inbox (Careers email) · email · prepared

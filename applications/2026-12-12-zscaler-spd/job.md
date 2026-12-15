@@ -33,3 +33,6 @@
 - 2026-12-14 (day, interactive): filled again in Dia (same answers as filled.yaml; phone 91214 78439). Waiting for Abrar: tick Confidential Information 'I Agree', then Submit (+ reCAPTCHA if shown).
 
 - 2026-12-14: confirmed by email (Abrar pressed Submit): "Thank you for your application to Zscaler!" 01:08
+
+## Outreach
+- 2026-12-15: no one with a public email or profile found in cloud research; night run Part E to look on LinkedIn

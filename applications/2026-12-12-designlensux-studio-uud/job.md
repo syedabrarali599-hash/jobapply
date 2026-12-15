@@ -25,3 +25,6 @@
 
 - 2026-12-14: filled in Dia, waiting for Abrar's Submit (tab: Naukri listing; press Apply). Posting asks to follow LinkedIn page StepOne Foundry.
 - 2026-12-14: Abrar pressed Apply; Naukri showed its Apply Confirmation page. Status applied.
+
+## Outreach
+- DesignlensUX contact inbox (Studio inbox) · email · prepared

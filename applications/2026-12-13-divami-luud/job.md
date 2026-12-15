@@ -27,3 +27,7 @@
 
 - 2026-12-14: filled in Dia, waiting for Abrar's Submit (tab: Divami Design Labs Private Limited - Lead UI/UX Designer in Hyderabad; type the captcha, then Submit Application)
 - 2026-12-14 23:07: confirmed by email (Abrar pressed Submit). Status applied.
+
+## Outreach
+- Anitha D (HR - Talent Acquisition) · linkedin · prepared
+- Prathima Inolu (Chief Designer & Executive Director) · linkedin · prepared

@@ -29,3 +29,6 @@
 ## Application log
 - 2026-12-12: prepared
 - 2026-12-14: applied via Indeed (interactive session, Abrar asked). Proof: Indeed 'Your application has been submitted'. Employer is Template.net AI; onsite, Mon-Sat. Answers in submitted.yaml.
+
+## Outreach
+- 2026-12-15: no one with a public email or profile found in cloud research; night run Part E to look on LinkedIn

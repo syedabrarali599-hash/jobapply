@@ -165,6 +165,12 @@ Commit `data/jobs.csv` and new `applications/` folders with a message like
 
 Abrar only taps Approve/Skip on the review page. Keep everything else off his plate.
 
+**Never skip a step** (set by Abrar 2026-12-15). Every step below runs every morning: find, prepare, outreach for
+every job (incl. the 30-day backlog), referrals, agencies, studios, publish. A step may be left out only for a
+strong, concrete reason (a hard rule forbids it, a limit is reached, a site blocks the cloud, no public email
+exists); "to save time" or "nothing new" is never one. Write each skipped step and its reason in the commit
+message and in the final reply.
+
 1. Setup: `cd` into the repo, `npm install`.
 2. **Collect decisions**: `db_list` slug `eb426da7-3953-4b57-aec9-0b2de8942d31`, collection `decisions`.
    Write them into `data/jobs.csv`: `approved` → status `approved`, `applied` → `applied`

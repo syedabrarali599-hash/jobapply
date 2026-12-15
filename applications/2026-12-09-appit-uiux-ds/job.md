@@ -33,3 +33,6 @@
 - 2026-12-11: auto-submit sent, but the page stayed on "Submitting..." with no confirmation (exit 2). Possibly received; not retried to avoid a duplicate. Check email for an APPIT acknowledgement.
 - 2026-12-13: checked. Dec 11 screenshot shows the button stuck on "Submitting..." with no reply from their server. Their site's backend is still failing today (its own /api/crm/tracking/pageview returns 500; the form gave a 502 on Dec 10). Most likely never received. Do NOT resubmit through this form. Next: night run searches Gmail for any APPIT mail; if none, reach them by email instead (info@appitsoftware.com is the only address on their site), only after Abrar approves the email.
 - 2026-12-14: night run found the proof in Gmail: "We've received your application - UI/UX Designer (Figma & Design Systems) | APPIT Software" from APPIT Software CRM, dated 11 Dec 2026. So the 2026-12-11 auto-submit (ours) did reach them. Status: applied.
+
+## Outreach
+- APPIT contact desk (Company inbox (on the job page)) · email · prepared
