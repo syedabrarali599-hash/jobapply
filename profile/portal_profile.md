@@ -18,6 +18,10 @@ UI/UX and Product Designer with 3 years of experience designing enterprise dashb
 
 UI/UX & Product Designer, 3 yrs. Enterprise dashboards, admin tools and design systems (design tokens, Figma Variables, MUI) for Nike and BMI. End-to-end: user flows, wireframes, prototypes, usability testing, developer handoff. Figma, Framer. Hyderabad.
 
+## Job summary for the current role (Naukri employment "Job profile"; added 2026-12-17 at Abrar's request)
+
+I design web apps, mobile-first flows, websites and enterprise dashboards for Enspirit's clients, from requirements and user flows to wireframes, prototypes, high-fidelity UI and developer handoff. I often design both sides of a product: the admin platform that controls what is available and the experience end users see. I build design systems with design tokens, Figma Variables and component libraries, and work with developers so components ship as designed. I also lead client calls, requirements gathering and design reviews. Key work: Nike Equipment Builder (athlete flow redesigned mobile-first, completion time cut from 6+ minutes to about 2 in usability testing, plus the admin platform), BMI royalty analytics dashboard with a hybrid Tonic + MUI design system (light and dark themes), Encore corporate travel platform (admin and employee booking), and the Enspirit website built in Framer. All my work follows WCAG accessibility standards. Tools: Figma, FigJam, Framer, Miro, Photoshop, Illustrator, Lottie, Claude, Figma AI.
+
 ## Key skills (most-searched first; use as many as the site allows)
 
 UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User Experience (UX), User Interface (UI), Wireframing, Prototyping, User Flows, Interaction Design, Visual Design, Dashboard Design, Information Architecture, Usability Testing, Design Tokens, Figma Variables, Component Libraries, Responsive Design, Mobile-First Design, Framer, FigJam, Miro, Adobe Photoshop, Adobe Illustrator, Lottie, MUI (Material UI), Developer Handoff, Requirements Gathering, Stakeholder Communication, Cross-functional Collaboration, AI-assisted Design (Claude, Figma AI)
