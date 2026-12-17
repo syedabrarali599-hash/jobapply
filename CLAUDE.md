@@ -187,6 +187,10 @@ message and in the final reply.
 3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3` (searches
    Hyderabad only), plus web search for the target titles + Hyderabad on
    company career pages / Greenhouse / Lever / Ashby / Workable. Skip postings older than 45 days.
+   Also search Shine (no login needed): `node scripts/fetch_page.js "https://www.shine.com/job-search/<keyword>-jobs-in-hyderabad"`
+   for ux-designer, ui-ux-designer and product-designer (first page of each, newest cards first). Keep
+   only Hyderabad cards posted in the last 7 days; source `shine`, url = the job's own Shine page (open it
+   to verify). If the cloud is blocked, skip Shine with the reason (the night run also searches it).
    Also take every `unverified` row with source `night:<site>`: the 12:30 am night run found it on
    Naukri, Indeed, foundit, Instahyre, Wellfound, Cutshort or Shine in Abrar's browser. Verify, score and
    prepare those like any other job (open the posting; if the cloud can't open it, score it from
