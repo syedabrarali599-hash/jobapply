@@ -8,7 +8,7 @@ Two different things can stop a search:
 - **Script block (403/429)**: the site shows jobs to a person in a browser but refuses scripts and the
   cloud. These still need *no sign-in*, but only the night run (Abrar's Dia browser) can search them.
 
-"Used now": **morning** = 7:45 am cloud run · **night** = night run in Dia (odd = odd-date nights) ·
+"Used now": **morning** = 7:45 am cloud run · **night** = night run in Dia (odd/even = odd/even-date nights) ·
 **alerts** = only via job-alert emails in Gmail · **no** = not used yet.
 
 ## 1. Need sign-in to search and find jobs
@@ -33,8 +33,8 @@ Sign-in is still needed to **apply** on most of these, but anyone can search.
 | [Peerlist Jobs](https://peerlist.io/jobs/role/product-designer/India) | 200, full list of product designer roles (`?location=Hyderabad` works) | morning |
 | [Built In](https://builtin.com/jobs/as/india/hyderabad/design-ux) | 200, Hyderabad design/UX list (links to company sites) | morning |
 | [Weekday](https://www.weekday.works/jobs) | 200, list shows; apply needs login | morning |
-| [Hirist.tech](https://www.hirist.tech/k/ux-designer-jobs) | 200, but jobs load by JavaScript; open in a browser | alerts |
-| [Dribbble Jobs](https://dribbble.com/jobs) | 200, list loads by JavaScript; open in a browser | no |
+| [Hirist.tech](https://www.hirist.tech/k/ux-designer-jobs) | 200, but jobs load by JavaScript; open in a browser | night (even) + alerts |
+| [Dribbble Jobs](https://dribbble.com/jobs) | 200, list loads by JavaScript; open in a browser | night (even) |
 | [Google Jobs](https://www.google.com/search?q=ux+designer+jobs+hyderabad&ibp=htl;jobs) | No sign-in for a person, but blocks scripts with a robot check ("unusual traffic") | morning web search only |
 
 ### 2b. Block scripts, but no sign-in in a browser (night run only)
@@ -72,8 +72,8 @@ directly, usually no login) and Workday (one account per company). Big companies
 ## Who searches what (since 2026-12-17)
 
 - **Morning cloud run:** LinkedIn, Shine, Cutshort, Peerlist, Weekday, TimesJobs, Built In, plus web search.
-- **Night run in Dia:** Naukri, Indeed, Instahyre (every night); foundit, Wellfound, Shine (odd nights).
-- **Job-alert emails only:** Glassdoor, Hirist. **Not searched:** Dribbble.
+- **Night run in Dia:** Naukri, Indeed, Instahyre (every night); foundit, Wellfound, Shine (odd nights); Hirist, Dribbble (even nights).
+- **Job-alert emails only:** Glassdoor.
 
 Sources: Internshala, Keka, Weekday, Apna, CareerFoundry, Uxcel and ADPList roundups of Indian and
 design job boards (searched 2026-12-17), then each site opened on 2026-12-17.

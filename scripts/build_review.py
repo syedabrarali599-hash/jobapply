@@ -176,7 +176,7 @@ from datetime import datetime, timezone, timedelta
 IST = timezone(timedelta(hours=5, minutes=30))
 
 SOURCES = [("post:linkedin", "LinkedIn posts"), ("gmail:", "Job alerts"), ("naukri", "Naukri"), ("indeed", "Indeed"),
-           ("instahyre", "Instahyre"), ("foundit", "foundit"), ("wellfound", "Wellfound"), ("cutshort", "Cutshort"), ("shine", "Shine"), ("peerlist", "Peerlist"), ("weekday", "Weekday"), ("timesjobs", "TimesJobs"), ("builtin", "Built In"),
+           ("instahyre", "Instahyre"), ("foundit", "foundit"), ("wellfound", "Wellfound"), ("cutshort", "Cutshort"), ("shine", "Shine"), ("peerlist", "Peerlist"), ("weekday", "Weekday"), ("timesjobs", "TimesJobs"), ("builtin", "Built In"), ("hirist", "Hirist"), ("dribbble", "Dribbble"),
            ("linkedin", "LinkedIn"), ("greenhouse", "Company sites"), ("lever", "Company sites"), ("keka", "Company sites"),
            ("teamtailor", "Company sites"), ("ashby", "Company sites"), ("workable", "Company sites"),
            ("company site", "Company sites"), ("careers", "Company sites"), ("amazon.jobs", "Company sites")]

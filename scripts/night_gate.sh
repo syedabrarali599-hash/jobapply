@@ -24,7 +24,7 @@ STALE=1800      # a run with no heartbeat for 30 min is gone (laptop slept/close
 MIN_PAUSE_MIN=20
 CORE="A-jobs A-emails B-naukri B-indeed B-instahyre C-naukri F-agencies G-gmail-alerts"
 EXTRA_ODD="B-foundit B-wellfound B-shine C-indeed C-foundit C-instahyre C-wellfound C-cutshort"
-EXTRA_EVEN="D-linkedin-posts E-referral-people"
+EXTRA_EVEN="B-hirist B-dribbble D-linkedin-posts E-referral-people"
 ALL="$CORE $EXTRA_ODD $EXTRA_EVEN"
 DAY=$((10#${KEY:8:2}))
 if [ $((DAY % 2)) -eq 1 ]; then PARTS="$CORE $EXTRA_ODD"; else PARTS="$CORE $EXTRA_EVEN"; fi
