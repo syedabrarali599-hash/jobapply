@@ -32,3 +32,4 @@
 
 ## Outreach
 - Prachet Agrawal (Head of Product) · linkedin · prepared
+- 2026-12-17: rejected (KC Overseas Education email from Aditya Deo 2026-12-16: not going ahead with candidature)

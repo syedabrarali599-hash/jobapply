@@ -27,3 +27,4 @@
 
 - 2026-12-14: filled in Dia, waiting for Abrar's Submit (tab: Application Review and Submit | Deloitte)
 - 2026-12-14 23:38: Abrar submitted; confirmed by Deloitte USI "Application Successful / Thank you for applying" page. Status applied.
+- 2026-12-17: rejected (Deloitte email "Thank you for your time!" 2026-12-17 10:05: unable to match skills/experience)

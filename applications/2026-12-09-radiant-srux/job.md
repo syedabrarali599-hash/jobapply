@@ -34,3 +34,4 @@
 ## Application log
 - 2026-12-12: prepared
 - 2026-12-14: applied via LinkedIn Easy Apply (interactive session, Abrar asked). Proof: LinkedIn shows 'Application submitted'. Answers in submitted.yaml.
+- 2026-12-17: rejected (LinkedIn email 2026-12-17 12:10: not moving forward)

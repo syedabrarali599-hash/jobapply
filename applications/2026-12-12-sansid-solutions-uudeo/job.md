@@ -23,3 +23,4 @@ Multi-role hiring post for an Enterprise/Odoo team in Hyderabad (PM, UI/UX Desig
 
 - 2026-12-14: email scheduled to shruti.goyal@sansidsolutions.com for 2026-12-15 09:52 IST
 - Follow-up due: 2026-12-21
+- 2026-12-17: applied, proof: email to shruti.goyal@sansidsolutions.com in Gmail Sent 2026-12-15; no reply yet

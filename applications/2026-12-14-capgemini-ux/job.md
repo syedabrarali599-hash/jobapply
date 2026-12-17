@@ -32,3 +32,4 @@
 - 2026-12-17: Approve collected (tapped 2026-12-15). Browser/email job: the night run fills or schedules it.
 - 2026-12-16: approved by Abrar. Needs his Naukri login; not applied yet.
 - 2026-12-16: applied on Naukri by Abrar (he said so in chat). Proof not seen yet, so status stays approved until it is. Do not apply again.
+- 2026-12-17: applied, proof: Naukri email "You applied for 3 jobs on 15 Dec" lists Capgemini UX Designer (Abrar applied himself)

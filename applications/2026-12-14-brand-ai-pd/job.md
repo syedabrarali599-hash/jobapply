@@ -28,3 +28,4 @@
 
 - 2026-12-14: email scheduled to careers@brand.ai for 2026-12-15 10:23 IST
 - Follow-up due: 2026-12-21
+- 2026-12-17: applied, proof: email in Gmail Sent 2026-12-15; brand.ai auto-acknowledgement 2026-12-15
