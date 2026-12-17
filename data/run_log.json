@@ -1,5 +1,14 @@
 [
  {
+  "h": "dc3532d",
+  "t": "2026-12-17 10:03",
+  "kind": "morning",
+  "run": "2026-12-17",
+  "part": "",
+  "text": "Abrar's asks: 3 near-misses prepared; run details on the review page",
+  "body": "- Prepared on Abrar's request although under 70: Nuacem AI - UI/UX Designer (66, Indeed), Annamraju Designs - UI / UX designers (62, Naukri), NE Group - UI UX Designer (62, LinkedIn saved job, posted July). All browser jobs; JDs not readable from the cloud, gaps written in each card.\n- Review page: tapping a \"What happened\" run now opens its full notes plus every job it found, grouped by status, each openable; found, unchecked and skipped jobs get a \"Prepare it (anyway)\" button.\n- CLAUDE.md: commit bodies are what the run panel shows; `prepare` decisions also apply to unverified/skipped jobs."
+ },
+ {
   "h": "59c1e4e",
   "t": "2026-12-17 09:43",
   "kind": "morning",
