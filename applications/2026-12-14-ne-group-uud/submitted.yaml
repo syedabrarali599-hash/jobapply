@@ -1,3 +1,5 @@
+submitted: 2026-12-18 (pressed by Abrar after the night run filled it)
+confirmation: page "Job Application - Thank you for applying to work at New Entertainment..." seen in the open Dia tab, 2026-12-18 00:3x IST
 filled: 2026-12-17 22:26 IST
 how: night run, Dia (NE Group careers form, via LinkedIn "Apply" on job 4442504367)
 where: https://www.negroup.com/careers/jobs/apply?job_title=UI+UX+Designer
@@ -18,6 +20,6 @@ answers:
   - q: Cover Letter *
     a: "I'm applying for the UI UX Designer role at NE Group in Hyderabad. I've spent 3 years at Enspirit designing web apps, mobile-first flows and dashboards for clients.\n\nFor Nike I designed the athlete customization flow and the admin platform behind it. After usability sessions with real athletes, the mobile-first flow went from 6+ minutes to about 2.\n\nFor BMI I designed a royalty analytics dashboard and the design system behind it, mixing their Tonic design language with the MUI library their developers used.\n\nI can join within 15-20 days. My work is at syedabrar.framer.website."
   - q: Upload C.V. *
-    a: resume.pdf (attached)
+    a: resume.pdf (attached; filled before the rename to Syed_Abrar_Ali_Resume.pdf)
   - q: I agree to receive other communications from Loop Digital. (marketing, optional)
     a: left unticked
