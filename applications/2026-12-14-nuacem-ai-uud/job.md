@@ -26,3 +26,5 @@
 
 ## Application log
 - 2026-12-17: prepared on Abrar's request although the score is under 70 (expected CTC 8 LPA: 8 LPA: AI product startup, 5+ yrs role)
+- 2026-12-17: filled in Dia, waiting for Abrar's Submit (tab: UI/UX Designer - Nuacem AI). Indeed sends to nuacem.com form (no login, reCAPTCHA).
+- 2026-12-17 22:25: confirmed by email (Abrar pressed Submit): Nuacem AI "Thanks for submitting your application for a job at Nuacem"; form page shows "Your application has been submitted." Status applied.

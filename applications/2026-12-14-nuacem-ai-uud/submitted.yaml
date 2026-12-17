@@ -1,0 +1,21 @@
+submitted: 2026-12-17 22:25 IST (pressed by Abrar: reCAPTCHA ticked and Submit pressed by him, not by the night run)
+confirmation: page "Your application has been submitted." + email from Nuacem AI "Thanks for submitting your application for a job at Nuacem", 2026-12-17 22:25
+filled: 2026-12-17 22:23 IST
+how: night run, Dia (Nuacem AI careers form, via Indeed "Apply on company site")
+where: https://nuacem.com/jobs/ui-ux-designer/
+exact: true
+answers:
+  - q: Full Name *
+    a: Syed Abrar Ali
+  - q: Email *
+    a: syedabrarali599@gmail.com
+  - q: Phone *
+    a: +91 9121478439
+  - q: Bio *
+    a: "I'm a UI/UX designer in Hyderabad with 3 years of experience, currently at Enspirit. I've designed web apps, mobile-first flows, websites and design systems: an athlete flow for Nike that took a task from 6+ minutes to about 2, an enterprise dashboard for BMI built on a Tonic + MUI design system, and Baseline, a design system where Claude puts together working screens from our own tokens and components. I use Figma every day and Claude and ChatGPT in my process, and I'd like to work on a customer engagement product like yours. Portfolio: https://syedabrar.framer.website. I can join within 15-20 days."
+  - q: Upload CV/Resume * (Allowed .pdf, .doc, .docx)
+    a: resume.pdf (attached)
+  - q: By using this form you agree with the storage and handling of your data by Nuacem AI. *
+    a: ticked
+  - q: reCAPTCHA "I'm not a robot"
+    a: left for you to tick before Submit

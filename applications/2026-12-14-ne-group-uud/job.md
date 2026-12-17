@@ -25,3 +25,5 @@
 
 ## Application log
 - 2026-12-17: prepared on Abrar's request although the score is under 70 (expected CTC 8 LPA: 8 LPA: company size unknown, default mid)
+- 2026-12-17: real posting found: LinkedIn job https://www.linkedin.com/jobs/view/4442504367/ (still saved; posted ~5 months ago, "Responses managed off LinkedIn") -> NE Group careers form https://www.negroup.com/careers/jobs/jd-ui-ux-designer (still live, no login, no captcha). NE Group is a B2B iGaming (sports games) software supplier; JD also asks for HTML/SCSS, Adobe suite.
+- 2026-12-17: filled in Dia, waiting for Abrar's Submit (tab: Job Application | New Entertainment)

@@ -1,0 +1,23 @@
+filled: 2026-12-17 22:26 IST
+how: night run, Dia (NE Group careers form, via LinkedIn "Apply" on job 4442504367)
+where: https://www.negroup.com/careers/jobs/apply?job_title=UI+UX+Designer
+exact: true
+answers:
+  - q: First name *
+    a: Syed Abrar
+  - q: Last name *
+    a: Ali
+  - q: Email *
+    a: syedabrarali599@gmail.com
+  - q: Phone number *
+    a: +919121478439 (the form removed the space)
+  - q: Current Salary (CTC) *
+    a: 4.2 LPA
+  - q: Expected Salary
+    a: 7-10 LPA, negotiable based on the role
+  - q: Cover Letter *
+    a: "I'm applying for the UI UX Designer role at NE Group in Hyderabad. I've spent 3 years at Enspirit designing web apps, mobile-first flows and dashboards for clients.\n\nFor Nike I designed the athlete customization flow and the admin platform behind it. After usability sessions with real athletes, the mobile-first flow went from 6+ minutes to about 2.\n\nFor BMI I designed a royalty analytics dashboard and the design system behind it, mixing their Tonic design language with the MUI library their developers used.\n\nI can join within 15-20 days. My work is at syedabrar.framer.website."
+  - q: Upload C.V. *
+    a: resume.pdf (attached)
+  - q: I agree to receive other communications from Loop Digital. (marketing, optional)
+    a: left unticked
