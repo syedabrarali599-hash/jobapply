@@ -60,7 +60,7 @@ const { chromium } = require('playwright');
     if (!(await el.count())) throw new Error(`field not found: ${f.sel}`);
     if (!('click' in f) && !String(f.fill || '').includes('ASK') && !String(f.select || '').includes('ASK')) {
       const [q, opt] = await labelOf(el);
-      const a = 'fill' in f ? String(f.fill) : 'select' in f ? f.select : 'file' in f ? `${path.basename(f.file)} (attached)` : (opt || 'Yes (ticked)');
+      const a = 'fill' in f ? String(f.fill) : 'select' in f ? f.select : 'file' in f ? `${({ 'resume.pdf': 'Syed_Abrar_Ali_Resume.pdf', 'cover_letter.pdf': 'Syed_Abrar_Ali_Cover_Letter.pdf' })[path.basename(f.file)] || path.basename(f.file)} (attached)` : (opt || 'Yes (ticked)');
       // public repo: never store a home address, birth date or ID number in the record
       entered.push({ q: q || f.sel, a: /address|street|pin ?code|postal|zip|birth|aadhaar|pan\b|passport/i.test(q) && !/e-?mail/i.test(q) ? '(given)' : a });
     }
@@ -79,7 +79,10 @@ const { chromium } = require('playwright');
       await el.selectOption({ label: f.select });
     }
     else if ('file' in f) {
-      await el.setInputFiles(path.resolve(dir, f.file));
+      // Attach the copy named after Abrar (render.js writes it) so recruiters don't see "resume.pdf".
+      const named = { 'resume.pdf': 'Syed_Abrar_Ali_Resume.pdf', 'cover_letter.pdf': 'Syed_Abrar_Ali_Cover_Letter.pdf' }[path.basename(f.file)];
+      const namedPath = named && path.resolve(dir, path.dirname(f.file), named);
+      await el.setInputFiles(namedPath && fs.existsSync(namedPath) ? namedPath : path.resolve(dir, f.file));
       // Dropzone forms (Teamtailor) upload first and store the url in a hidden field: wait for it.
       for (let i = 0; i < 30; i++) {
         await page.waitForLoadState('networkidle').catch(() => {});

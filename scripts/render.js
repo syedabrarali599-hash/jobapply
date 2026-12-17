@@ -114,6 +114,9 @@ async function main() {
   await browser.close();
   const pages = (fs.readFileSync(output, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
   console.log(`wrote ${output} (${pages} page${pages === 1 ? '' : 's'})`);
+  // Forms and emails show the file name to recruiters: keep a copy with Abrar's name next to resume.pdf / cover_letter.pdf.
+  const named = { 'resume.pdf': 'Syed_Abrar_Ali_Resume.pdf', 'cover_letter.pdf': 'Syed_Abrar_Ali_Cover_Letter.pdf' }[path.basename(output)];
+  if (named) { const dest = path.join(path.dirname(output), named); fs.copyFileSync(output, dest); console.log(`wrote ${dest} (copy to attach)`); }
   if (kind === 'resume' && pages > 1) console.log('WARNING: resume is longer than one page - trim bullets');
 }
 

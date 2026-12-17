@@ -124,6 +124,9 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
   Lead the headline and summary with what the posting is about; mention dashboards first only when the
   role is dashboard- or data-heavy.
 - Keep to one page. Check the rendered PDF.
+- Attach the copy named after Abrar, never `resume.pdf`: `render.js` writes `Syed_Abrar_Ali_Resume.pdf` /
+  `Syed_Abrar_Ali_Cover_Letter.pdf` next to `resume.pdf` / `cover_letter.pdf` (recruiters see the file name; Abrar 2026-12-17).
+  `submit_form.js` picks the named copy itself. Keep `resume.pdf` as the internal name (review assets use it).
 
 ## Matching projects (set by Abrar 2026-12-12)
 
