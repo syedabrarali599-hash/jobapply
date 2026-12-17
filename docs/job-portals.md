@@ -28,14 +28,14 @@ Sign-in is still needed to **apply** on most of these, but anyone can search.
 | Site | Test result | Used now |
 |---|---|---|
 | [Shine](https://www.shine.com/job-search/ux-designer-jobs-in-hyderabad) | 200, full list (638 UX jobs, Hyderabad) | morning + night (odd) |
-| [Cutshort](https://cutshort.io/jobs/user-experience-ux-design-jobs-in-hyderabad) | 200, full list with designer roles | night (odd) |
-| [TimesJobs](https://www.timesjobs.com/candidate/job-search.html?searchType=personalizedSearch&from=submit&txtKeywords=ux+designer&txtLocation=Hyderabad) | 200, full list (Google Hyderabad UX role on page 1) | no |
-| [Peerlist Jobs](https://peerlist.io/jobs/role/product-designer/India) | 200, full list of product designer roles | no |
-| [Built In](https://builtin.com/jobs/as/india/hyderabad/design-ux) | 200, Hyderabad design/UX list (links to company sites) | morning (via web search) |
-| [Weekday](https://www.weekday.works/jobs) | 200, list shows; apply needs login | no |
+| [Cutshort](https://cutshort.io/jobs/user-experience-ux-design-jobs-in-hyderabad) | 200, full list with designer roles | morning |
+| [TimesJobs](https://www.timesjobs.com/candidate/job-search.html?searchType=personalizedSearch&from=submit&txtKeywords=ux+designer&txtLocation=Hyderabad) | 200, full list (Google Hyderabad UX role on page 1) | morning |
+| [Peerlist Jobs](https://peerlist.io/jobs/role/product-designer/India) | 200, full list of product designer roles (`?location=Hyderabad` works) | morning |
+| [Built In](https://builtin.com/jobs/as/india/hyderabad/design-ux) | 200, Hyderabad design/UX list (links to company sites) | morning |
+| [Weekday](https://www.weekday.works/jobs) | 200, list shows; apply needs login | morning |
 | [Hirist.tech](https://www.hirist.tech/k/ux-designer-jobs) | 200, but jobs load by JavaScript; open in a browser | alerts |
 | [Dribbble Jobs](https://dribbble.com/jobs) | 200, list loads by JavaScript; open in a browser | no |
-| [Google Jobs](https://www.google.com/search?q=ux+designer+jobs+hyderabad&ibp=htl;jobs) | No sign-in; one search covers many portals and company sites | no (morning web search finds some) |
+| [Google Jobs](https://www.google.com/search?q=ux+designer+jobs+hyderabad&ibp=htl;jobs) | No sign-in for a person, but blocks scripts with a robot check ("unusual traffic") | morning web search only |
 
 ### 2b. Block scripts, but no sign-in in a browser (night run only)
 
@@ -69,10 +69,11 @@ Sign-in is still needed to **apply** on most of these, but anyone can search.
 Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Teamtailor, Keka, Darwinbox, Zoho Recruit (apply
 directly, usually no login) and Workday (one account per company). Big companies: `data/big_companies.yaml`.
 
-## Not used yet, worth adding
+## Who searches what (since 2026-12-17)
 
-All four are in group 2a, so the morning cloud run can search them with no browser and no sign-in:
-**Peerlist, Weekday, TimesJobs, Google Jobs**. Dribbble and Hirist need a real browser (night run).
+- **Morning cloud run:** LinkedIn, Shine, Cutshort, Peerlist, Weekday, TimesJobs, Built In, plus web search.
+- **Night run in Dia:** Naukri, Indeed, Instahyre (every night); foundit, Wellfound, Shine (odd nights).
+- **Job-alert emails only:** Glassdoor, Hirist. **Not searched:** Dribbble.
 
 Sources: Internshala, Keka, Weekday, Apna, CareerFoundry, Uxcel and ADPList roundups of Indian and
 design job boards (searched 2026-12-17), then each site opened on 2026-12-17.

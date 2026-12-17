@@ -187,10 +187,20 @@ message and in the final reply.
 3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3` (searches
    Hyderabad only), plus web search for the target titles + Hyderabad on
    company career pages / Greenhouse / Lever / Ashby / Workable. Skip postings older than 45 days.
-   Also search Shine (no login needed): `node scripts/fetch_page.js "https://www.shine.com/job-search/<keyword>-jobs-in-hyderabad"`
-   for ux-designer, ui-ux-designer and product-designer (first page of each, newest cards first). Keep
-   only Hyderabad cards posted in the last 7 days; source `shine`, url = the job's own Shine page (open it
-   to verify). If the cloud is blocked, skip Shine with the reason (the night run also searches it).
+   Also search these no-login portals with `node scripts/fetch_page.js "<url>"` (first page each; tested
+   2026-12-17, see `docs/job-portals.md`). Keep only Hyderabad onsite/hybrid design cards posted in the
+   last 7 days; `source` = the site name in lower case; url = the job's own page on that site (open it to
+   verify, then prefer the company's own posting if the card links one):
+   - Shine: `https://www.shine.com/job-search/<kw>-jobs-in-hyderabad` for ux-designer, ui-ux-designer, product-designer
+   - Cutshort: `https://cutshort.io/jobs/user-experience-ux-design-jobs-in-hyderabad` and `.../ui-ux-designer-jobs-in-hyderabad`
+   - Peerlist: `https://peerlist.io/jobs?location=Hyderabad` (design titles only)
+   - Weekday: `https://www.weekday.works/jobs/<kw>-jobs-in-hyderabad` for product-designer, ux-designer, ui-ux-designer
+   - TimesJobs: `https://www.timesjobs.com/candidate/job-search.html?searchType=personalizedSearch&from=submit&txtKeywords=<kw>&txtLocation=Hyderabad` for ux+designer, product+designer
+   - Built In: `https://builtin.com/jobs/as/india/hyderabad/design-ux`
+   Google Jobs blocks scripts with a robot check: never try to get around it; the web search above covers it.
+   A site that returns 403/429 or a sign-in page from the cloud is skipped that morning with the reason in
+   the commit message (never retried in a loop). Naukri, Indeed, foundit, Instahyre and Wellfound stay with
+   the night run (they block scripts or need a login).
    Also take every `unverified` row with source `night:<site>`: the 12:30 am night run found it on
    Naukri, Indeed, foundit, Instahyre, Wellfound, Cutshort or Shine in Abrar's browser. Verify, score and
    prepare those like any other job (open the posting; if the cloud can't open it, score it from
@@ -248,7 +258,7 @@ Two kinds of approved job:
   with "Continue with Google" (his Gmail, no password; Abrar allowed this 2026-12-14); password- or code-only sign-ups go
   to him as an alert.
   **Night run** (local Mac task `night-login-applications`: fires every 30 min 8 pm-7 am IST and works in pieces via `scripts/night_gate.sh`: a checklist of parts (core every night; other portals and profiles on odd night-dates, LinkedIn posts and referral people on even ones, ~1 h a night), so a lid closed midway is resumed by the next fire after the laptop wakes; a run heartbeat stops two runs overlapping; the night only counts as done when every part is done or blocked; once done, the task sets itself to a one-time 8 pm wake-up so it stops firing for the rest of the night, and the 8 pm run puts the half-hourly schedule back; anything that needs Abrar (captcha, sign-in, stuck job, extension down) goes to his phone with `scripts/notify.sh`, since PushNotification can't reach his phone from a scheduled run): searches Naukri, Indeed,
-  foundit, Instahyre, Wellfound, Cutshort and Shine (shine.com, search only) in Dia and adds new jobs as `unverified`
+  foundit, Instahyre, Wellfound and Shine (shine.com, search only) in Dia and adds new jobs as `unverified`
   (source `night:<site>`) for the morning run to score. It also refreshes his profile on those six
   portals (never LinkedIn) with one tiny truthful edit, after checking Enspirit/Enterpi are still
   blocked or the profile is hidden (`profile/portal_profile.md` has the text and privacy state). It also searches
