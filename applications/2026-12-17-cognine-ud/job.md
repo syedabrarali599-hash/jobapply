@@ -1,6 +1,6 @@
 # Cognine Technologies: UX Designer
 
-- **Status:** prepared
+- **Status:** skipped (contract role)
 - **Score:** 78/100 (role_fit 26, skills_and_domain 13, seniority_fit 15, location_fit 10, pay_fit 5, company_and_freshness 9)
 - **Location:** Hyderabad (office in Kavuri Hills, Madhapur) · On-site
 - **Posted:** 2026-12-15 · **Experience asked:** not stated · **Salary:** Not disclosed
@@ -28,3 +28,4 @@
 
 ## Application log
 - 2026-12-17: prepared (expected CTC 8 LPA: mid-size services company)
+- 2026-12-17 (later): skipped. The real LinkedIn description says "Role Type: Consultant / Contract", 5+ yrs, banking domain; not full-time.
