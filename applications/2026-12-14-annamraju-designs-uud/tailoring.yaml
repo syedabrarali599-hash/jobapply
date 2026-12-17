@@ -1,0 +1,26 @@
+headline: UI/UX Designer
+summary: UI/UX Designer with 3 years at Enspirit designing websites and web apps for clients. Designed and built the Enspirit
+  website solo in Framer, designed the BookMyCA website and brand, and worked on Nike and BMI products, from user flows and
+  wireframes to visual design and developer handoff.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- website
+- bookmyca
+- nike
+- bmi
+project_bullet_order:
+  website:
+  - 0
+  - 1
+  bookmyca:
+  - 0
+  - 1
+  nike:
+  - 0
+  - 1
+  bmi:
+  - 2

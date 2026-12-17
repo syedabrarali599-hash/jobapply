@@ -97,6 +97,10 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
      All jobs; cards open in a side panel. `build_review.py` computes everything (no tokens). "What happened"
      reads run commit messages into `data/run_log.json` (commit it): keep subjects as
      `Daily run YYYY-MM-DD: ...` / `Night run YYYY-MM-DD Part X: ...`.
+     Tapping a "What happened" run opens its full commit message (the body) plus every job that run found,
+     grouped by status (to review, approved/applied, found under 70, unchecked, skipped with reason, closed),
+     each openable (Abrar asked 2026-12-17). So write each run's commit body as a readable list of what it did
+     and why things were skipped; that body is what he reads.
    - Upload new PDFs with `upload_asset`; add their `/_blob/` urls to `data/review_assets.json`.
    - `python3 scripts/build_review.py data/review_assets.json`, then `publish_files` with
      slug + base_version (`get_artifact` gives the live version), file `out/review/index.html`.
@@ -175,7 +179,9 @@ message and in the final reply.
 2. **Collect decisions**: `db_list` slug `eb426da7-3953-4b57-aec9-0b2de8942d31`, collection `decisions`.
    Write them into `data/jobs.csv`: `approved` → status `approved`, `applied` → `applied`
    (log the date in job.md), `skipped` → `skipped`,
-   `prepare` → prepare that job in step 5, then DELETE its `prepare` decision doc (`db_write` op delete)
+   `prepare` → prepare that job in step 5 (also for a `found`, `unverified` or `skipped` job: Abrar tapped
+   "Prepare it (anyway)" in a run's job list, which overrides the score cut-off and soft filters; still never
+   invent facts, and say in job.md why it was prepared), then DELETE its `prepare` decision doc (`db_write` op delete)
    so the page shows it as a fresh card to approve (a leftover `prepare` doc hides it as already decided).
    Apply any `note` to that job's files.
 3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3` (searches

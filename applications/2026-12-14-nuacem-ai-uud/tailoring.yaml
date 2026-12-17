@@ -1,0 +1,26 @@
+headline: UI/UX Designer
+summary: UI/UX Designer with 3 years of client work at Enspirit on B2B products, dashboards and AI tools. Built Baseline,
+  a design system that AI agents use to create screens in a team's own style, and designed BMI's royalty analytics dashboard
+  and the Nike athlete flow, from research and user flows to prototypes and developer handoff.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- baseline
+- bmi
+- nike
+- encore
+project_bullet_order:
+  baseline:
+  - 0
+  - 1
+  bmi:
+  - 0
+  - 2
+  nike:
+  - 0
+  - 1
+  encore:
+  - 0

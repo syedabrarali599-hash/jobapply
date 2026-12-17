@@ -5,7 +5,8 @@
   "kind": "morning",
   "run": "2026-12-17",
   "part": "",
-  "text": "rerun: LinkedIn 14-day search, 0 new; Cognine skipped (contract)"
+  "text": "rerun: LinkedIn 14-day search, 0 new; Cognine skipped (contract)",
+  "body": "- LinkedIn rate limit cleared; 7-day and 14-day searches: 19 Hyderabad postings, 18 already known, Cyient (plastics engineering) skipped.\n- Cognine UX Designer: real JD says Consultant / Contract, 5+ yrs, banking -> skipped, removed from the review page; ref-cognine closed."
  },
  {
   "h": "5aa0000",
@@ -13,7 +14,8 @@
   "kind": "morning",
   "run": "2026-12-17",
   "part": "",
-  "text": "6 found, 1 to approve"
+  "text": "6 found, 1 to approve",
+  "body": "- Decisions: PurpleTalk (email), Capgemini (Naukri) and Lemon Yellow (Keka with captcha) approved; all three are browser/email jobs for the night run, so nothing was submitted from the cloud. 9 referral/agency/studio emails approved for the night run.\n- Found: LinkedIn search (6 results; Cognine new, Revun remote, Wipro Product Designer L2 industrial design 8+ yrs, Fusion SAC developer, 2 dupes). Big-company track: no new Hyderabad design roles. Web search, Peerlist, builtinhyderabad, hirist: nothing new and live.\n- Prepared: Cognine Technologies - UX Designer (78), LinkedIn browser job.\n- 4 foundit rows from 12-14 still unverified (foundit blocks the cloud); no night-run commit since 12-14.\n- Outreach: Lemon Yellow head of design added as found (no public email, LinkedIn profile for night run); Cognine target added. No new outreach/agency/studio emails: about 10 approved-but-unsent emails already queued (CLAUDE.md queue limit).\n- Studios: no new targets: Clutch blocks the cloud (Cloudflare); DesignRush/GoodFirms/web search gave only dev or marketing shops; Ae-dee's site unreachable from the cloud.\n- Follow-ups: none due (earliest 12-20)."
  },
  {
   "h": "9513515",
@@ -21,7 +23,8 @@
   "kind": "morning",
   "run": "2026-12-15",
   "part": "",
-  "text": "outreach catch-up, 15 cards to approve"
+  "text": "outreach catch-up, 15 cards to approve",
+  "body": "- Rule added to CLAUDE.md (Abrar, 2026-12-15): never skip a daily step without a strong, written reason\n- Job outreach (30-day backlog, batch 1 of ~4): CredX careers email, APPIT inbox email, DesignLensUX studio email; LinkedIn cards for Divami (Anitha D, TA; Prathima Inolu, Chief Designer) and coursefinder.ai (Prachet Agrawal, Head of Product)\n- Not contacted, with reasons: Accurate (only email is a fraud-alert inbox), Zscaler (no one named publicly), Blueberry/Template.net (press-only email); left for the night run's Part E\n- Studios: 3 emails (f1Studioz careers@, Think Design and Lollypop hello@) + LinkedIn cards for Lollypop's founder Anil Reddy and Think Design's Prakhar Srivastava; 7 seed studios closed (too small, not Hyderabad, or not design studios); Happening Design's Design Engineer role added as found (55)\n- Agencies: 3 emails to published CV inboxes (3G HR, Hirekaro, Screatives); Hire Glocal and Goalreify kept as backups\n- Every job outreach is now listed in that job's job.md \"## Outreach\" section"
  },
  {
   "h": "933ec1c",
@@ -29,7 +32,8 @@
   "kind": "morning",
   "run": "2026-12-15",
   "part": "",
-  "text": "2 found, 2 to approve"
+  "text": "2 found, 2 to approve",
+  "body": "- Decisions: nothing new since the evening sync (all 51 docs match jobs.csv); no cloud submits (Micron is the only approved job and needs Abrar's Workday account)\n- New: Lemon Yellow Sr UX Designer (Keka, Hyderabad, 80; captcha + 2 questions for Abrar), Capgemini UX Designer (Naukri, big co, 78; immediate joiners only)\n- Techdome UI/UX (89) skipped: Keka says Abrar's email is already in another Techdome pipeline\n- Night rows: Annamraju 62 and Artech 52 left as found; 4 foundit rows still need the browser\n- submit_form.js: select fields marked ASK are left blank in dry runs like fill ASK\n- Fixed 7 submitted.yaml files with broken quoting (review page build failed on them)"
  },
  {
   "h": "e638678",
@@ -45,7 +49,8 @@
   "kind": "night",
   "run": "2026-12-15",
   "part": "",
-  "text": "filled 1 for your Submit (Divami), applied 2 (CourseFinder, Keka; confirmed) + Zscaler/isolved/Techno Facts confirmed, emails scheduled 3, found 2 new (naukri), 0 hiring posts, 0 referral people"
+  "text": "filled 1 for your Submit (Divami), applied 2 (CourseFinder, Keka; confirmed) + Zscaler/isolved/Techno Facts confirmed, emails scheduled 3, found 2 new (naukri), 0 hiring posts, 0 referral people",
+  "body": "Short night at Abrar's request: B-indeed/instahyre/foundit/wellfound/cutshort, C-*, F-agencies skipped."
  },
  {
   "h": "7c99e17",
@@ -53,7 +58,8 @@
   "kind": "morning",
   "run": "2026-12-14",
   "part": "",
-  "text": "7 found, 5 to approve"
+  "text": "7 found, 5 to approve",
+  "body": "- 18 Approve taps from 13 Dec copied into jobs.csv (all browser/email jobs; no cloud submits: Indigrators and Zscaler forms have captchas)\n- New: Accurate Background Sr UX (Lever, 86), SFON Senior UI/UX (email, 80)\n- Re-opened under the 5+/7+ yrs rule: Clean Harbors Sr UX (88), coursefinder.ai Sr PD (84), Keka Sr PD Design System (88, recruiter says Hyd)\n- 12 night/Gmail rows scored: 3 skipped, 8 left as found (no JD from Indeed), SFON prepared\n- Big-company track: nothing new; 4 foundit leads added for the night run\n- Referral cards: Keka recruiter email, Tanla TA + StarRez designer on LinkedIn\n- Fixed 4 night-run YAML files with broken quoting"
  },
  {
   "h": "59bc063",
@@ -117,7 +123,8 @@
   "kind": "morning",
   "run": "2026-12-13",
   "part": "",
-  "text": "4 found, 18 to approve"
+  "text": "4 found, 18 to approve",
+  "body": "Weekend hold (Sunday IST): nothing submitted; 15 approved jobs wait (night run / Monday).\nPrepared the 14 jobs Abrar tapped Prepare on (their prepare docs deleted), Divami Lead UI/UX\n(he asked), 2 night-run finds (Crisil, Designlensux) and the Sansid Solutions hiring-post email.\nSeveral have location/eligibility gaps flagged in meta.yaml (Anchanto, WorkIndia, AiPrise,\nJean Martin: confirm Hyderabad; Deloitte strategic design: Master's; Accenture: React dev).\nLinkedIn search: nothing new; Experian and EY Hyderabad UX roles found by web search had expired.\nDivami's Zoho form has an image captcha, so it is a browser job.\nZscaler: Abrar's home-address answer kept out of this public repo (night run uses private.yaml).\nReferrals: Cohere recruiter LinkedIn message marked sent; Talent Carpet agency email prepared;\nSansid agency row closed (same address as the job email). 14 studio seed targets added\n(Clutch blocks the cloud). Outreach for approved jobs deferred until they are applied."
  },
  {
   "h": "4e29e9b",

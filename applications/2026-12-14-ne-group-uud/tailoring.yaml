@@ -1,0 +1,26 @@
+headline: UI/UX Designer
+summary: UI/UX Designer with 3 years of client work at Enspirit across web apps, mobile-first consumer flows and enterprise
+  dashboards. Designed the Nike athlete customization flow and admin platform, BMI's royalty dashboard and its design system,
+  and Encore's corporate travel platform, from research and user flows to prototypes and handoff.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- bmi
+- encore
+- website
+project_bullet_order:
+  nike:
+  - 0
+  - 1
+  - 2
+  bmi:
+  - 0
+  - 2
+  encore:
+  - 0
+  website:
+  - 0

@@ -236,17 +236,21 @@ events.sort(key=lambda e: e["date"])
 LOG = ROOT / "data/run_log.json"
 log = {e["h"]: e for e in (json.loads(LOG.read_text()) if LOG.exists() else [])}
 try:
-    out = subprocess.run(["git", "-C", str(ROOT), "log", "-300", "--format=%h|%ad|%s", "--date=format-local:%Y-%m-%d %H:%M"],
+    out = subprocess.run(["git", "-C", str(ROOT), "log", "-300", "--format=%h%x1f%ad%x1f%s%x1f%b%x1e", "--date=format-local:%Y-%m-%d %H:%M"],
                          capture_output=True, text=True, env={**os.environ, "TZ": "Asia/Kolkata"}).stdout
 except Exception:
     out = ""
-for line in out.splitlines():
-    h, t, s = (line.split("|", 2) + ["", ""])[:3]
+for rec in out.split("\x1e"):
+    h, t, s, body = (rec.strip("\n").split("\x1f", 3) + ["", "", "", ""])[:4]
+    # the run's full commit message (minus attribution lines) is what the "What happened" panel shows
+    body = "\n".join(l for l in body.strip().splitlines() if not re.match(r"(Co-Authored-By|Claude-Session):", l)).strip()
+    if h in log and body and not log[h].get("body"):
+        log[h]["body"] = body
     mm = re.match(r"(Daily|Morning|Night) run (\d{4}-\d{2}-\d{2})\s*(\(?[Pp]art [\w ]+?\)?)?\s*(?:\(([^)]*)\))?:\s*(.*)", s)
     if mm and h not in log:
         part = (mm.group(3) or "").strip("() ").replace("part", "Part")
         log[h] = dict(h=h, t=t, kind="night" if mm.group(1) == "Night" else "morning", run=mm.group(2),
-                      part=part, text=((mm.group(4) + ": ") if mm.group(4) else "") + mm.group(5))
+                      part=part, text=((mm.group(4) + ": ") if mm.group(4) else "") + mm.group(5), body=body)
 runs = sorted(log.values(), key=lambda e: e["t"], reverse=True)[:120]
 LOG.write_text(json.dumps(runs, indent=1, ensure_ascii=False) + "\n")
 
@@ -345,6 +349,11 @@ h2 .c{color:var(--mute);font-weight:500}
 .run .tm{color:var(--faint);font-size:13px;padding-top:6px;white-space:nowrap}
 .run .rt{font-size:14px;padding-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .run .rt b{font-weight:600}
+.run[data-open]{cursor:pointer;border-radius:8px;margin:0 8px;padding:4px 8px}
+.run[data-open]:hover{background:var(--soft)}
+.run[data-open]:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.rbody{white-space:pre-wrap;font-size:14px;margin:8px 0 0;color:var(--ink)}
+.rgrp{margin:16px 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
 .st{padding:14px 16px}
@@ -580,6 +589,10 @@ function actions(id, d, labels) {
   if (d.decision === 'applied') return `<div class="state"><span>Submitted ✓</span><button class="b" data-id="${esc(id)}" data-d="approved">Undo</button></div>`;
   return `<div class="acts"><button class="b ok" data-id="${esc(id)}" data-d="${labels[1]}">${labels[0]}</button><button class="b" data-id="${esc(id)}" data-d="skipped">Skip</button></div>`;
 }
+function prepAnyway(id, d, st) {
+  if (d.decision === 'prepare') return `<div class="state"><span>Will prepare on the next run</span><button class="b" data-id="${esc(id)}" data-d="">Undo</button></div>`;
+  return `<div class="acts"><button class="b ok" data-id="${esc(id)}" data-d="prepare">${st === 'skipped' ? 'Prepare it anyway' : 'Prepare it'}</button></div>`;
+}
 function head(company, role, sc) {
   return `<div class="top"><div><div class="co">${esc(company)}</div><div class="role">${esc(role)}</div></div>${score(sc)}</div>`;
 }
@@ -673,7 +686,7 @@ function rowCard(r) {
   return `<article class="card">${head(r.company, r.title, r.score)}<div class="kv">${kv}</div>
     ${r.notes ? `<p class="why">${esc(r.notes)}</p>` : ''}
     <div class="files">${pdf(r.resume, 'Resume', 'Syed_Abrar_Ali_Resume.pdf', `Resume · ${r.company}`)}${pdf(r.cover, 'Cover letter', 'Syed_Abrar_Ali_Cover_Letter.pdf', `Cover letter · ${r.company}`)}${link(r.url, 'Job post')}</div>
-    ${r.status === 'found' ? actions(r.id, d, ['Prepare it', 'prepare']) : ''}</article>${enteredCard(r.entered)}`;
+    ${r.status === 'found' ? actions(r.id, d, ['Prepare it', 'prepare']) : ['skipped', 'unverified'].includes(r.status) ? prepAnyway(r.id, d, r.status) : ''}</article>${enteredCard(r.entered)}`;
 }
 function enteredCard(e) {
   if (!e || !(e.answers || []).length) return '';
@@ -682,6 +695,29 @@ function enteredCard(e) {
     ${e.exact ? '' : `<p class="why">${esc(e.note || 'A summary from the run notes, not every question word for word.')}</p>`}
     <table>${e.answers.map(([q, a]) => `<tr><td>${esc(q)}</td><td>${esc(a)}</td></tr>`).join('')}</table>
     ${e.confirm ? `<p class="conf"><b>${/^none/i.test(e.confirm) ? 'No confirmation' : 'Confirmation'}:</b> ${esc(e.confirm.replace(/^none seen \(not confirmed\)\.?\s*/i, ''))}</p>` : ''}</article>`;
+}
+
+/* ---------- a run's details: its notes plus every job it found (any status) ---------- */
+const NIGHT_SRC = s => /^(night|gmail|post):/i.test(s || '');
+function runJobs(r) {
+  const prev = new Date(new Date(r.run + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10);
+  return D.all.filter(j => r.kind === 'night' ? NIGHT_SRC(j.src) && (j.found === r.run || j.found === prev) : !NIGHT_SRC(j.src) && j.found === r.run);
+}
+const RUN_GROUPS = [['Waiting for you', ['prepared']], ['Approved / applied', ['approved', 'scheduled', 'applied', 'interview', 'offer']],
+  ['Found, not prepared (score under 70)', ['found', 'shortlisted']], ['Not checked yet', ['unverified']],
+  ['Skipped (failed a filter)', ['skipped']], ['Closed / rejected', ['closed', 'rejected']]];
+function runCard(r) {
+  const js = runJobs(r);
+  let h = `<article class="card"><p class="meta">${esc(ftime(r.t))}${r.part ? ' · ' + esc(r.part) : ''}</p><p class="why"><b>${esc(r.text)}</b></p>${r.body ? `<p class="rbody">${esc(r.body)}</p>` : ''}</article>`;
+  h += `<div class="rgrp">Jobs ${r.kind === 'night' ? 'this night run found' : 'found on ' + esc(fday(r.run))}: ${js.length}</div>`;
+  if (!js.length) return h + `<div class="empty">${I('info')}No jobs are recorded for this run${r.part ? ' part' : ''}.</div>`;
+  for (const [label, ss] of RUN_GROUPS) {
+    const xs = js.filter(j => ss.includes(liveStatus(j))).sort((a, b) => (+b.score || 0) - (+a.score || 0));
+    if (!xs.length) continue;
+    h += `<div class="rgrp">${esc(label)} · ${xs.length}</div><div class="list dl">` + xs.map(j => rowHtml({k: 'row', id: j.id, icon: '', a: `${j.company} · ${j.title}`,
+      b: [(ST[liveStatus(j)] || [liveStatus(j)])[0], j.source, (j.notes || '').split('; ').slice(-1)[0]].filter(Boolean).join(' · ').slice(0, 160), sc: j.score || '–'})).join('') + '</div>';
+  }
+  return h + `<p class="why" style="margin-top:12px">Tap any job to see everything about it. Found, skipped or unchecked ones have a "Prepare it" button: the next morning run prepares it for you to approve.</p>`;
 }
 
 /* ---------- what goes in each list ---------- */
@@ -777,7 +813,7 @@ function renderRuns() {
   for (const r of xs) {
     const day = r.t.slice(0, 10);
     if (day !== last) { h += `<div class="day">${esc(rel(day) === fday(day) ? fday(day) : rel(day) + ' · ' + fday(day))}</div>`; last = day; }
-    h += `<div class="run">${tipIc(r.kind === 'night' ? 'moon' : 'sun', r.kind === 'night' ? 'Night run (your laptop, Dia browser)' : 'Morning run (cloud)', 'tl')}<span class="tm">${esc(ftime(r.t))}</span><span class="rt" title="${esc(r.text)}">${r.part ? `<b>${esc(r.part)}</b> · ` : ''}${esc(r.text)}</span></div>`;
+    h += `<div class="run" role="button" tabindex="0" data-open="run" data-oid="${esc(r.h)}">${tipIc(r.kind === 'night' ? 'moon' : 'sun', r.kind === 'night' ? 'Night run (your laptop, Dia browser)' : 'Morning run (cloud)', 'tl')}<span class="tm">${esc(ftime(r.t))}</span><span class="rt" title="${esc(r.text)}">${r.part ? `<b>${esc(r.part)}</b> · ` : ''}${esc(r.text)}</span></div>`;
   }
   $('runs').innerHTML = (h || `<div class="empty">${I('info')}Runs show up here after the next morning run.</div>`)
     + (D.runs.length > runsShown ? `<button class="more" id="morer">Show older</button>` : '');
@@ -884,6 +920,7 @@ function drawerHtml(k, id) {
   if (k === 'job') { const j = formJobs.find(x => x.id === id); return j && [j.company, jobCard(j)]; }
   if (k === 'mail') { const j = mailJobs.find(x => x.id === id); return j && [j.company, `<div class="ctx">${I('mail')}<span>${j.followup ? 'Follow-up' : 'Applying by email'} for <b>${esc(j.title)}</b> · from a LinkedIn hiring post</span></div>` + emailCard(j)]; }
   if (k === 'group') return [id, groupCard(id)];
+  if (k === 'run') { const r = D.runs.find(x => x.h === id); return r && [`${r.kind === 'night' ? 'Night' : 'Morning'} run · ${fday(r.run)}`, runCard(r)]; }
   if (k === 'appr') { const i = (D.approved || []).findIndex(x => x.id === id); return i >= 0 && [D.approved[i].name.split(' · ')[0], approvedCard(D.approved[i], i)]; }
   if (k === 'ev') { const r = ALL.get(id); if (r) return drawerHtml('row', id); const g = (D.refs || []).find(x => x.id === id || x.id === id + '--followup');
     if (g) return drawerHtml('ref', g.id); const p = D.people.find(x => x.id === id);
