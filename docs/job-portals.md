@@ -1,79 +1,78 @@
-# All job portals (researched 2026-12-17)
+# Job portals (researched and tested 2026-12-17)
 
-Every job site found in a web search, checked against what Abrar wants: **UI/UX / product designer,
-full-time, Hyderabad only (onsite or hybrid)**. `docs/job-sites.md` is the short list he logs in to;
-this page is the full map.
+Abrar wants **UI/UX / product designer, full-time, Hyderabad only (onsite or hybrid)**.
+Each portal's search page was opened without signing in (`scripts/fetch_page.js`) on 2026-12-17.
 
-"Used now" says how the system reaches it today:
-- **morning** = the 7:45 am cloud run searches it
-- **night** = the night run searches it in Dia (odd = odd-date nights only)
-- **alerts** = only via job-alert emails in Gmail (night run Part G)
-- **no** = not used
+Two different things can stop a search:
+- **Sign-in wall**: even a person in a browser must log in to see jobs.
+- **Script block (403/429)**: the site shows jobs to a person in a browser but refuses scripts and the
+  cloud. These still need *no sign-in*, but only the night run (Abrar's Dia browser) can search them.
 
-## A. Big Indian job portals (most Hyderabad jobs)
+"Used now": **morning** = 7:45 am cloud run · **night** = night run in Dia (odd = odd-date nights) ·
+**alerts** = only via job-alert emails in Gmail · **no** = not used yet.
 
-| Site | What it is | Login to apply | Used now | Fit |
-|---|---|---|---|---|
-| [LinkedIn Jobs](https://www.linkedin.com/jobs) | Largest source; Easy Apply + company links | yes | morning (public search) | high |
-| [Naukri](https://www.naukri.com) | Biggest Indian portal | yes | night (every night) | high |
-| [Indeed India](https://in.indeed.com) | Big aggregator, many direct-company posts | yes | night (every night) | high |
-| [foundit (ex-Monster)](https://www.foundit.in) | Many mid-size Hyderabad companies | yes | night (odd) | high |
-| [Shine](https://www.shine.com) | HT Media portal, broad Indian coverage | yes | morning + night (odd) | medium |
-| [Glassdoor India](https://www.glassdoor.co.in) | Postings + salary data | yes | alerts | medium |
-| [TimesJobs](https://www.timesjobs.com) | Times Group portal, IT-heavy | yes | no | low-medium |
-| [Google Jobs](https://www.google.com/search?q=ux+designer+jobs+hyderabad&ibp=htl;jobs) | Search engine over all portals | no | no (morning web search finds some) | medium |
-| [Apna](https://apna.co) | Mostly local / entry-level / blue-collar | yes | no | low |
-| [WorkIndia](https://www.workindia.in) | Blue-collar and entry-level | yes | no | skip |
+## 1. Need sign-in to search and find jobs
 
-## B. Tech and startup portals
+| Site | What happens without sign-in | Used now |
+|---|---|---|
+| [Instahyre](https://www.instahyre.com) | Search page shows only Login / Signup, no jobs. Jobs are matched to your profile after login. | night (every night) |
+| [Glassdoor India](https://www.glassdoor.co.in) | Shows a few jobs, then a sign-in wall; also blocks scripts (403). | alerts |
+| [Wellfound](https://wellfound.com/role/l/ui-ux-designer/hyderabad) | Partly open: a short public list (9 Hyderabad UI/UX results), full search and filters need login. | night (odd) |
 
-| Site | What it is | Login to apply | Used now | Fit |
-|---|---|---|---|---|
-| [Instahyre](https://www.instahyre.com) | Curated product companies; recruiters reach out | yes | night (every night) | high |
-| [Wellfound (ex-AngelList)](https://wellfound.com/role/l/ui-ux-designer/india) | Startups, salary shown; ~660 Hyderabad jobs | yes | night (odd) | high |
-| [Cutshort](https://cutshort.io/jobs/user-experience-ux-design-jobs) | Startups, skill matching | yes | night (odd) | high |
-| [Hirist.tech](https://www.hirist.tech) | Tech roles incl. design (Naukri group) | yes | alerts | medium |
-| [iimjobs](https://www.iimjobs.com) | Mid/senior roles (Naukri group) | yes | alerts | low (management) |
-| [Weekday](https://www.weekday.works) | Curated startup roles, India | yes | no | medium |
-| [Peerlist Jobs](https://peerlist.io/jobs/role/product-designer/India) | Product/design roles (Razorpay, PayU...) | yes | no | medium-high |
-| [Built In Hyderabad](https://builtin.com/jobs/as/india/hyderabad) | Tech companies hiring in Hyderabad | mostly no (links to company ATS) | morning (via web search) | high |
-| [Hasjob](https://hasjob.co) | HasGeek's tech-startup board | no (email/link) | no | low-medium |
-| [Work at a Startup (YC)](https://www.workatastartup.com) | Only Y Combinator companies; few in Hyderabad | yes | no | low |
-| [Unstop](https://unstop.com/jobs) | Mostly freshers/competitions | yes | no | low |
-| [Internshala Jobs](https://internshala.com/jobs) | Mostly freshers | yes | no | low |
-| [Freshersworld](https://www.freshersworld.com) | Freshers only | yes | no | skip |
+## 2. No sign-in needed to search and find jobs
 
-## C. Design-only job boards
+Sign-in is still needed to **apply** on most of these, but anyone can search.
 
-| Site | What it is | Login to apply | Used now | Fit |
-|---|---|---|---|---|
-| [Dribbble Jobs](https://dribbble.com/jobs) | Design jobs, filters for UX/product | sometimes | no | medium (few India onsite) |
-| [Behance Jobs](https://www.behance.net/joblist) | Portfolio-first design roles | yes (Adobe) | no | medium |
-| [NextLeap Jobs](https://nextleap.app/jobs) | Product design roles in India | yes | no | medium |
-| [Uxcel Jobs](https://app.uxcel.com/jobs) | UX/product only, mostly global/remote | yes | no | low |
-| [IxDF Jobs](https://ixdf.org/jobs) | UX jobs, some India | no | no | low |
-| [Coroflot](https://www.coroflot.com/design-jobs) | Design jobs by level, mostly US | yes | no | low |
-| [UX Jobs Board](https://www.uxjobsboard.com) | UX/product/visual, mostly global | no | no | low |
-| [Authentic Jobs](https://authenticjobs.com) | Design/dev, mostly US/remote | no | no | low |
+### 2a. Open to scripts too (the morning cloud run can search them)
 
-## D. Remote / global boards (not for Abrar: remote roles are skipped)
+| Site | Test result | Used now |
+|---|---|---|
+| [Shine](https://www.shine.com/job-search/ux-designer-jobs-in-hyderabad) | 200, full list (638 UX jobs, Hyderabad) | morning + night (odd) |
+| [Cutshort](https://cutshort.io/jobs/user-experience-ux-design-jobs-in-hyderabad) | 200, full list with designer roles | night (odd) |
+| [TimesJobs](https://www.timesjobs.com/candidate/job-search.html?searchType=personalizedSearch&from=submit&txtKeywords=ux+designer&txtLocation=Hyderabad) | 200, full list (Google Hyderabad UX role on page 1) | no |
+| [Peerlist Jobs](https://peerlist.io/jobs/role/product-designer/India) | 200, full list of product designer roles | no |
+| [Built In](https://builtin.com/jobs/as/india/hyderabad/design-ux) | 200, Hyderabad design/UX list (links to company sites) | morning (via web search) |
+| [Weekday](https://www.weekday.works/jobs) | 200, list shows; apply needs login | no |
+| [Hirist.tech](https://www.hirist.tech/k/ux-designer-jobs) | 200, but jobs load by JavaScript; open in a browser | alerts |
+| [Dribbble Jobs](https://dribbble.com/jobs) | 200, list loads by JavaScript; open in a browser | no |
+| [Google Jobs](https://www.google.com/search?q=ux+designer+jobs+hyderabad&ibp=htl;jobs) | No sign-in; one search covers many portals and company sites | no (morning web search finds some) |
 
-We Work Remotely, Remote OK, Remotive, Himalayas, Arc, Underdog.io, Toptal, Braintrust, Upwork, Uplers
-(Uplers/Toptal/Braintrust/Upwork are talent marketplaces for contract work, not job boards).
+### 2b. Block scripts, but no sign-in in a browser (night run only)
 
-## E. Company hiring systems (no portal account)
+| Site | Test result | Used now |
+|---|---|---|
+| [LinkedIn Jobs](https://www.linkedin.com/jobs/search?keywords=UX%20Designer&location=Hyderabad) | 429 from a plain script; the public search works with `scripts/search_linkedin.py` | morning |
+| [Naukri](https://www.naukri.com/ux-designer-jobs-in-hyderabad) | 403 (blocks scripts) | night (every night) |
+| [Indeed India](https://in.indeed.com/jobs?q=ux+designer&l=Hyderabad) | 403 (blocks scripts) | night (every night) |
+| [foundit](https://www.foundit.in/srp/results?query=ux+designer&locations=Hyderabad) | 403 (blocks scripts) | night (odd) |
+
+## Removed: not suitable or low fit
+
+| Site | Why removed |
+|---|---|
+| Apna | Built for local, entry-level, retail, delivery and support jobs; almost no mid-level design roles. |
+| WorkIndia | Blue-collar and entry-level jobs only. |
+| Freshersworld | Freshers only; Abrar has 3 years. |
+| Internshala Jobs | Mostly internships and fresher jobs. |
+| Unstop | Mostly competitions, hackathons and fresher hiring. |
+| iimjobs | Mid/senior management (MBA) roles; the UX search returned "No Job Found". |
+| NextLeap | Mainly a paid fellowship/course site; the jobs page is thin and needs login. |
+| Hasjob | Barely active: the front page showed no designer jobs. |
+| Behance Jobs | Mostly freelance and global gigs, few full-time Hyderabad roles; blocks scripts (403). |
+| Work at a Startup (YC) | Only Y Combinator companies, nearly all in the US; very few Hyderabad roles. |
+| Uxcel, IxDF, Coroflot, UX Jobs Board, Authentic Jobs | Global boards, mostly US or remote roles; almost nothing onsite in Hyderabad. |
+| We Work Remotely, Remote OK, Remotive, Himalayas, Arc, Underdog.io | Remote-only boards; Abrar skips remote roles (Hyderabad onsite/hybrid only). |
+| Upwork, Toptal, Braintrust, Uplers | Freelance/contract talent marketplaces, not full-time job boards. |
+
+## Not portals: company hiring systems
 
 Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Teamtailor, Keka, Darwinbox, Zoho Recruit (apply
-directly, usually no login), Workday (one account per company). Big companies: see `data/big_companies.yaml`.
+directly, usually no login) and Workday (one account per company). Big companies: `data/big_companies.yaml`.
 
-## Worth adding next (not used yet, fit medium or better)
+## Not used yet, worth adding
 
-1. **Peerlist**: product/design roles at Indian product companies.
-2. **Weekday**: curated startup roles.
-3. **NextLeap Jobs**: product design roles in India.
-4. **TimesJobs**: one more big portal, IT-heavy.
-5. **Google Jobs**: one search covers many portals and company sites at once.
-6. **Dribbble / Behance Jobs**: design-only, few Hyderabad onsite roles but worth a weekly look.
+All four are in group 2a, so the morning cloud run can search them with no browser and no sign-in:
+**Peerlist, Weekday, TimesJobs, Google Jobs**. Dribbble and Hirist need a real browser (night run).
 
-Sources: Internshala, Keka, Weekday, Apna, CareerFoundry, Uxcel and ADPList roundups of Indian
-and design job boards (searched 2026-12-17).
+Sources: Internshala, Keka, Weekday, Apna, CareerFoundry, Uxcel and ADPList roundups of Indian and
+design job boards (searched 2026-12-17), then each site opened on 2026-12-17.
