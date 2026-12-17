@@ -33,3 +33,5 @@
 ## Application log
 - 2026-12-15: prepared (expected CTC 8 LPA: mid-size design studio (~100 people))
 - 2026-12-15: dry run OK (form_filled.png): everything filled except the image captcha and 2 questions for you: pre-existing medical conditions (Yes / No / Do not wish to disclose) and your percentages/CGPA from 10th to B.Tech. Browser job.
+
+- 2026-12-17: Approve collected (tapped 2026-12-15). Browser/email job: the night run fills or schedules it.

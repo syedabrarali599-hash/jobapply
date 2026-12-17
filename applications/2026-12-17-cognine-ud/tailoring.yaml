@@ -1,0 +1,37 @@
+headline: UX Designer
+summary: UX Designer with 3 years of client work at Enspirit, from user research and user flows to prototypes, visual design
+  and developer handoff. Designed web apps, mobile-first consumer flows for Nike and data-heavy dashboards for BMI, and built
+  Baseline, a design system that AI agents use to create screens in a team's own style.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- baseline
+- bmi
+- encore
+project_bullet_order:
+  nike:
+  - 0
+  - 1
+  - 2
+  baseline:
+  - 0
+  - 1
+  bmi:
+  - 0
+  - 2
+  encore:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - UX Research
+  - Usability Testing
+  - Prototyping
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Accessibility (WCAG)

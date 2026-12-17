@@ -28,3 +28,5 @@
 
 ## Application log
 - 2026-12-15: prepared (expected CTC 9 LPA: MNC)
+
+- 2026-12-17: Approve collected (tapped 2026-12-15). Browser/email job: the night run fills or schedules it.
