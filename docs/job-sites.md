@@ -32,7 +32,7 @@ notice period and expected CTC everywhere. Recruiters search these profiles too.
 |---|---|
 | [Glassdoor India](https://www.glassdoor.co.in) | Postings + salary data for negotiation |
 | [Internshala](https://internshala.com/jobs) | Mostly fresher roles; low priority at 3 yrs, but has some full-time jobs |
-| [Shine](https://www.shine.com) | Extra coverage of Indian companies |
+| [Shine](https://www.shine.com) | Extra coverage of Indian companies (night run searches it on odd nights; log in once in Dia) |
 | [Weekday](https://www.weekday.works) | Curated startup roles |
 
 ## No login needed (company hiring systems)

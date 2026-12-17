@@ -188,7 +188,7 @@ message and in the final reply.
    Hyderabad only), plus web search for the target titles + Hyderabad on
    company career pages / Greenhouse / Lever / Ashby / Workable. Skip postings older than 45 days.
    Also take every `unverified` row with source `night:<site>`: the 12:30 am night run found it on
-   Naukri, Indeed, foundit, Instahyre, Wellfound or Cutshort in Abrar's browser. Verify, score and
+   Naukri, Indeed, foundit, Instahyre, Wellfound, Cutshort or Shine in Abrar's browser. Verify, score and
    prepare those like any other job (open the posting; if the cloud can't open it, score it from
    the notes and mark it a browser job in `why`).
    Also take every `unverified` row with source `gmail:<site>` (job-alert emails the night run read in
@@ -244,7 +244,7 @@ Two kinds of approved job:
   with "Continue with Google" (his Gmail, no password; Abrar allowed this 2026-12-14); password- or code-only sign-ups go
   to him as an alert.
   **Night run** (local Mac task `night-login-applications`: fires every 30 min 8 pm-7 am IST and works in pieces via `scripts/night_gate.sh`: a checklist of parts (core every night; other portals and profiles on odd night-dates, LinkedIn posts and referral people on even ones, ~1 h a night), so a lid closed midway is resumed by the next fire after the laptop wakes; a run heartbeat stops two runs overlapping; the night only counts as done when every part is done or blocked; once done, the task sets itself to a one-time 8 pm wake-up so it stops firing for the rest of the night, and the 8 pm run puts the half-hourly schedule back; anything that needs Abrar (captcha, sign-in, stuck job, extension down) goes to his phone with `scripts/notify.sh`, since PushNotification can't reach his phone from a scheduled run): searches Naukri, Indeed,
-  foundit, Instahyre, Wellfound and Cutshort in Dia and adds new jobs as `unverified`
+  foundit, Instahyre, Wellfound, Cutshort and Shine (shine.com, search only) in Dia and adds new jobs as `unverified`
   (source `night:<site>`) for the morning run to score. It also refreshes his profile on those six
   portals (never LinkedIn) with one tiny truthful edit, after checking Enspirit/Enterpi are still
   blocked or the profile is hidden (`profile/portal_profile.md` has the text and privacy state). It also searches
