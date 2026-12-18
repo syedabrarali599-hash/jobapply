@@ -12,7 +12,7 @@ LinkedIn, Naukri and the other job sites.
 
 **1. Setup (first time):** Clone https://github.com/syedabrarali599-hash/jobapply into this
 folder, or `git pull` if it's already here. Then run `npm install`. If git or GitHub access isn't
-set up, guide me in plain steps; I'm a designer, not a developer. Then read `CLAUDE.md` in full.
+set up, guide me in plain steps; I'm a designer, not a developer. Then read `CLAUDE.md` in full, and the runbook in `docs/runbook/` it points to for the task.
 It's the runbook: files, statuses, scoring, tailoring rules, applying rules.
 
 **2. How the system works:**

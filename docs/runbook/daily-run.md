@@ -1,0 +1,173 @@
+# Daily run and submitting (morning run)
+
+Part of the jobapply runbook. CLAUDE.md (always loaded) holds the core rules: files, status values,
+tailoring, matching projects, applying rules. Everything there still applies here.
+
+## Daily run
+
+1. **Find.** Run `scripts/search_linkedin.py search`, then search every source in `docs/job-sites.md` plus web search for each title in
+   `profile.yaml > target_roles` + "Hyderabad". Prefer the company's own posting
+   (career page or Greenhouse/Lever/Ashby/Workable/Keka) over aggregator copies.
+   Dedupe against `data/jobs.csv` by company + title. Don't call sites' private/internal
+   APIs (e.g. Naukri's) from here; search those in Abrar's logged-in browser instead.
+2. **Verify.** Open each posting. Record location, work mode, years, salary, date.
+   Mark `closed` if it's gone, `skipped` if it fails a hard filter:
+   not in Hyderabad (onsite/hybrid; remote roles are skipped: Abrar wants Hyderabad only) · not full-time · Lead/Principal/Staff/Manager · minimum years
+   asked above 7 (e.g. "8+ yrs"; "5-8 yrs" is fine) · pay clearly below 6 LPA · posted more
+   than 45 days ago · excluded company (Enspirit/Enterpi).
+3. **Score** (0–100, weights in `profile.yaml`):
+   - role_fit 30: title and core work match a target role
+   - skills_and_domain 25: dashboards/data-heavy, enterprise/B2B, admin/internal tools,
+     design systems/tokens, Figma, Framer, AI-assisted design
+   - seniority_fit 15, judged by the posting's MINIMUM years: up to 5 yrs (incl. "5-8 yrs") = 15;
+     6–7 yrs = 11; above 7 skip. Abrar has 3 yrs but works at a 5–6 yr level: never call him
+     "short" on years or cut role/skills points for it. A 5–8 yr role with good fit gets shortlisted.
+   - location_fit 10, pay_fit 10, company_and_freshness 10 (posted < 30 days scores high)
+   Write a one-line reason in notes. ≥ 70 → `shortlisted`. Keep the best 10–15 per day.
+4. **Prepare** each shortlisted job in `applications/<id>/`:
+   - `job.md`: posting URL, apply URL, platform, key requirements (near-verbatim), score
+     breakdown, and *why Abrar fits* (3 bullets mapping requirements to resume evidence).
+   - `meta.yaml`: company, title, location, posted, url, platform, score + breakdown, fit, gaps
+     (the review page is built from this).
+   - `tailoring.yaml` → `python3 scripts/tailor.py applications/<id>/tailoring.yaml` writes
+     `resume.yaml` and `resume.pdf` (must be 1 page). Only headline/summary are free text.
+     `project_order` picks the best-matching 3-4 projects from `projects` + `extra_projects`.
+   - `cover_letter.yaml` → render `cover_letter.pdf`. 3–4 short paragraphs, specific to the
+     company and role, citing the 2 projects that best match the company (see "Matching projects"). No clichés, no flattery, under 300 words.
+   - `answers.yaml`: every form question the posting/platform asks, with the answer, taken
+     from `profile/answers.yaml`. Unknowns marked `ASK`.
+   Set status `prepared`.
+5. **Review page** (artifact slug `eb426da7-3953-4b57-aec9-0b2de8942d31`,
+   https://claude.ai/artifact/W3x3KpgUHqzpJNJ9gNJNZe):
+   - It is a one-screen dashboard (set up 2026-12-13): counts, Needs you, Coming up, What happened, stats,
+     All jobs; cards open in a side panel. `build_review.py` computes everything (no tokens). "What happened"
+     reads run commit messages into `data/run_log.json` (commit it): keep subjects as
+     `Daily run YYYY-MM-DD: ...` / `Night run YYYY-MM-DD Part X: ...`.
+     Tapping a "What happened" run opens its full commit message (the body) plus every job that run found,
+     grouped by status (to review, approved/applied, found under 70, unchecked, skipped with reason, closed),
+     each openable (Abrar asked 2026-12-17). So write each run's commit body as a readable list of what it did
+     and why things were skipped; that body is what he reads.
+   - Upload new PDFs with `upload_asset`; add their `/_blob/` urls to `data/review_assets.json`.
+   - `python3 scripts/build_review.py data/review_assets.json`, then `publish_files` with
+     slug + base_version (`get_artifact` gives the live version), file `out/review/index.html`.
+   - Read decisions with `db_list` collection `decisions`: one doc per job id,
+     `{decision: approved|skipped|prepare, note, at}`. Copy them into `data/jobs.csv`
+     (`approved` / `skipped`; `prepare` = prepare that "also found" job next run).
+     Apply any note before applying. Remove applied/skipped jobs from the page next run
+     (move their folders' status on, keep folders).
+6. **Apply** (only `approved` jobs): see "Submitting approved jobs" below. Record date and
+   confirmation in `job.md`; set status `applied`.
+
+## Daily automated run (scheduled task, fresh session each morning)
+
+Abrar only taps Approve/Skip on the review page. Keep everything else off his plate.
+
+**Never skip a step** (set by Abrar 2026-12-15). Every step below runs every morning: find, prepare, outreach for
+every job (incl. the 30-day backlog), referrals, agencies, studios, publish. A step may be left out only for a
+strong, concrete reason (a hard rule forbids it, a limit is reached, a site blocks the cloud, no public email
+exists); "to save time" or "nothing new" is never one. Write each skipped step and its reason in the commit
+message and in the final reply.
+
+1. Setup: `cd` into the repo, `npm install`.
+2. **Collect decisions**: `db_list` slug `eb426da7-3953-4b57-aec9-0b2de8942d31`, collection `decisions`.
+   Write them into `data/jobs.csv`: `approved` → status `approved`, `applied` → `applied`
+   (log the date in job.md), `skipped` → `skipped`,
+   `prepare` → prepare that job in step 5 (also for a `found`, `unverified` or `skipped` job: Abrar tapped
+   "Prepare it (anyway)" in a run's job list, which overrides the score cut-off and soft filters; still never
+   invent facts, and say in job.md why it was prepared), then DELETE its `prepare` decision doc (`db_write` op delete)
+   so the page shows it as a fresh card to approve (a leftover `prepare` doc hides it as already decided).
+   Apply any `note` to that job's files.
+3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3` (searches
+   Hyderabad only), plus web search for the target titles + Hyderabad on
+   company career pages / Greenhouse / Lever / Ashby / Workable. Skip postings older than 45 days.
+   Also search these no-login portals with `node scripts/fetch_page.js "<url>"` (first page each; tested
+   2026-12-17, see `docs/job-portals.md`). Keep only Hyderabad onsite/hybrid design cards posted in the
+   last 7 days; `source` = the site name in lower case; url = the job's own page on that site (open it to
+   verify, then prefer the company's own posting if the card links one):
+   - Shine: `https://www.shine.com/job-search/<kw>-jobs-in-hyderabad` for ux-designer, ui-ux-designer, product-designer
+   - Cutshort: `https://cutshort.io/jobs/user-experience-ux-design-jobs-in-hyderabad` and `.../ui-ux-designer-jobs-in-hyderabad`
+   - Peerlist: `https://peerlist.io/jobs?location=Hyderabad` (design titles only)
+   - Weekday: `https://www.weekday.works/jobs/<kw>-jobs-in-hyderabad` for product-designer, ux-designer, ui-ux-designer
+   - TimesJobs: `https://www.timesjobs.com/candidate/job-search.html?searchType=personalizedSearch&from=submit&txtKeywords=<kw>&txtLocation=Hyderabad` for ux+designer, product+designer
+   - Built In: `https://builtin.com/jobs/as/india/hyderabad/design-ux`
+   Google Jobs blocks scripts with a robot check: never try to get around it; the web search above covers it.
+   A site that returns 403/429 or a sign-in page from the cloud is skipped that morning with the reason in
+   the commit message (never retried in a loop). Naukri, Indeed, foundit, Instahyre and Wellfound stay with
+   the night run (they block scripts or need a login).
+   Also take every `unverified` row with source `night:<site>`: the 12:30 am night run found it on
+   Naukri, Indeed, foundit, Instahyre, Wellfound, Shine, Hirist or Dribbble in Abrar's browser. Verify, score and
+   prepare those like any other job (open the posting; if the cloud can't open it, score it from
+   the notes and mark it a browser job in `why`).
+   Also take every `unverified` row with source `gmail:<site>` (job-alert emails the night run read in
+   Gmail, Part G): verify, score and prepare them like `night:<site>` rows.
+   Also take every `unverified` row with source `post:linkedin` and prepare it as an email job
+   (see "Hiring-post emails"); score it from the notes (the cloud can't open LinkedIn posts).
+   Skip anything already in `data/jobs.csv` (same company + similar title).
+4. **Submit** approved auto jobs (see "Submitting approved jobs"). Weekend hold: on Saturday and Sunday
+   (IST) submit nothing; keep them `approved` and say "M approved, will be submitted Monday morning".
+   Monday's run submits them so they land before recruiters start the week.
+5. **Verify, score, prepare** as in "Daily run" above (plus a `submit_plan.json` for no-login forms): only live postings, score ≥ 70, at most 15
+   new per day, every one with `meta.yaml` (incl. a `why` line under ~80 chars), tailored
+   resume, cover letter, answers. One page per resume. Never invent facts.
+   Big-company track: also check every company in `data/big_companies.yaml` on its own careers site
+   (`scripts/fetch_page.js`, or web search "<company> careers UX designer Hyderabad" when the url is
+   empty; save a working url back into the file). Any UX/UI/product/experience design role in Hyderabad
+   that passes the hard filters is shortlisted from score 60 instead of 70 (the 15-a-day cap still
+   applies; mark `why` "big co"). Most need an account (Workday etc.): they are browser jobs.
+   Then "Outreach for every job" (people for newly approved jobs), the "Referrals" step, the "Recruitment agencies" step (targets, up to 3 agency emails,
+   `docs/agencies.md`, new `data/inbox.csv` messages) and the "Design studios" step below.
+6. **Publish**: upload new PDFs with `upload_asset`, add urls to `data/review_assets.json`,
+   `python3 scripts/build_review.py data/review_assets.json`, `get_artifact` for the live
+   version, `publish_files` `out/review/index.html`. The page shows only `prepared` jobs.
+7. **Commit and push** to `main`: `Daily run YYYY-MM-DD: X found, Y to approve`.
+8. **Final reply = the notification Abrar reads on his phone.** At most 4 short lines:
+   "N new applications to approve: https://claude.ai/artifact/W3x3KpgUHqzpJNJ9gNJNZe",
+   then the top 1-3 as "Company - Role (score)", then "M approved, waiting to be submitted"
+   if any, "N recruiter messages on Naukri" when data/inbox.csv got new ones, and "Emails paused until <date>" while
+   data/email_pause.txt is active. If nothing new:
+   "No new strong matches today." Nothing else.
+
+### Submitting approved jobs
+
+Two kinds of approved job:
+
+- **Auto** (no-login company forms: Greenhouse, Lever, Ashby, Workable, SmartRecruiters,
+  Teamtailor, Keka, plain career-site forms). When preparing, run `form_fields.js` on the apply
+  page and write `applications/<id>/submit_plan.json` (see the header of `submit_form.js`).
+  Answer every field from `answers.yaml`; a question it doesn't cover gets `"fill": "ASK"` and a
+  short `"q"`; the review page then shows an answer box, and the answer arrives as that job's
+  `note`. Never invent an answer. Run a dry run and check `form_filled.png`.
+  In each daily run, after collecting decisions, for each `approved` job with a plan and no ASK
+  left (put the note into the ASK field first): `node scripts/submit_form.js <plan> --submit`,
+  a few minutes apart. Exit 0 = confirmed: status `applied`, write the date and
+  `submit_result.txt` summary into job.md, and `db_write` decision `applied` for it.
+  Exit 1 (captcha, missing field) or 2 (no confirmation): leave it `approved`, note "submit unconfirmed
+  <date>" in job.md, mention it in the final reply, never retry blindly (a second submit can duplicate the
+  application). Only a confirmation email from the company (the night run checks Gmail) turns it `applied`.
+- **Browser** (needs an account: LinkedIn Easy Apply, Naukri, Workday, amazon.jobs...). These
+  can't be submitted from the cloud. The review page offers Save resume / Save cover letter,
+  Copy steps (a prompt for Claude in Chrome that stops before Submit) and a Submitted button
+  (writes decision `applied`). Never ask for or store Abrar's passwords. An account a job needs may be created
+  with "Continue with Google" (his Gmail, no password; Abrar allowed this 2026-12-14); password- or code-only sign-ups go
+  to him as an alert.
+  **Night run** (local Mac task `night-login-applications`: fires every 30 min 8 pm-7 am IST and works in pieces via `scripts/night_gate.sh`: a checklist of parts (core every night; other portals and profiles on odd night-dates, LinkedIn posts and referral people on even ones, ~1 h a night), so a lid closed midway is resumed by the next fire after the laptop wakes; a run heartbeat stops two runs overlapping; the night only counts as done when every part is done or blocked; once done, the task sets itself to a one-time 8 pm wake-up so it stops firing for the rest of the night, and the 8 pm run puts the half-hourly schedule back; anything that needs Abrar (captcha, sign-in, stuck job, extension down) goes to his phone with `scripts/notify.sh`, since PushNotification can't reach his phone from a scheduled run): searches Naukri, Indeed,
+  foundit, Instahyre, Wellfound, Shine, Hirist and Dribbble Jobs (the last three search only) in Dia and adds new jobs as `unverified`
+  (source `night:<site>`) for the morning run to score. It also refreshes his profile on those six
+  portals (never LinkedIn) with one tiny truthful edit, after checking Enspirit/Enterpi are still
+  blocked or the profile is hidden (`profile/portal_profile.md` has the text and privacy state). It also searches
+  LinkedIn posts for hiring managers asking for portfolios by email (source `post:linkedin`, see
+  "Hiring-post emails"), schedules approved emails and follow-ups from his Gmail, works at a slow
+  human pace (`scripts/pause.sh`; ~1.5-2 h a night, Naukri: last 7 days, up to 12 searches x 3 pages, at most 60 Naukri page loads, full stop for the night at any captcha or warning; one-click "I'm interested" on up to 6 well-fitting Hyderabad design jobs a night, never a form), and fills
+  approved browser jobs (weekend hold: not on the Saturday night run; the Sunday night run fills them) in Abrar's **Dia** browser (the Claude extension runs there; tools are
+  named `mcp__claude-in-chrome__*`). **It never clicks the final Submit** (set by Abrar 2026-12-14: Claude's
+  safety check blocks that click in the unattended run): it fills every step, writes `applications/<id>/filled.yaml`
+  (shown as "What I entered"), leaves the tab open in Dia and sends one phone alert listing the forms; Abrar presses
+  Submit himself. A daily 4 pm local task (`submit-check-4pm`, read only) checks those tabs, the sites' "Applied"
+  markers and Gmail, marks the submitted ones `applied` and republishes the review page, so he needn't tap Submitted
+  (he still can). The job stays `approved` until then; a Submitted decision or
+  the company's confirmation email makes it `applied` (rename filled.yaml to submitted.yaml). Stop only for sign-in, OTP,
+  assessment, fees or a question `answers.yaml` doesn't cover (a captcha is fine: he solves it at Submit). Everything else (decisions, no-login submits, search, prepare, publish) stays in
+  the 7:45 am cloud run.
+
+Prefer auto jobs: when two jobs score close, keep the auto one, and say in `why` when a job
+needs his browser. Final reply adds "K submitted for you" when the run submitted any.

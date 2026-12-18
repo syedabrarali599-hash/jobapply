@@ -1,7 +1,7 @@
 # Finding Hyderabad design studios (Abrar asked 2026-12-12, sources added 2026-12-13)
 
-Use this when building the `ref-studio-*` targets (see "Design studios" in CLAUDE.md). Everything in
-CLAUDE.md still applies (filters, research, emails, limits). This page only says WHERE to find studios.
+Use this when building the `ref-studio-*` targets (see "Design studios" in docs/runbook/outreach.md). Everything in
+CLAUDE.md and docs/runbook/outreach.md still apply (filters, research, emails, limits). This page only says WHERE to find studios.
 Goal: as many good Hyderabad studios as possible, each with its **own website**, so the 3-a-day studio
 emails never run dry.
 
@@ -69,7 +69,7 @@ The night run's Part E (even nights) also searches LinkedIn Companies for Hydera
 adds new ones as `target` rows with "unverified" in the notes. The morning run checks them like any
 other target (site, size, Hyderabad office) and drops the ones that fail.
 
-## Filter (same as CLAUDE.md)
+## Filter (same as docs/runbook/outreach.md)
 
 Keep: office in Hyderabad, roughly 15-20+ people (Clutch 10-49 or bigger, then LinkedIn/team page),
 design is a main service (roughly 25%+ UX/UI, product or branding design), real client case studies on
