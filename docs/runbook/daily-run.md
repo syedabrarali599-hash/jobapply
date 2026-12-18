@@ -161,10 +161,10 @@ Two kinds of approved job:
   approved browser jobs (weekend hold: not on the Saturday night run; the Sunday night run fills them) in Abrar's **Dia** browser (the Claude extension runs there; tools are
   named `mcp__claude-in-chrome__*`). **It never clicks the final Submit** (set by Abrar 2026-12-14: Claude's
   safety check blocks that click in the unattended run): it fills every step, writes `applications/<id>/filled.yaml`
-  (shown as "What I entered"), leaves the tab open in Dia and sends one phone alert listing the forms; Abrar presses
-  Submit himself. A daily 4 pm local task (`submit-check-4pm`, read only) checks those tabs, the sites' "Applied"
-  markers and Gmail, marks the submitted ones `applied` and republishes the review page, so he needn't tap Submitted
-  (he still can). The job stays `approved` until then; a Submitted decision or
+  (shown as "What I entered"), leaves the tab open in Dia and sends one phone alert listing the forms right after filling them; Abrar
+  presses Submit himself, usually within minutes. The night run's last part (H-submit-check, read only; it replaced the
+  4 pm task on 2026-12-18) checks those tabs, the sites' "Applied" markers and Gmail, and marks the submitted ones
+  `applied`, so he needn't tap Submitted (he still can). The job stays `approved` until then; a Submitted decision or
   the company's confirmation email makes it `applied` (rename filled.yaml to submitted.yaml). Stop only for sign-in, OTP,
   assessment, fees or a question `answers.yaml` doesn't cover (a captcha is fine: he solves it at Submit). Everything else (decisions, no-login submits, search, prepare, publish) stays in
   the 7:45 am cloud run.

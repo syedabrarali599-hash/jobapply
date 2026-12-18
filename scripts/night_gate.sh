@@ -25,9 +25,9 @@ MIN_PAUSE_MIN=20
 CORE="A-jobs A-emails B-naukri B-indeed B-instahyre C-naukri F-agencies G-gmail-alerts"
 EXTRA_ODD="B-foundit B-wellfound B-shine C-indeed C-foundit C-instahyre C-wellfound C-cutshort"
 EXTRA_EVEN="B-hirist B-dribbble D-linkedin-posts E-referral-people"
-ALL="$CORE $EXTRA_ODD $EXTRA_EVEN"
+ALL="$CORE $EXTRA_ODD $EXTRA_EVEN H-submit-check"
 DAY=$((10#${KEY:8:2}))
-if [ $((DAY % 2)) -eq 1 ]; then PARTS="$CORE $EXTRA_ODD"; else PARTS="$CORE $EXTRA_EVEN"; fi
+if [ $((DAY % 2)) -eq 1 ]; then PARTS="$CORE $EXTRA_ODD H-submit-check"; else PARTS="$CORE $EXTRA_EVEN H-submit-check"; fi
 open_parts() { for p in $PARTS; do grep -q "^$p " "$PROG" 2>/dev/null || printf '%s ' "$p"; done; }
 # Printed with "Still to do" while A-jobs is open, so a run started before the 2026-12-14 change also sees the rule.
 ajobs_rule() { case " $(open_parts) " in *" A-jobs "*) echo "A-jobs rule (Abrar, 2026-12-14): FILL ONLY, never click the final Submit. Follow SKILL.md steps 4-8 and 25-26 (already in your prompt; do not re-read the file): up to 10 oldest approved login jobs, write filled.yaml, leave each tab open in Dia, one phone alert listing the forms at the end.";; esac; }
