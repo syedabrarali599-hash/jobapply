@@ -1,0 +1,27 @@
+headline: UI/UX Designer
+summary: UI/UX Designer with 3 years at Enspirit designing web and mobile products for enterprise and consumer clients. Took
+  Nike, BMI and a corporate travel platform from user flows and wireframes to high-fidelity Figma screens, prototypes and
+  clean developer handoff, backed by reusable components and design systems.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- bmi
+- encore
+- website
+project_bullet_order:
+  nike:
+  - 0
+  - 1
+  - 2
+  bmi:
+  - 0
+  - 2
+  encore:
+  - 0
+  - 1
+  website:
+  - 0

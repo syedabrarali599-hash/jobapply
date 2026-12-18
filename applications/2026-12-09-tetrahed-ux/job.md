@@ -25,3 +25,6 @@
 ## Application log
 - 2026-12-13: prepared (you tapped Prepare on the review page)
 - 2026-12-14: applied via LinkedIn Easy Apply (interactive session, Abrar asked). Proof: LinkedIn shows 'Application submitted'. Answers in submitted.yaml.
+
+## Outreach
+- Teja Valluru, Talent Acquisition · LinkedIn · prepared 2026-12-18; Ananya Thirumala, HR · backup (found)

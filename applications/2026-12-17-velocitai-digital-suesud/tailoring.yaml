@@ -1,0 +1,26 @@
+headline: UX Designer
+summary: UX Designer with 3 years at Enspirit designing mobile and web app flows end to end. Redesigned Nike's athlete flow
+  as a mobile-first, step-by-step experience (6+ min to about 2 min), designed the BookMyCA site and brand for a finance services
+  client, and built design systems with tokens and reusable Figma components.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- bookmyca
+- bmi
+- encore
+project_bullet_order:
+  nike:
+  - 0
+  - 1
+  - 2
+  bookmyca:
+  - 0
+  bmi:
+  - 0
+  - 1
+  encore:
+  - 0

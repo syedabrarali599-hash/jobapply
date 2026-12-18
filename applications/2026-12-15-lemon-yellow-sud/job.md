@@ -38,3 +38,6 @@
 - 2026-12-16: approved by Abrar. Test fill in Chromium closed without submitting (he wants Dia only). Job page opened in Dia; form not filled or submitted yet.
 - 2026-12-16: Keka form submitted by Abrar (he said so in chat). Proof not seen yet, so status stays approved until it is. Do not apply again.
 - 2026-12-17: applied, proof: Lemon Yellow email "Application for Sr UX Designer (LY - CR11) received" 2026-12-16 (Abrar submitted it himself)
+
+## Outreach
+- Amit Bhambere, co-founder & head of design · LinkedIn (profile to search) · prepared 2026-12-18
