@@ -57,6 +57,16 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
 `post:linkedin` (a LinkedIn post asking designers to email a portfolio; url = the post, notes start
 `email: <address> · poster: <name, title> · posted <date> · ...`). See "Hiring-post emails".
 
+## Token budget (Abrar is on a small plan; set 2026-12-18)
+
+Everything that enters a session is re-sent on every later step, so keep sessions lean, but never skip work for it.
+- Never read `data/jobs.csv` or `data/referrals.csv` whole: use `python3 scripts/csvq.py jobs|refs find|status|id|counts ...`
+  and `python3 scripts/csvq.py email <address>` (never-twice check). Change rows with a short Python csv snippet.
+- Web pages: `scripts/fetch_page.js <url> 6000` first (default 12000); browser tools: get_page_text with max_chars,
+  `find` / read_page filter "interactive" to locate controls, screenshots only when text can't answer (scale 0.5).
+- Read each file once, only the part you need (grep / offset+limit for big ones); keep Bash output short (-q, | tail).
+- One task per session: start a fresh session for unrelated work instead of continuing a long one.
+
 ## Runbooks (read the one you need before starting; not loaded automatically)
 
 | Doing this | Read first, in full |
