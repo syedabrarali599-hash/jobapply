@@ -1,4 +1,4 @@
-# Job-portal profile text (Naukri, Indeed, foundit, Instahyre, Wellfound, Cutshort)
+# Job-portal profile text (Naukri, Indeed, foundit, Instahyre, Wellfound, Cutshort, Shine)
 
 Facts only from `profile/resume.yaml`. Not used on LinkedIn.
 Privacy first: block **Enspirit** and **Enterpi** on every site (see memory `hide-from-enspirit`).
@@ -50,6 +50,7 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 | Indeed | No block list | "Employers can't find you" (hidden) |
 | Wellfound | Current company Enspirit: Wellfound never shows it that he's looking | "Open to offers" |
 | Cutshort | No block list | "Open to hearing about interesting roles" (hidden from recruiters) |
+| Shine | Block Recruiters list exists, but Enspirit/Enterpi aren't in Shine's company list (checked 2026-12-18), so they can't be blocked | Visible, "Actively Looking For Jobs" (account made 2026-12-18 via Google + mobile; 87%: summary 240-char cap, 15-skill cap, roles UI/UX + Product + UI Designer, Hyderabad, 4 LPA current, 8 LPA expected, 15 days, portfolio/Dribbble/LinkedIn links, resume + photo) |
 | LinkedIn | Not touched | Not touched |
 
 ## Pending fixes (night run: do once, then delete the line)
