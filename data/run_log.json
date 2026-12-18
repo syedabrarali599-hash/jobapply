@@ -1,5 +1,41 @@
 [
  {
+  "h": "0656fca",
+  "t": "2026-12-18 07:58",
+  "kind": "morning",
+  "run": "2026-12-18",
+  "part": "",
+  "text": "9 found, 2 to approve - Decisions: nothing new on the review page. Approved and waiting: Micron (Workday step done by Abrar, waiting for proof) and Annamraju (Abrar applied himself on Naukri). Neither has a no-login form, so nothing was submitted from the cloud. - Prepared (Naukri browser jobs from the night run): Frontend Arts - UI/UX Designer (74; telecom experience asked, left out), Velocitai Digital - Sr UX Designer (72; fintech app flows; 7-12 yrs, at the limit). - Night-run rows scored: NextRow Digital 55 (marketing creatives, no Figma), Quantum Cyber & AI Institute 64 (training institute, pay likely low), Riana Advisory 62 (consultant post, 6-11 yrs in text), MedPlus 40 (visual/graphic role). Tech Mahindra set applied (Abrar's own Naukri application). Bhanix and STIC Soft: no posting outside Naukri, left for the night run. 4 foundit rows from 12-14 still need the night run (foundit blocks the cloud). - Found: LinkedIn 3-day search 5 results, 1 new (Evoke Senior UX Architect, skipped: 15+ yrs, Director). Shine: Byteridge UX Designer I, Trigent (CBRE) UX/UI Designer, FiniteHR UX Designer added as unverified (Shine job pages error out from the cloud). Web search: ValueLabs B2B Product Designer, AI (unverified: date 12/02 unclear, foundit only). Weekday: Kitab Product Design Consultant (unverified). Cutshort, Peerlist, Built In: nothing new in Hyderabad. - Skipped sources: TimesJobs (page renders empty from the cloud), Weekday ux/ui-ux pages (404; product-designer page worked). - Big-company track (18 companies): no new Hyderabad design roles. Infosys and TCS blocked from the cloud. big_companies.yaml: Oracle, Cognizant, Amazon urls fixed, Salesforce note. - Referrals/outreach: LinkedIn cards for Nuacem AI (Alekhya K, HR), TETRAHED (Teja Valluru, TA) and Lemon Yellow (Amit Bhambere, head of design), all for jobs already applied. Radiant people closed (job rejected). Other applied jobs wait for Part E names: cloud search found no public emails. - Agencies: 1 email card (Hire Glocal). Goalreify left as backup (game UI only). - Studios: no new studio emails: TechnoIdentity is an engineering firm with no design inbox; Ideeo has no site of its own (likely Ae-dee, unreachable). Clutch still blocks the cloud. - Naukri inbox: 3 Tech Mahindra NVites marked seen (already applied by Abrar). - Email pause ends today (2026-12-18); 0 approved emails queued.",
+  "body": ""
+ },
+ {
+  "h": "a49cf87",
+  "t": "2026-12-17 23:13",
+  "kind": "night",
+  "run": "2026-12-17",
+  "part": "",
+  "text": "filled 1 for your Submit (NE Group), applied 1 (Nuacem, confirmed), emails scheduled 0 (pause), found 9 new (naukri 4, instahyre 1, naukri-inbox 1, gmail 3), 0 hiring posts, 5 referral people",
+  "body": "- Part E: Nuacem AI (Alekhya K, HR), Radiant Systems (Sai kumar, Mohammed Imran), TETRAHED (Teja Valluru, Ananya Thirumala); TinyPal skipped (shortlisted, stop on reply)\n- Part F: no new agency emails (only a known Talent Carpet recruiter); CIEL HR / Randstad forms from 12-12 still await Abrar\n- Naukri: job summary added to the Enspirit employment entry at Abrar's request"
+ },
+ {
+  "h": "473f0c6",
+  "t": "2026-12-17 22:54",
+  "kind": "night",
+  "run": "2026-12-17",
+  "part": "Part B",
+  "text": "6 new (naukri 4, instahyre 1, naukri-inbox 1), indeed/hirist/dribbble nothing new",
+  "body": "- Indeed: 3 searches, only duplicates (CredX, Reinvision, Crisil) or off-target\n- Instahyre: NextRow Digital UI/UX Designer (2-4 yrs)\n- Hirist: site returned no results for 3 searches; Dribbble Jobs: no Hyderabad/India jobs\n- Naukri (~20 page loads, no warnings): Quantum Cyber & AI Institute UI/UX, Velocitai Sr UX (7-12 yrs), Frontend Arts UI/UX (5-6 yrs, telecom), Riana Advisory client UX/UI; recommended jobs had no design roles; inbox: 3 Tech Mahindra NVites, already Applied by Abrar (logged in data/inbox.csv); no interest clicks (no one-click fits)"
+ },
+ {
+  "h": "187f2d6",
+  "t": "2026-12-17 22:28",
+  "kind": "night",
+  "run": "2026-12-17",
+  "part": "Part A",
+  "text": "Nuacem applied (Abrar pressed Submit, confirmed by email), NE Group filled for Submit, Annamraju already applied on Naukri",
+  "body": "- 3 new Approves collected (Nuacem, NE Group, Annamraju) and set approved\n- Nuacem AI: company form (via Indeed) filled; Abrar ticked the captcha and submitted; Nuacem confirmation email 22:25\n- NE Group: real posting found (LinkedIn 4442504367 -> negroup.com form), filled, tab left open for Submit\n- Annamraju: Naukri already shows Applied (Abrar's own), no company email yet, stays approved\n- Micron: still waiting on Abrar's Workday step, not touched\n- Emails: paused until 2026-12-18 (bounce); no new bounces or replies"
+ },
+ {
   "h": "dc3532d",
   "t": "2026-12-17 10:03",
   "kind": "morning",
