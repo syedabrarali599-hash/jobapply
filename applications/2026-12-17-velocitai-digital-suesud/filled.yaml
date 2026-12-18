@@ -1,0 +1,37 @@
+filled: 2026-12-19 00:42 IST
+how: night run, Dia (Velocitai careers Easy Apply, reached from Naukri "Apply on company site")
+where: https://www.velocitai.com/careers/ (Senior UX Engineer / Senior UX Designer, Job Code VDPL - 431, Easy Apply)
+exact: true
+answers:
+  - q: First Name
+    a: Syed Abrar
+  - q: Last Name
+    a: Ali
+  - q: Mobile Number
+    a: 9121478439
+  - q: Email
+    a: syedabrarali599@gmail.com
+  - q: City
+    a: Hyderabad
+  - q: Country
+    a: India
+  - q: Job Title
+    a: UI/UX Designer
+  - q: Primary Skills
+    a: Mobile UX/product design, Figma, user flows, wireframes, prototyping, design systems (as tags)
+  - q: Experience
+    a: "3"
+  - q: Current Company
+    a: Enspirit (formerly Enterpi)
+  - q: Notice Period
+    a: 1 Month (options were "15 Days or less" / "1 Month"; your notice is 15-20 days)
+  - q: Current CTC
+    a: "420000"
+  - q: Expected Pay
+    a: "800000 (8 LPA, from this job's answers.yaml)"
+  - q: Resume
+    a: NOT attached - the form sits in a cross-origin frame the night run can't upload into. Attach Syed_Abrar_Ali_Resume.pdf from this job's folder.
+  - q: Captcha
+    a: left for you
+  - q: Accept terms & conditions
+    a: ticked

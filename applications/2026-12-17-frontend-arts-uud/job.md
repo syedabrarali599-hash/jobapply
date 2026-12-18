@@ -28,3 +28,5 @@
 
 ## Application log
 - 2026-12-18: found by the night run on Naukri (2026-12-17), scored and prepared by the morning run (expected CTC 8 LPA: mid-size digital engineering company). Browser job: the night run fills it in Dia after you approve.
+- 2026-12-19: filled in Dia, waiting for Abrar's Submit (tab: UI/UX Designer - Hyderabad - Frontend Arts; press Apply on the Naukri listing)
+- 2026-12-19: applied (Abrar pressed Apply in the tab left open). Proof: Naukri "Apply Confirmation" page, "Applied to UI/UX Designer" (saveApply response 200), seen 00:40.

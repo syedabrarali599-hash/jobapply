@@ -1,0 +1,11 @@
+submitted: 2026-12-19 ~00:35 IST (pressed by Abrar)
+filled: 2026-12-19 00:22 IST
+how: night run, Dia (Naukri)
+where: https://www.naukri.com/job-listings-ui-ux-designer-frontend-arts-hyderabad-5-to-6-years-161226920351
+exact: true
+answers:
+  - q: Naukri one-click Apply (sends your Naukri profile and its resume; the listing shows no form before Apply)
+    a: nothing typed; tab left on the listing with the Apply button not pressed
+  - q: Questions Naukri may ask after Apply (chatbot / recruiter questions)
+    a: not seen yet; answer them from answers.yaml (expected CTC 8 LPA, notice 15-20 days, current 4.2 LPA, 3 years)
+confirmation: Naukri "Apply Confirmation" page - "Applied to UI/UX Designer", seen 2026-12-19 00:40
