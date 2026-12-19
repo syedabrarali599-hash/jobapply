@@ -1,0 +1,39 @@
+headline: UX Designer | SaaS & Enterprise Products
+summary: UX Designer with 3 years at Enspirit, designing enterprise web apps, admin tools, data-heavy dashboards and a corporate
+  travel platform for clients including BMI and Nike. I map complex workflows into clear user flows and information architecture,
+  then accessible (WCAG) Figma screens on a design system, and I built Baseline, an agentic design system that AI agents use
+  to build screens.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- bmi
+- baseline
+- encore
+- nike
+project_bullet_order:
+  bmi:
+  - 2
+  - 0
+  - 1
+  baseline:
+  - 0
+  - 1
+  encore:
+  - 0
+  - 1
+  nike:
+  - 1
+skills_order:
+  Design:
+  - UI/UX Design
+  - Information Architecture
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Usability Testing
+  - UX Research
+  - Dashboard Design
+  - Interaction Design

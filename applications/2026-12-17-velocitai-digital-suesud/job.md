@@ -26,6 +26,10 @@
 ## Files
 - `resume.pdf`, `cover_letter.pdf`, `answers.yaml`
 
+## Outreach
+- Velocitai inbox (hello@velocitai.com, on their careers page) · Recruiter email · prepared 2026-12-19 · send only once this job is applied
+- 2026-12-19: no named HR or design person found (consulting/staffing firm, Gurugram HQ); night run Part E to look on LinkedIn
+
 ## Application log
 - 2026-12-18: found by the night run on Naukri (2026-12-17), scored and prepared by the morning run (expected CTC 8 LPA: small/mid-size company, senior-leaning role (no salary stated)). Browser job: the night run fills it in Dia after you approve.
 - 2026-12-19: Naukri listing is "Apply on company site"; clicking it logged an apply-click on Naukri and opened velocitai.com/careers. Easy Apply form filled there.

@@ -1,0 +1,35 @@
+headline: UX Designer
+summary: UX Designer with 3 years at Enspirit, working on web apps, mobile-first consumer flows and enterprise products for
+  clients including Nike and BMI. I start from user research and requirements, map user flows, and move through wireframes
+  and prototypes to developer-ready Figma screens, with accessibility (WCAG) and reusable components built in.
+experience_bullet_order:
+- 0
+- 3
+- 1
+- 2
+project_order:
+- nike
+- bmi
+- encore
+- website
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  - 2
+  bmi:
+  - 2
+  - 0
+  encore:
+  - 0
+  - 1
+  website:
+  - 0
+skills_order:
+  Design:
+  - UX Research
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Usability Testing
+  - Information Architecture

@@ -24,6 +24,9 @@
 ## Files
 - `resume.pdf`, `cover_letter.pdf`, `answers.yaml`
 
+## Outreach
+- 2026-12-19: no public contact found: annamrajudesigns.com now belongs to an SEO guest-post seller, registry/directory pages show no email; night run Part E to look on LinkedIn
+
 ## Application log
 - 2026-12-17: prepared on Abrar's request although the score is under 70 (expected CTC 7 LPA: 7 LPA: small web design and development firm)
 - 2026-12-17 night: Naukri listing already shows "Applied" (Abrar applied himself on Naukri, before the night run). Not filled again. Checking Gmail for Naukri's confirmation.

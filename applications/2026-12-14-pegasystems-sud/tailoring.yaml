@@ -1,0 +1,45 @@
+headline: UX Designer
+summary: UX Designer with 3 years at Enspirit, designing enterprise web apps, admin tools and a multi-role corporate travel
+  platform for clients including BMI and Nike. I turn complex workflows into clear user flows and accessible (WCAG), developer-ready
+  Figma screens, backed by design systems built on design tokens and Figma Variables.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- bmi
+- encore
+- nike
+- baseline
+project_bullet_order:
+  bmi:
+  - 0
+  - 2
+  - 1
+  encore:
+  - 0
+  - 1
+  nike:
+  - 0
+  - 1
+  baseline:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - User Flows
+  - Information Architecture
+  - Interaction Design
+  - UX Research
+  - Usability Testing
+  - Wireframing
+  - Prototyping
+  - Accessibility (WCAG)
+  Systems:
+  - Design Systems
+  - Design Tokens
+  - Figma Variables
+  - Component Libraries
+  - MUI
+  - Light/Dark Theming

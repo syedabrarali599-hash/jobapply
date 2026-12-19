@@ -24,6 +24,9 @@
 - `submit_plan.json`: field-by-field plan for the form (dry run screenshot: `form_filled.png`)
 - `jd.txt`: the job description as captured
 
+## Outreach
+- Indigrators careers inbox (in.careers@indigrators.com, on their careers page) · Recruiter email · prepared 2026-12-19
+
 ## Application log
 - 2026-12-12: prepared
 - 2026-12-12: dry run OK: all fields filled (Preferred Location Hyderabad, expected 8,00,000 INR), only the image captcha left blank, see form_filled.png. Keka's required image captcha means this can't be submitted from the cloud: browser job (type the captcha by hand).

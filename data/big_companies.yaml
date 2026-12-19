@@ -21,3 +21,4 @@ companies:
   - {name: Qualcomm, careers: "https://careers.qualcomm.com/careers?query=UX%20designer&location=Hyderabad"}
   - {name: Novartis, careers: "https://www.novartis.com/careers/career-search?search_api_fulltext=UX&country%5B%5D=LOC_IN"}
   - {name: Providence, careers: "https://careers.providence.in/search/?q=UX&locationsearch=Hyderabad"}
+  - {name: MSD (Merck), careers: "https://msd.wd5.myworkdayjobs.com/SearchJobs?q=UX%20Design"}  # Workday; lists Hyderabad (Hitec City Raidurg) UX/UI reqs, works from the cloud (2026-12-19)

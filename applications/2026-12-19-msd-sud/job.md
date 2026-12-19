@@ -1,0 +1,33 @@
+# MSD (Merck): Specialist, UX/UI Design
+
+- **Status:** prepared
+- **Score:** 91/100 (role_fit 28, skills_and_domain 22, seniority_fit 15, location_fit 10, pay_fit 6, company_and_freshness 10)
+- **Location:** Hyderabad (Hitec City, Raidurg) · Hybrid
+- **Posted:** 2026-12-18 (LinkedIn); applications close 2026-12-24 · **Experience asked:** 3+ yrs · **Salary:** Not stated
+- **Posting:** https://www.linkedin.com/jobs/view/4504116937
+- **Apply:** https://msd.wd5.myworkdayjobs.com/SearchJobs?q=UX%20Design (req R429665) (MSD Workday (needs an account: browser job))
+
+## Key requirements (near-verbatim)
+- Part of APEX (MSD's AI division): bring user perspective to the company's AI transformation; may extend to requirements definition, business analysis, process intelligence, context engineering, AI prototyping.
+- Execute qualitative and quantitative user research (user interviews, usability studies, surveys).
+- Translate user needs, business requirements and complex processes into product experiences.
+- Rapid prototyping, including AI-assisted and code-based approaches; track record of active usage of AI tools in design.
+- Experience working with design systems; Figma.
+- Present deliverables to key stakeholders; work with product, engineering, BAs, process intelligence specialists.
+- Bachelor's in HCI, Interaction Design or equivalent experience. Hybrid. Posting end date 2026-12-25 (apply by 12-24).
+
+## Why you fit
+- AI-assisted and code-based prototyping -> built Baseline at Enspirit (Figma library + coded components made with Claude, used by AI agents); built the BookMyCA site with Claude.
+- Complex processes into product UX -> Encore two-role travel platform, Nike athlete flow + admin platform, BMI dense royalty dashboard.
+- Design systems + stakeholder presentations -> Tonic + MUI hybrid for BMI; leads requirements and design presentations with Nike and BMI.
+
+## Gaps / things to know
+- Quantitative research, surveys and user interviews are not on your resume; not claimed (usability testing with real athletes is).
+- MSD has 3 similar reqs (this one + 2 Senior Specialist reqs): apply to one only. This one fits best.
+- Workday needs an MSD account; posting closes 2026-12-25 (apply by 12-24).
+
+## Files
+- `resume.pdf`, `cover_letter.pdf`, `answers.yaml` (attach the `Syed_Abrar_Ali_*.pdf` copies)
+
+## Application log
+- 2026-12-19: found on LinkedIn (4504116937, posted 2026-12-18) and prepared by the morning run (expected CTC 9 LPA: MSD/Merck is a large US MNC).

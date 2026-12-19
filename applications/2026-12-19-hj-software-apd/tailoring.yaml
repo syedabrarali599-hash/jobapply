@@ -1,0 +1,37 @@
+headline: Product Designer | AI Tools & Design Systems
+summary: Product Designer with 3 years at Enspirit, designing web apps, enterprise dashboards, admin tools and mobile-first
+  consumer flows for clients including Nike and BMI. I built Baseline, an agentic design system that AI agents use to build
+  screens in the team's own style, and I use Claude and Figma AI in my everyday work while keeping the design decisions my
+  own.
+experience_bullet_order:
+- 0
+- 2
+- 1
+- 3
+project_order:
+- baseline
+- bmi
+- nike
+- encore
+project_bullet_order:
+  baseline:
+  - 0
+  - 1
+  bmi:
+  - 0
+  - 2
+  nike:
+  - 1
+  - 0
+  encore:
+  - 0
+skills_order:
+  Design:
+  - Product Design
+  - UI/UX Design
+  - Interaction Design
+  - User Flows
+  - Prototyping
+  - UX Research
+  - Usability Testing
+  - Information Architecture

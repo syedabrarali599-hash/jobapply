@@ -1,0 +1,51 @@
+headline: UX/UI Designer | Product Designer
+summary: UX/UI and Product Designer with 3 years at Enspirit, owning end-to-end design of enterprise web apps, admin tools,
+  a corporate travel platform and mobile-first consumer flows for clients including Nike and BMI. I lead requirements discussions
+  and design presentations with stakeholders, turn complex processes into clear, accessible (WCAG) products, build design
+  systems, and use Claude and Figma AI daily, including a design system that AI agents use to build screens.
+experience_bullet_order:
+- 0
+- 3
+- 2
+- 1
+project_order:
+- bmi
+- baseline
+- nike
+- encore
+project_bullet_order:
+  bmi:
+  - 0
+  - 2
+  - 1
+  baseline:
+  - 0
+  - 1
+  nike:
+  - 1
+  - 0
+  encore:
+  - 0
+skills_order:
+  Design:
+  - UX Research
+  - Usability Testing
+  - Prototyping
+  - User Flows
+  - Interaction Design
+  - Wireframing
+  - Information Architecture
+  - UI/UX Design
+  - Product Design
+  Systems:
+  - Design Systems
+  - Design Tokens
+  - Figma Variables
+  - Component Libraries
+  - MUI
+  - Light/Dark Theming
+  Collaboration:
+  - Stakeholder Communication
+  - Requirements Gathering
+  - Cross-functional Collaboration
+  - Developer Handoff

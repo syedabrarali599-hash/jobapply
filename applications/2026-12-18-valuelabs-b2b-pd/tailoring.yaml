@@ -1,0 +1,46 @@
+headline: B2B Product Designer (UI/UX)
+summary: Product Designer with 3 years at Enspirit, designing B2B web apps, admin tools and enterprise dashboards for clients
+  including BMI and Nike. I build Figma design systems (design tokens, Figma Variables, MUI), including one that AI agents
+  use to build screens in the team's own style, and use Claude and Figma AI to explore and ship faster, with accessible (WCAG),
+  developer-ready screens.
+experience_bullet_order:
+- 0
+- 2
+- 1
+- 3
+project_order:
+- baseline
+- bmi
+- encore
+- nike
+project_bullet_order:
+  baseline:
+  - 0
+  - 1
+  bmi:
+  - 0
+  - 1
+  - 2
+  encore:
+  - 0
+  nike:
+  - 0
+  - 1
+skills_order:
+  Design:
+  - Product Design
+  - UI/UX Design
+  - User Flows
+  - Information Architecture
+  - Interaction Design
+  - Prototyping
+  - UX Research
+  - Usability Testing
+  - Dashboard Design
+  Systems:
+  - Design Systems
+  - Design Tokens
+  - Figma Variables
+  - Component Libraries
+  - MUI
+  - Light/Dark Theming

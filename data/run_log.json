@@ -1,11 +1,56 @@
 [
  {
+  "h": "76925be",
+  "t": "2026-12-19 01:25",
+  "kind": "night",
+  "run": "2026-12-19",
+  "part": "Part B",
+  "text": "5 new (foundit 1, shine 4); Naukri, Indeed, Instahyre, Wellfound nothing new",
+  "body": ""
+ },
+ {
+  "h": "90796bb",
+  "t": "2026-12-19 01:10",
+  "kind": "night",
+  "run": "2026-12-19",
+  "part": "Part B",
+  "text": "in progress: 1 new from foundit (Template.net)",
+  "body": ""
+ },
+ {
+  "h": "306d452",
+  "t": "2026-12-19 00:36",
+  "kind": "night",
+  "run": "2026-12-19",
+  "part": "Part A",
+  "text": "Frontend Arts applied (Abrar pressed Apply), Annamraju applied (Naukri shows Applied), Velocitai filled for Submit",
+  "body": ""
+ },
+ {
+  "h": "0219e29",
+  "t": "2026-12-18 22:57",
+  "kind": "night",
+  "run": "2026-12-19",
+  "part": "",
+  "text": "partial: Frontend Arts and Velocitai approvals synced to jobs.csv; Dia extension not connected",
+  "body": ""
+ },
+ {
   "h": "0656fca",
   "t": "2026-12-18 07:58",
   "kind": "morning",
   "run": "2026-12-18",
   "part": "",
   "text": "9 found, 2 to approve - Decisions: nothing new on the review page. Approved and waiting: Micron (Workday step done by Abrar, waiting for proof) and Annamraju (Abrar applied himself on Naukri). Neither has a no-login form, so nothing was submitted from the cloud. - Prepared (Naukri browser jobs from the night run): Frontend Arts - UI/UX Designer (74; telecom experience asked, left out), Velocitai Digital - Sr UX Designer (72; fintech app flows; 7-12 yrs, at the limit). - Night-run rows scored: NextRow Digital 55 (marketing creatives, no Figma), Quantum Cyber & AI Institute 64 (training institute, pay likely low), Riana Advisory 62 (consultant post, 6-11 yrs in text), MedPlus 40 (visual/graphic role). Tech Mahindra set applied (Abrar's own Naukri application). Bhanix and STIC Soft: no posting outside Naukri, left for the night run. 4 foundit rows from 12-14 still need the night run (foundit blocks the cloud). - Found: LinkedIn 3-day search 5 results, 1 new (Evoke Senior UX Architect, skipped: 15+ yrs, Director). Shine: Byteridge UX Designer I, Trigent (CBRE) UX/UI Designer, FiniteHR UX Designer added as unverified (Shine job pages error out from the cloud). Web search: ValueLabs B2B Product Designer, AI (unverified: date 12/02 unclear, foundit only). Weekday: Kitab Product Design Consultant (unverified). Cutshort, Peerlist, Built In: nothing new in Hyderabad. - Skipped sources: TimesJobs (page renders empty from the cloud), Weekday ux/ui-ux pages (404; product-designer page worked). - Big-company track (18 companies): no new Hyderabad design roles. Infosys and TCS blocked from the cloud. big_companies.yaml: Oracle, Cognizant, Amazon urls fixed, Salesforce note. - Referrals/outreach: LinkedIn cards for Nuacem AI (Alekhya K, HR), TETRAHED (Teja Valluru, TA) and Lemon Yellow (Amit Bhambere, head of design), all for jobs already applied. Radiant people closed (job rejected). Other applied jobs wait for Part E names: cloud search found no public emails. - Agencies: 1 email card (Hire Glocal). Goalreify left as backup (game UI only). - Studios: no new studio emails: TechnoIdentity is an engineering firm with no design inbox; Ideeo has no site of its own (likely Ae-dee, unreachable). Clutch still blocks the cloud. - Naukri inbox: 3 Tech Mahindra NVites marked seen (already applied by Abrar). - Email pause ends today (2026-12-18); 0 approved emails queued.",
+  "body": ""
+ },
+ {
+  "h": "104d5b0",
+  "t": "2026-12-18 07:58",
+  "kind": "morning",
+  "run": "2026-12-18",
+  "part": "",
+  "text": "review page rebuilt (run log), Nuacem submitted.yaml quoted so the page builds",
   "body": ""
  },
  {

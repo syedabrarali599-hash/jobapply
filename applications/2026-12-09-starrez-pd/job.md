@@ -31,4 +31,5 @@
 - 2026-12-14: APPLIED. Abrar pressed Submit on the filled form after the alert; Greenhouse showed the confirmation page "Thank you for applying. Your application has been received." Answers in submitted.yaml.
 
 ## Outreach
-- Kunika Sankhla, Senior Product Designer · LinkedIn · prepared (Shahithya JC = backup)
+- Kunika Sankhla, Senior Product Designer · LinkedIn · prepared
+- Shahithya JC, Senior UX/UI Designer · LinkedIn · prepared 2026-12-19

@@ -1,0 +1,9 @@
+headline: UI/UX Designer | Product Designer
+project_order: [baseline, bmi, nike, website]
+project_bullet_order:
+  baseline: [0, 1]
+  bmi: [0, 2]
+  nike: [1, 0]
+  website: [0]
+skills_order:
+  Systems: [Design Systems, Component Libraries, Design Tokens, Figma Variables]

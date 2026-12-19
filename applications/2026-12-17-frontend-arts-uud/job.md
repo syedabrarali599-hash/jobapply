@@ -26,6 +26,9 @@
 ## Files
 - `resume.pdf`, `cover_letter.pdf`, `answers.yaml`
 
+## Outreach
+- 2026-12-19: no recruiter or design person found in cloud research; the only address on frontendarts.com is info@ (general business inbox, not used); night run Part E to look on LinkedIn
+
 ## Application log
 - 2026-12-18: found by the night run on Naukri (2026-12-17), scored and prepared by the morning run (expected CTC 8 LPA: mid-size digital engineering company). Browser job: the night run fills it in Dia after you approve.
 - 2026-12-19: filled in Dia, waiting for Abrar's Submit (tab: UI/UX Designer - Hyderabad - Frontend Arts; press Apply on the Naukri listing)
