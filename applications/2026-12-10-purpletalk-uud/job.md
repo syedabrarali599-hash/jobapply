@@ -30,3 +30,5 @@
 - 2026-12-16: approved by Abrar. Email not confirmed sent: check Gmail Sent first.
 - 2026-12-16: emailed by Abrar (he said so in chat). Proof not seen yet, so status stays approved until it is. Do not apply again.
 - 2026-12-17: applied, proof: email to Careers@xcubelabs.com in Gmail Sent 2026-12-15; their auto-reply says to apply via purpletalk.com/careers
+
+- 2026-12-23: follow-up NOT sent: the address auto-replied that it is not monitored (apply via https://purpletalk.com/careers instead)

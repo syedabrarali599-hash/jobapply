@@ -35,3 +35,5 @@
 
 ## Outreach
 - 2026-12-23: no public recruiter or designer found by web search; night run Part E to look on LinkedIn
+
+- 2026-12-23: applied. Proof in Gmail (checked 23 Dec evening): MSD Workday "Thank You For Applying!" 21 Dec 12:35, requisition R429665. Our application (filled by the night run / submitted by Abrar 21 Dec).

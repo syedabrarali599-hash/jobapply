@@ -6,3 +6,5 @@ channel: email
 to: hello@indexstudio.net
 why: their PWA design system ↔ Baseline · no open role · studio inbox
 label: Studio email
+scheduled_for: '2026-12-28 10:03'
+followup_due: '2027-01-03'

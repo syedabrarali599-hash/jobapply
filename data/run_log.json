@@ -288,7 +288,8 @@
   "kind": "morning",
   "run": "2026-12-12",
   "part": "",
-  "text": "33 found, 16 to approve"
+  "text": "33 found, 16 to approve",
+  "body": "Weekend hold (Saturday): nothing submitted; APPIT stays approved.\nAll 4 no-login forms (StarRez, Zscaler, 2x Indigrators) have captchas, so they are browser jobs.\n2 Cohere Health referral cards; agency research in docs/agencies.md (no published CV emails)."
  },
  {
   "h": "33f577d",
@@ -336,7 +337,8 @@
   "kind": "morning",
   "run": "2026-12-11",
   "part": "",
-  "text": "47 found, 5 to approve"
+  "text": "47 found, 5 to approve",
+  "body": "APPIT submit sent but unconfirmed (page stuck on Submitting...); not retried."
  },
  {
   "h": "22d0df2",
@@ -352,7 +354,8 @@
   "kind": "morning",
   "run": "2026-12-10",
   "part": "",
-  "text": "11 found, 0 to approve"
+  "text": "11 found, 0 to approve",
+  "body": "WSA submit unconfirmed (not retried); APPIT site 502, retry next run."
  },
  {
   "h": "4659086",
@@ -360,6 +363,7 @@
   "kind": "morning",
   "run": "2026-12-09",
   "part": "",
-  "text": "6 found, 1 to approve"
+  "text": "6 found, 1 to approve",
+  "body": "APPIT Software UI/UX Designer (Figma & Design Systems), score 81, no-login\nform with a dry-run-checked submit_plan. WSA still approved but waiting on\nthe AI-usage answer. submit_form.js: add a \"click\" step for custom dropdowns."
  }
 ]

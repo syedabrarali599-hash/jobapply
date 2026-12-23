@@ -29,3 +29,5 @@ a plus); also a 2-3 yr UI/UX role. Notice immediate to 15 days. Send resume + de
 - 2026-12-13: status corrected from `applied` to `scheduled`: the email is still in Gmail's Scheduled folder. It becomes `applied` only once it shows in Sent.
 
 - 2026-12-14: confirmed in Gmail Sent (09:47 IST)
+
+- 2026-12-23: follow-up scheduled in Gmail (reply in the same thread) for 2026-12-24 09:44 IST, checked no reply first (done by hand session, Dia via debugging port)
