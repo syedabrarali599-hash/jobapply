@@ -1,5 +1,14 @@
 [
  {
+  "h": "feb1fc6",
+  "t": "2026-12-23 07:58",
+  "kind": "morning",
+  "run": "2026-12-23",
+  "part": "",
+  "text": "9 found, 1 to approve",
+  "body": "- URGENT: the MSD Specialist UX/UI job you approved on 19 Dec closes 24 Dec and nothing shows it was submitted. It needs your browser (MSD Workday).\n- No run of any kind was recorded between 19 and 23 Dec. The approvals you tapped on 19 Dec were only collected today, so none of those 13 jobs is recorded as filled.\n- Decisions: 13 jobs approved (all browser jobs), 2 skipped (Clean Harbors, MSD Senior Specialist), Micron marked applied (you tapped Submitted 21 Dec), 3 emails approved (Index Studio, Indigrators, Velocitai).\n- Submitted by Claude: 0. None of the approved jobs has a no-login form.\n- Check first: you already applied to Template.net on Indeed on 14 Dec (listed as Blueberry Digital). If the foundit job is the same role, don't apply twice.\n- Prepared: reelOn Junior Product Designer (75). A casting platform very close to Seeneemaa. It goes through reelOn's own contact form (Careers topic), so Claude can submit it after Approve. Pay is not stated and the title is junior.\n- Found under 70: ParamInfo 62, Jobskey 60, Siera ethnography 45 (Shine cards only, job pages can't be read from the cloud).\n- Closed: JPMorgan Experience Design Senior Associate (good fit, but gone from JPMorgan's own site; a copy closed 22 Dec).\n- Skipped: Evernorth/Cigna (really a front-end engineering role), Fluke/Fortive (remote), Leadrat (posted about 2 months ago), Zaggle (Lead).\n- Follow-ups: 8 written (Techno-Facts, Sansid, brand.ai, SFON, Purpletalk, Talent Carpet, Cohere Health, Keka). Replies since 19 Dec have not been checked, so the night run must check each thread before sending.\n- 8 more follow-ups (agencies, studios, APPIT, CredX) were missing a due date. Dates added, drafts held back because the email queue is over 10.\n- Outreach: 1 LinkedIn card (Kadambari Sahu, ValueLabs SVP Design; send only after applying). Web search found nobody for MSD, Pega or Byteridge. Not searched today: the other newly approved companies and older applied jobs without outreach.\n- Agencies: no new published CV address found. Studios: no new email; Clutch and DesignRush block the cloud, Thoughtful Design added as backlog (no public email).\n- Sites that failed: Weekday UX and UI/UX pages 404, TimesJobs empty, Peerlist and Built In ignored the city filter, Shine product-designer page failed twice.\n- Big companies: MSD's 3 UX jobs are still live; Salesforce, Oracle, Qualcomm, Amazon, Google, Microsoft, ServiceNow, Deloitte, Cognizant, Wipro, Providence and Micron had nothing new that fits. Could not be checked: Novartis (403), Infosys and TCS (block the cloud), Accenture (ignores the filters), Nagarro and LTIMindtree (no list shown).\n- Removed the email pause file: the pause ended 18 Dec."
+ },
+ {
   "h": "b0bdae3",
   "t": "2026-12-19 08:04",
   "kind": "morning",
