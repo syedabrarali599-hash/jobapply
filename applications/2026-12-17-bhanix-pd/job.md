@@ -1,6 +1,6 @@
 # Bhanix (Bhanix Finance and Investment Ltd, the NBFC behind CASHe): Product Designer
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 72/100 (role_fit 27, skills_and_domain 12, seniority_fit 13, location_fit 10, pay_fit 5, company_and_freshness 5)
 - **Location:** Hyderabad · Not stated
 - **Posted:** 2026-12-17 or earlier (Naukri job-alert email 2026-12-17) · **Experience asked:** Not read · **Salary:** Not disclosed
@@ -28,3 +28,4 @@
 ## Application log
 - 2026-12-17: found in a Naukri job-alert email. 2026-12-19: web search confirms Bhanix Finance is the NBFC behind CASHe; posting still unread from the cloud.
 - 2026-12-19: prepared by the morning run (expected CTC 8 LPA: Mid-size fintech (CASHe group NBFC)). Browser job: apply from Abrar's logged-in browser.
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.

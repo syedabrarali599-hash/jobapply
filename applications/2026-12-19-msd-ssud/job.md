@@ -1,6 +1,6 @@
 # MSD (Merck): Senior Specialist, UX/UI Design
 
-- **Status:** prepared
+- **Status:** skipped
 - **Score:** 87/100 (role_fit 28, skills_and_domain 22, seniority_fit 11, location_fit 10, pay_fit 6, company_and_freshness 10)
 - **Location:** Hyderabad (Hitec City, Raidurg) · Hybrid
 - **Posted:** 2026-12-18 (LinkedIn) · **Experience asked:** 7+ yrs · **Salary:** Not stated
@@ -34,3 +34,4 @@
 
 ## Application log
 - 2026-12-19: found on LinkedIn (4504113988 / 4504113984, posted 2026-12-18) and prepared by the morning run (expected CTC 9 LPA: MSD/Merck is a large US MNC, senior-leaning role). Apply to this or 2026-12-19-msd-sud, not both.
+- 2026-12-23: skipped by Abrar on the review page (2026-12-19)

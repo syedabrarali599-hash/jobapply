@@ -1,6 +1,6 @@
 # hj software private limited: AI Product Designer
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 74/100 (role_fit 27, skills_and_domain 15, seniority_fit 15, location_fit 10, pay_fit 5, company_and_freshness 2)
 - **Location:** Hyderabad · Not stated
 - **Posted:** 2026-12-12 (approx., Shine card ~1 week old on 12-19) · **Experience asked:** 5-9 yrs · **Salary:** Not disclosed
@@ -26,3 +26,4 @@
 ## Application log
 - 2026-12-19: found as a Shine card (~1 week old). JD unreadable from the cloud; no web copy.
 - 2026-12-19: prepared by the morning run (expected CTC 8 LPA: Unknown-size company, senior-leaning 5-9 yr AI role). Browser job: apply from Abrar's logged-in browser.
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.

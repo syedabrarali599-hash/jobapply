@@ -1,6 +1,6 @@
 # Pegasystems: Senior UX Designer
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 78/100 (role_fit 26, skills_and_domain 20, seniority_fit 15, location_fit 9, pay_fit 4, company_and_freshness 4)
 - **Location:** Hyderabad · Not stated
 - **Posted:** Unknown (foundit blocks the cloud; listing seen 2026-12-14) · **Experience asked:** ~4-8 yrs · **Salary:** Not stated
@@ -25,3 +25,7 @@
 
 ## Application log
 - 2026-12-14: found by web search (foundit). 2026-12-19: prepared by the morning run from notes; date/liveness still unconfirmed (expected CTC 9 LPA: Pegasystems is a US enterprise software company, senior-leaning role).
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
+
+## Outreach
+- 2026-12-23: no recruiter or designer found by web search; night run Part E

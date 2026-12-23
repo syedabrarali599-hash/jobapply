@@ -1,6 +1,6 @@
 # Kitab: Product Design Consultant (Design Principles Architect)
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 63/100 (role_fit 22, skills_and_domain 8, seniority_fit 15, location_fit 10, pay_fit 3, company_and_freshness 5)
 - **Location:** Hyderabad · work mode not stated
 - **Posted:** 2026-12-07 (LinkedIn listing via Weekday) · **Experience asked:** Entry level (per LinkedIn seniority tag) · **Salary:** Not disclosed
@@ -31,3 +31,4 @@ Abrar tapped "Prepare it" on the review page, which overrides the score cut-off 
 ## Application log
 - 2026-12-18: found (Weekday card (LinkedIn listing 4495190653, added 2026-12-07). Weekday page read: no JD text. LinkedIn job reported "open" by scripts/search_linkedin.py detail on 2026-12-19, but its text could not be read from the cloud. Browser job: open it on LinkedIn in Dia and read the JD before applying.)
 - 2026-12-19: prepared by the morning run after Abrar tapped Prepare (expected CTC 7 LPA (early-stage pre-seed start-up)).
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.

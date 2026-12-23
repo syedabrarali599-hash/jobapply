@@ -1,0 +1,40 @@
+{
+ "url": "https://www.reelon.com/contact",
+ "open": [],
+ "fields": [
+  {
+   "sel": "#contact-name",
+   "fill": "Syed Abrar Ali"
+  },
+  {
+   "sel": "#contact-phone",
+   "fill": "9121478439"
+  },
+  {
+   "sel": "#contact-email",
+   "fill": "syedabrarali599@gmail.com"
+  },
+  {
+   "sel": "#contact-subject",
+   "fill": "Application: Junior Product Designer, Hyderabad"
+  },
+  {
+   "sel": "#careers",
+   "check": true
+  },
+  {
+   "sel": "#contact-message",
+   "fill": "Hi reelOn team,\n\nI'd like to apply for the Junior Product Designer role in Hyderabad.\n\nI'm a UI/UX designer at Enspirit with 3 years of experience. One of my projects there, Seeneemaa, is close to what you're building: a platform that connects casting teams with actors, musicians, models and other performers. I designed it end to end, including the user side, the admin side, the branding and the website. I also redesigned Nike's gear customization flow as a mobile-first experience and tested it with real athletes.\n\nI'm in Hyderabad, fine with working onsite, and can join within 15-20 days. My resume and cover letter are attached.\n\nPortfolio: https://syedabrar.framer.website\nLinkedIn: https://linkedin.com/in/syedabrar23\n\nIf this isn't the right place for applications, could you point me to the person handling this role?\n\nThanks,\nSyed Abrar Ali\n+91 9121478439"
+  },
+  {
+   "sel": "#contact-attachments",
+   "file": "resume.pdf"
+  },
+  {
+   "sel": "#contact-attachments",
+   "file": "cover_letter.pdf"
+  }
+ ],
+ "submit": "button:has-text('Send Message')",
+ "success": "thank you|message (has been )?(sent|received)|get back to you soon"
+}

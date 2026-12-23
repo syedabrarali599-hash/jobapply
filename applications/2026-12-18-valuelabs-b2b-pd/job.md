@@ -1,6 +1,6 @@
 # ValueLabs: B2B Product Designer (UI/UX), AI Products
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 76/100 (role_fit 28, skills_and_domain 23, seniority_fit 11, location_fit 9, pay_fit 4, company_and_freshness 1)
 - **Location:** Hyderabad · Onsite/hybrid
 - **Posted:** "12/02/2026" on the getmereferred copy (2 Dec or 12 Feb: unconfirmed) · **Experience asked:** 6+ yrs (foundit card: 2-5) · **Salary:** Not stated
@@ -28,3 +28,7 @@
 
 ## Application log
 - 2026-12-18: found by web search (getmereferred copy, foundit). 2026-12-19: prepared by the morning run from notes; post date still ambiguous (expected CTC 8.5 LPA: large IT company, design-systems-heavy AI role).
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
+
+## Outreach
+- 2026-12-23: Kadambari Sahu (SVP Design), LinkedIn card prepared; send after applying

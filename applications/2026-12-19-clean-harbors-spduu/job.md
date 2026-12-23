@@ -1,6 +1,6 @@
 # Clean Harbors: Sr Product Designer - UI UX
 
-- **Status:** prepared
+- **Status:** skipped
 - **Score:** 78/100 (role_fit 27, skills_and_domain 20, seniority_fit 11, location_fit 9, pay_fit 4, company_and_freshness 7)
 - **Location:** Hyderabad · Not stated
 - **Posted:** 2026-12-18 (approx., Shine card) · **Experience asked:** 7-11 yrs (Naukri: 7-12) · **Salary:** Not stated
@@ -28,3 +28,4 @@
 
 ## Application log
 - 2026-12-19: found by the night run on Shine (card ~2026-12-18); prepared by the morning run from the card + designproject copy (expected CTC 9 LPA: Clean Harbors is a large US company, senior-leaning role).
+- 2026-12-23: skipped by Abrar on the review page (2026-12-19)

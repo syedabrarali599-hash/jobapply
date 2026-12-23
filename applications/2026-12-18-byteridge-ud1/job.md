@@ -1,6 +1,6 @@
 # Byteridge: UX Designer I
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 71/100 (role_fit 24, skills_and_domain 11, seniority_fit 15, location_fit 10, pay_fit 5, company_and_freshness 6)
 - **Location:** Hyderabad · work mode not stated
 - **Posted:** 2026-12-16 (approx., Shine card) · **Experience asked:** 1-5 yrs · **Salary:** Not disclosed
@@ -31,3 +31,7 @@ Abrar tapped "Prepare it" on the review page, which overrides the score cut-off 
 ## Application log
 - 2026-12-18: found (Shine card ~2026-12-16. Shine job pages fail from the cloud (page keeps reloading); no copy found on byteridge.com/careers, Naukri or web search, so requirements come from the Shine card only. Browser job: open it on Shine in Dia.)
 - 2026-12-19: prepared by the morning run after Abrar tapped Prepare (expected CTC 8 LPA (mid-size software services company)).
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
+
+## Outreach
+- 2026-12-23: no named HR or designer with a public contact found; night run Part E

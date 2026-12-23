@@ -1,6 +1,6 @@
 # FiniteHRConsulting (for a client): UX Designer
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 60/100 (role_fit 22, skills_and_domain 8, seniority_fit 15, location_fit 6, pay_fit 5, company_and_freshness 4)
 - **Location:** Hyderabad, Bangalore · work mode not stated
 - **Posted:** 2026-12-16 (approx., Shine card; same JD on Built In ~4 months old) · **Experience asked:** 3-7 yrs (Built In copy: 3-4 yrs) · **Salary:** Not disclosed
@@ -32,3 +32,4 @@ Abrar tapped "Prepare it" on the review page, which overrides the score cut-off 
 ## Application log
 - 2026-12-18: found (Shine card ~2026-12-16 (skills ExtJS, AngularJS, Photoshop, Illustrator). Shine fails from the cloud; web search found the same FiniteHR UX Designer JD on Built In (client Furdo, Bangalore/Hyderabad, posted ~4 months ago), used as the likely JD. Browser job: open it on Shine in Dia and check the client and location there.)
 - 2026-12-19: prepared by the morning run after Abrar tapped Prepare (expected CTC 7 LPA (client is an early-stage start-up via a staffing firm)).
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.

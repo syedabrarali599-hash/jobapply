@@ -1,6 +1,6 @@
 # Gsspec: User Experience (UX) Designer
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 72/100 (role_fit 26, skills_and_domain 12, seniority_fit 15, location_fit 10, pay_fit 3, company_and_freshness 6)
 - **Location:** Hyderabad · Not stated
 - **Posted:** 2026-12-18 (approx., Shine card) · **Experience asked:** 1-5 yrs · **Salary:** Not disclosed
@@ -27,3 +27,4 @@
 ## Application log
 - 2026-12-19: found by the night run on Shine (card posted ~2026-12-18). Shine page errors from the cloud; no other copy.
 - 2026-12-19: prepared by the morning run (expected CTC 7 LPA: Small company, 1-5 yr role). Browser job: apply from Abrar's logged-in browser.
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.

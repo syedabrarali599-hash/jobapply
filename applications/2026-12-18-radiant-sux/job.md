@@ -1,6 +1,6 @@
 # Radiant Systems: Senior UX Designer
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 75/100 (role_fit 27, skills_and_domain 10, seniority_fit 15, location_fit 10, pay_fit 5, company_and_freshness 8)
 - **Location:** Hyderabad · In office
 - **Posted:** 2026-12-15 (approx., "4 days ago" on 12-19) · **Experience asked:** 5-10 yrs · **Salary:** Not disclosed
@@ -28,3 +28,4 @@
 ## Application log
 - 2026-12-18: found on hydjobs.in (from Hirist). 2026-12-19: myjobb copy read (Senior UX Designer, 5-10 yrs, onsite, posted 4d ago, skills ux/wireframe/prototyping/UCD; Radiant = IT services, 118 employees).
 - 2026-12-19: prepared by the morning run (expected CTC 8 LPA: Senior role at a ~118-person IT services firm (mid-size)). Browser job: apply from Abrar's logged-in browser.
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.

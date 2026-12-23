@@ -1,0 +1,39 @@
+headline: Product Designer
+summary: Product Designer with 3 years at Enspirit, designing web apps, mobile-first consumer flows and websites. I designed
+  a film industry talent platform end to end, from research and user flows to the user side, admin side, branding and website,
+  and a customization flow for Nike tested with real athletes. I build design systems and hand over accessible (WCAG), developer-ready
+  Figma work.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- seeneemaa
+- nike
+- bmi
+- website
+project_bullet_order:
+  seeneemaa:
+  - 0
+  - 1
+  - 2
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 0
+  website:
+  - 0
+skills_order:
+  Design:
+  - Product Design
+  - UI/UX Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Visual Design
+  - UX Research
+  - Interaction Design
+  - Mobile-First Design
+  - Responsive Design

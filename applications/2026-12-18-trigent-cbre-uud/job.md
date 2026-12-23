@@ -1,6 +1,6 @@
 # Trigent Software (for CBRE): CBRE UX/UI Designer (520666)
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 79/100 (role_fit 27, skills_and_domain 16, seniority_fit 15, location_fit 10, pay_fit 6, company_and_freshness 5)
 - **Location:** Hyderabad · work mode not stated
 - **Posted:** 2026-12-11 (approx., Shine card ~1 week old on 12-18) · **Experience asked:** 3-7 yrs · **Salary:** Not disclosed
@@ -31,3 +31,4 @@ Abrar tapped "Prepare it" on the review page, which overrides the score cut-off 
 ## Application log
 - 2026-12-18: found (Shine card ~1 week old on 2026-12-18 (UX design, UI design, user research, focus groups). Shine fails from the cloud; no Naukri/LinkedIn/CBRE copy of req 520666 found by web search. Browser job: open it on Shine in Dia and check whether it is contract.)
 - 2026-12-19: prepared by the morning run after Abrar tapped Prepare (expected CTC 8.5 LPA (role for CBRE, a large MNC, via Trigent)).
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.

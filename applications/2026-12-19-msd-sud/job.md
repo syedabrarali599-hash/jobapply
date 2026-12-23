@@ -1,6 +1,6 @@
 # MSD (Merck): Specialist, UX/UI Design
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 91/100 (role_fit 28, skills_and_domain 22, seniority_fit 15, location_fit 10, pay_fit 6, company_and_freshness 10)
 - **Location:** Hyderabad (Hitec City, Raidurg) · Hybrid
 - **Posted:** 2026-12-18 (LinkedIn); applications close 2026-12-24 · **Experience asked:** 3+ yrs · **Salary:** Not stated
@@ -31,3 +31,7 @@
 
 ## Application log
 - 2026-12-19: found on LinkedIn (4504116937, posted 2026-12-18) and prepared by the morning run (expected CTC 9 LPA: MSD/Merck is a large US MNC).
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it. URGENT: posting closes 2026-12-24
+
+## Outreach
+- 2026-12-23: no public recruiter or designer found by web search; night run Part E to look on LinkedIn

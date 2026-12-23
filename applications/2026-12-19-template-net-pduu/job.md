@@ -1,6 +1,6 @@
 # Template.net: Product Designer (UI/UX)
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 82/100 (role_fit 27, skills_and_domain 18, seniority_fit 15, location_fit 8, pay_fit 4, company_and_freshness 10)
 - **Location:** Hyderabad · Onsite, Mon-Sat with 1 WFH day a week
 - **Posted:** 2026-12-18 (foundit) · **Experience asked:** 5-7 yrs · **Salary:** Not stated
@@ -27,3 +27,4 @@
 
 ## Application log
 - 2026-12-19: found by the night run on foundit (posted 2026-12-18); prepared by the morning run from the card notes (expected CTC 8 LPA: mid-size product company).
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it. CHECK FIRST: Abrar already applied to Template.net on Indeed 2026-12-14 (2026-12-10-blueberry-digital-pduu); if it is the same role, do not apply twice

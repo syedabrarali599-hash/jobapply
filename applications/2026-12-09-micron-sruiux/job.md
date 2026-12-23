@@ -1,6 +1,6 @@
 # Micron Technology: Senior UI/UX Product Designer
 
-- **Status:** prepared
+- **Status:** applied
 - **Score:** 90/100 (role_fit 27, skills_and_domain 22, seniority_fit 15, location_fit 9, pay_fit 9, company_and_freshness 8)
 - **Location:** Hyderabad, Telangana · work mode not stated (not remote)
 - **Posted:** ~2026-11-12 on careers.micron.com; LinkedIn repost ~2026-12-05 · **Experience asked:** 5+ years · **Salary:** Not listed
@@ -41,3 +41,4 @@
 - 2026-12-14 00:41: Micron emailed "[Action Required] Please Create your Candidate Home": to complete the application, create a Workday applicant account from that email. Not complete yet; still approved.
 - 2026-12-14: Gmail has only Micron's 00:41 email 'To complete your application... create your Workday Applicant Account'; that is sent after the Eightfold form goes through, so the form was not resubmitted (would duplicate). Left: Abrar creates the Workday account from that email (needs a password). Stays approved until Micron confirms.
 - 2026-12-16: Workday step completed by Abrar (he said so in chat). Proof not seen yet, so status stays approved until it is. Do not apply again.
+- 2026-12-23: applied: Abrar tapped Submitted on the review page 2026-12-21 (Workday step done 2026-12-16). No company confirmation email seen from the cloud; night run to check Gmail.

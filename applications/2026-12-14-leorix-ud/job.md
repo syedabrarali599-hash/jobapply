@@ -1,6 +1,6 @@
 # LeoRix: UX Designer (Senior UX Designer, SaaS & AI Products)
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 74/100 (role_fit 26, skills_and_domain 20, seniority_fit 15, location_fit 8, pay_fit 5, company_and_freshness 0)
 - **Location:** Madhapur, Hyderabad · Work from office, shift 2:00 PM - 11:00 PM IST
 - **Posted:** Unconfirmed (seen on foundit 2026-12-14; a getmereferred copy is dated 08/01/2026) · **Experience asked:** 4-7 yrs · **Salary:** Not stated
@@ -30,3 +30,4 @@
 ## Application log
 - 2026-12-14: found by web search (foundit). 2026-12-19: full JD read from the getmereferred copy (dated 08/01/2026); foundit page still blocked from the cloud.
 - 2026-12-19: prepared by the morning run (expected CTC 8 LPA: Product startup, but a senior-titled, design-systems-heavy AI SaaS role). Browser job: apply from Abrar's logged-in browser.
+- 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
