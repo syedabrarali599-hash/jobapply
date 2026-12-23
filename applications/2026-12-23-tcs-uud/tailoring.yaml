@@ -1,0 +1,41 @@
+headline: Product Designer | Mobile-First Consumer Experiences
+summary: Product Designer with 3 years at Enspirit, designing mobile-first consumer flows, entertainment and talent platforms, and design
+  systems for clients including Nike and BMI. I take products from user flows and prototypes to polished high-fidelity mobile UI, test
+  them with real users, and keep everything on a scalable design system that developers can build from.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- seeneemaa
+- bmi
+- encore
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  - 2
+  seeneemaa:
+  - 0
+  - 2
+  bmi:
+  - 0
+  - 1
+  encore:
+  - 0
+skills_order:
+  Design:
+  - Mobile-First Design
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Prototyping
+  - Interaction Design
+  - Usability Testing
+  Systems:
+  - Design Systems
+  - Component Libraries
+  - Design Tokens
+  - Light/Dark Theming

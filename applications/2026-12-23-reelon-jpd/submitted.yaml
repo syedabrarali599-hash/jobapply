@@ -1,0 +1,38 @@
+submitted: 2026-12-23 18:19 IST
+how: Claude, cloud form submit
+where: https://www.reelon.com/contact
+exact: true
+answers:
+  - q: Full Name
+    a: Syed Abrar Ali
+  - q: Phone
+    a: '9121478439'
+  - q: Email
+    a: syedabrarali599@gmail.com
+  - q: Subject
+    a: 'Application: Junior Product Designer, Hyderabad'
+  - q: Careers
+    a: Yes (ticked)
+  - q: Message
+    a: |-
+      Hi reelOn team,
+
+      I'd like to apply for the Junior Product Designer role in Hyderabad.
+
+      I'm a UI/UX designer at Enspirit with 3 years of experience. One of my projects there, Seeneemaa, is close to what you're building: a platform that connects casting teams with actors, musicians, models and other performers. I designed it end to end, including the user side, the admin side, the branding and the website. I also redesigned Nike's gear customization flow as a mobile-first experience and tested it with real athletes.
+
+      I'm in Hyderabad, fine with working onsite, and can join within 15-20 days. My resume and cover letter are attached.
+
+      Portfolio: https://syedabrar.framer.website
+      LinkedIn: https://linkedin.com/in/syedabrar23
+
+      If this isn't the right place for applications, could you point me to the person handling this role?
+
+      Thanks,
+      Syed Abrar Ali
+      +91 9121478439
+  - q: Attachments (optional)
+    a: Syed_Abrar_Ali_Resume.pdf (attached)
+  - q: Attachments (optional)
+    a: Syed_Abrar_Ali_Cover_Letter.pdf (attached)
+confirmation: We’ve received your message and our team will get back to you soon. You can usually expect a reply within a few hours.
