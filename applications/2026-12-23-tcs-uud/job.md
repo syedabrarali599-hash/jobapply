@@ -1,6 +1,6 @@
 # Tata Consultancy Services (TCS): UX and UI Designer (Mobile Gaming & Esports Platform)
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 77/100 (role_fit 25, skills_and_domain 15, seniority_fit 11, location_fit 9, pay_fit 8, company_and_freshness 9)
 - **Location:** Hyderabad or Bengaluru · Not stated
 - **Posted:** 2026-12-21 (Naukri "2 days ago" on 2026-12-23) · **Experience asked:** 6-9 yrs (6+) · **Salary:** 5-15 LPA
@@ -28,3 +28,7 @@
 
 ## Application log
 - 2026-12-23: found on Naukri (evening hand session, searched in Dia) and the posting read. Prepared same evening (expected CTC 15 LPA (top of the posting's 5-15 LPA range, per the CTC rule)). Browser job: apply from Abrar's logged-in Naukri.
+- 2026-12-24: Approve collected (tapped 2026-12-23). Browser job: the night run fills it.
+
+## Outreach
+- No one found yet (2026-12-24 web search). Left for the night run (Part E).

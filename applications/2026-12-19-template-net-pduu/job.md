@@ -28,3 +28,7 @@
 ## Application log
 - 2026-12-19: found by the night run on foundit (posted 2026-12-18); prepared by the morning run from the card notes (expected CTC 8 LPA: mid-size product company).
 - 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it. CHECK FIRST: Abrar already applied to Template.net on Indeed 2026-12-14 (2026-12-10-blueberry-digital-pduu); if it is the same role, do not apply twice
+- 2026-12-24: their own careers page (template.net/career) lists Product Designers (UI/UX, design systems) and takes resumes at careers@template.net.
+
+## Outreach
+- Template.net careers inbox (careers@template.net, email): found, email to be written once the Gmail queue is below 10 and the job is applied.

@@ -28,3 +28,4 @@
 - 2026-12-19: found by the night run on Shine (card posted ~2026-12-18). Shine page errors from the cloud; no other copy.
 - 2026-12-19: prepared by the morning run (expected CTC 7 LPA: Small company, 1-5 yr role). Browser job: apply from Abrar's logged-in browser.
 - 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
+- 2026-12-24: GS SPEC's own job board (hire.gsspec.com) lists only developer roles, no UX role. Check the Shine posting is still live before filling.

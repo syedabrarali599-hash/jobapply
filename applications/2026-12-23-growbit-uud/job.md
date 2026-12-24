@@ -1,6 +1,6 @@
 # Growbit: UI / UX Designer (Product Designer)
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 81/100 (role_fit 27, skills_and_domain 18, seniority_fit 15, location_fit 10, pay_fit 4, company_and_freshness 7)
 - **Location:** Hyderabad (Secunderabad Club) · Not stated (office in Secunderabad)
 - **Posted:** 2026-12-21 (Naukri "2 days ago" on 2026-12-23) · **Experience asked:** 3-5 yrs · **Salary:** 5-6 LPA
@@ -28,3 +28,7 @@
 
 ## Application log
 - 2026-12-23: found on Naukri (evening hand session, searched in Dia) and the posting read. Prepared same evening (expected CTC 6 LPA (top of the posting's 5-6 LPA range)). Browser job: apply from Abrar's logged-in Naukri.
+- 2026-12-24: Approve collected (tapped 2026-12-23). Browser job: the night run fills it.
+
+## Outreach
+- No one found yet (2026-12-24 web search). growbit.in is a field-operations firm, not confirmed as this company. Left for the night run (Part E).
