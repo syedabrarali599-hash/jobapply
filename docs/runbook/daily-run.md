@@ -151,17 +151,17 @@ Two kinds of approved job:
   with "Continue with Google" (his Gmail, no password; Abrar allowed this 2026-12-14); password- or code-only sign-ups go
   to him as an alert.
   **Night run** (local Mac task `night-login-applications`: fires every 30 min 8 pm-7 am IST and works in pieces via `scripts/night_gate.sh`: a checklist of parts (core every night; other portals and profiles on odd night-dates, LinkedIn posts and referral people on even ones, ~1 h a night), so a lid closed midway is resumed by the next fire after the laptop wakes; a run heartbeat stops two runs overlapping; the night only counts as done when every part is done or blocked; the schedule stays fixed (every 30 min, 8 pm-7 am; the task never changes its own schedule since 2026-12-23, when a failed self-restore had stopped it for 4 nights), and once a night is done the remaining fires stop at the gate; anything that needs Abrar (captcha, sign-in, stuck job, extension down) goes to his phone with `scripts/notify.sh`, since PushNotification can't reach his phone from a scheduled run): searches Naukri, Indeed,
-  foundit, Instahyre, Wellfound, Shine, Hirist and Dribbble Jobs (the last three search only) in Dia and adds new jobs as `unverified`
+  foundit, Instahyre, Wellfound, Shine, Hirist and Dribbble Jobs (the last three search only) in Chrome and adds new jobs as `unverified`
   (source `night:<site>`) for the morning run to score. It also refreshes his profile on those six
   portals (never LinkedIn) with one tiny truthful edit, after checking Enspirit/Enterpi are still
   blocked or the profile is hidden (`profile/portal_profile.md` has the text and privacy state). It also searches
   LinkedIn posts for hiring managers asking for portfolios by email (source `post:linkedin`, see
   "Hiring-post emails"), schedules approved emails and follow-ups from his Gmail, works at a slow
   human pace (`scripts/pause.sh`; ~1.5-2 h a night, Naukri: last 7 days, up to 12 searches x 3 pages, at most 60 Naukri page loads, full stop for the night at any captcha or warning; one-click "I'm interested" on up to 6 well-fitting Hyderabad design jobs a night, never a form), and fills
-  approved browser jobs (weekend hold: not on the Saturday night run; the Sunday night run fills them) in Abrar's **Dia** browser (the Claude extension runs there; tools are
+  approved browser jobs (weekend hold: not on the Saturday night run; the Sunday night run fills them) in Abrar's **Chrome** browser (switched from Dia 2026-12-24 after Dia 1.63 broke the extension; the Claude extension runs there; tools are
   named `mcp__claude-in-chrome__*`). **It never clicks the final Submit** (set by Abrar 2026-12-14: Claude's
   safety check blocks that click in the unattended run): it fills every step, writes `applications/<id>/filled.yaml`
-  (shown as "What I entered"), leaves the tab open in Dia and sends one phone alert listing the forms right after filling them; Abrar
+  (shown as "What I entered"), leaves the tab open in Chrome and sends one phone alert listing the forms right after filling them; Abrar
   presses Submit himself, usually within minutes. The night run's last part (H-submit-check, read only; it replaced the
   4 pm task on 2026-12-18) checks those tabs, the sites' "Applied" markers and Gmail, and marks the submitted ones
   `applied`, so he needn't tap Submitted (he still can). The job stays `approved` until then; a Submitted decision or

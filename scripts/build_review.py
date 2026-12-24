@@ -187,7 +187,7 @@ def src_name(s):
 def load_entered(i):
     """applications/<id>/submitted.yaml: what was typed on the submitted form (shown as "What I entered")."""
     f = ROOT / "applications" / i / "submitted.yaml"
-    if not f.exists():  # night run filled it in Dia and left Submit to Abrar
+    if not f.exists():  # night run filled it in Chrome and left Submit to Abrar
         f = ROOT / "applications" / i / "filled.yaml"
         if not f.exists():
             return None
@@ -598,7 +598,7 @@ function head(company, role, sc) {
 }
 function jobCard(j) {
   const d = decisions[j.id] || {};
-  const tag = j.auto ? '<span class="chip auto" data-tip="Claude fills and submits the form itself">Auto-submit</span>' : '<span class="chip br" data-tip="Needs a login; the night run submits it in your Dia browser">Needs your browser</span>';
+  const tag = j.auto ? '<span class="chip auto" data-tip="Claude fills and submits the form itself">Auto-submit</span>' : '<span class="chip br" data-tip="Needs a login; the night run submits it in your Chrome browser">Needs your browser</span>';
   const more = open[j.id] ? `<div class="det">
     <h3>Why you fit</h3><ul>${(j.fit || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>Things to know</h3><ul>${(j.gaps || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Nothing major.</li>'}</ul>
@@ -664,8 +664,8 @@ function approvedCard(a, i) {
   }
   const rn = `Syed_Abrar_Ali_Resume_${a.co}.pdf`, cn = `Syed_Abrar_Ali_Cover_Letter_${a.co}.pdf`;
   const self = open['self' + a.id];
-  return `<article class="card">${head(co, rest.join(' · '), '✓')}<div class="chips"><span class="chip br">Night run · your Dia browser</span></div>
-    <p class="why">${sent ? 'Submitted ✓' : 'Claude submits this in your Dia browser on the next night run (weekdays and Sunday night). Nothing to do. If it needs you (captcha, sign-in), you get a phone alert.'}</p>
+  return `<article class="card">${head(co, rest.join(' · '), '✓')}<div class="chips"><span class="chip br">Night run · your Chrome browser</span></div>
+    <p class="why">${sent ? 'Submitted ✓' : 'Claude submits this in your Chrome browser on the next night run (weekdays and Sunday night). Nothing to do. If it needs you (captcha, sign-in), you get a phone alert.'}</p>
     <div class="files">${pdf(a.resume, 'Resume', rn, `Resume · ${co}`)}${pdf(a.cover, 'Cover letter', cn, `Cover letter · ${co}`)}${link(a.url, 'Job post')}${sent ? '' : `<button class="fl ghost" data-more="self${esc(a.id)}" aria-expanded="${!!self}">${self ? 'Hide' : 'Do it yourself'}</button>`}</div>
     ${self && !sent ? `<p class="steps">Only if you'd rather apply yourself: copy the steps, paste them into Claude in Chrome, check and submit, then tap Submitted so the night run skips it.</p>` : ''}
     <div class="acts">${self && a.steps && !sent ? `<button class="b ok" data-copy="${i}">${copied === 'steps' + i ? 'Copied ✓' : 'Copy steps'}</button>` : ''}${sent ? `<button class="b on" data-id="${esc(a.id)}" data-d="approved">Submitted ✓ · Undo</button>` : `<button class="b" data-id="${esc(a.id)}" data-d="applied">I submitted it myself</button>`}</div></article>`;
@@ -747,7 +747,7 @@ function upItems() {
     if (d.decision === 'applied' || (a.auto && a.asks && a.asks.length && !d.note)) continue;
     const [co, ...rest] = a.name.split(' · ');
     const when = a.email ? 'Tonight' : a.auto ? (WEEKEND ? 'Monday' : 'Next morning') : (dow === 6 ? 'Sunday night' : 'Tonight');
-    out.push({k: 'appr', id: a.id, icon: a.email ? 'mail' : a.auto ? 'bolt' : 'moon', tip: a.email ? 'Approved email · the night run schedules it from your Gmail' : a.auto ? 'Approved · Claude submits the form on the morning run' : 'Approved · the night run submits it in your Dia browser', a: co, b: rest.join(' · '), d: when});
+    out.push({k: 'appr', id: a.id, icon: a.email ? 'mail' : a.auto ? 'bolt' : 'moon', tip: a.email ? 'Approved email · the night run schedules it from your Gmail' : a.auto ? 'Approved · Claude submits the form on the morning run' : 'Approved · the night run submits it in your Chrome browser', a: co, b: rest.join(' · '), d: when});
   }
   for (const j of D.jobs) if ((decisions[j.id] || {}).decision === 'approved')
     out.push({k: j.kind === 'email' ? 'mail' : 'job', id: j.id, icon: 'check', tip: 'Approved just now · goes out on the next run', a: j.company, b: j.title, d: 'Next run'});
@@ -813,7 +813,7 @@ function renderRuns() {
   for (const r of xs) {
     const day = r.t.slice(0, 10);
     if (day !== last) { h += `<div class="day">${esc(rel(day) === fday(day) ? fday(day) : rel(day) + ' · ' + fday(day))}</div>`; last = day; }
-    h += `<div class="run" role="button" tabindex="0" data-open="run" data-oid="${esc(r.h)}">${tipIc(r.kind === 'night' ? 'moon' : 'sun', r.kind === 'night' ? 'Night run (your laptop, Dia browser)' : 'Morning run (cloud)', 'tl')}<span class="tm">${esc(ftime(r.t))}</span><span class="rt" title="${esc(r.text)}">${r.part ? `<b>${esc(r.part)}</b> · ` : ''}${esc(r.text)}</span></div>`;
+    h += `<div class="run" role="button" tabindex="0" data-open="run" data-oid="${esc(r.h)}">${tipIc(r.kind === 'night' ? 'moon' : 'sun', r.kind === 'night' ? 'Night run (your laptop, Chrome browser)' : 'Morning run (cloud)', 'tl')}<span class="tm">${esc(ftime(r.t))}</span><span class="rt" title="${esc(r.text)}">${r.part ? `<b>${esc(r.part)}</b> · ` : ''}${esc(r.text)}</span></div>`;
   }
   $('runs').innerHTML = (h || `<div class="empty">${I('info')}Runs show up here after the next morning run.</div>`)
     + (D.runs.length > runsShown ? `<button class="more" id="morer">Show older</button>` : '');
