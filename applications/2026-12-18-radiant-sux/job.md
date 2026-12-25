@@ -30,3 +30,4 @@
 - 2026-12-19: prepared by the morning run (expected CTC 8 LPA: Senior role at a ~118-person IT services firm (mid-size)). Browser job: apply from Abrar's logged-in browser.
 - 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
 - 2026-12-25: night run (Chrome): Hirist not signed in; search for Radiant Systems Senior UX Designer shows no Hyderabad card (Hirist hides company names). Stays approved.
+- 2026-12-26: night run found the live posting on Hirist: https://www.hirist.com/j/senior-ux-designer-1690024 (Radiant Systems, Senior UX Designer, 5-10 yrs, Hyderabad, posted 16/12/2026). Apply needs a Hirist login (OTP or Google/Apple; not done by the run because sign-in may apply straight away). Tab left open for Abrar: sign in and press Apply.
