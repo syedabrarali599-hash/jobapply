@@ -292,13 +292,16 @@ for name, key in funnel_groups:
         a[1] += 1; a[2] += heard(r); a[3] += r["status"] in ("interview", "offer")
     funnel["groups"].append(dict(name=name, rows=sorted(g.values(), key=lambda x: -x[1])))
 
+from followups import queue as fu_queue  # follow-up engine: next step to reach a person for every sent job
+follow = [x for x in fu_queue() if x["step"] != "done"]
+
 pause = (ROOT / "data/email_pause.txt").read_text().strip() if (ROOT / "data/email_pause.txt").exists() else ""
 inbox_new = 0
 if (ROOT / "data/inbox.csv").exists():
     inbox_new = sum(1 for r in csv.DictReader(open(ROOT / "data/inbox.csv")) if r.get("status") == "new")
 
 data = json.dumps(dict(jobs=jobs, others=others, approved=approved, refs=refs, total=len(rows), date=date,
-                       all=all_jobs, people=people, events=events, runs=runs, replies=replies, sent=sent, funnel=funnel,
+                       all=all_jobs, people=people, events=events, runs=runs, replies=replies, sent=sent, funnel=funnel, follow=follow,
                        pause=pause, inbox=inbox_new, built=datetime.now(IST).strftime("%Y-%m-%d %H:%M")),
                   ensure_ascii=False).replace("<", "\\u003c")
 
@@ -511,6 +514,8 @@ input.in{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;b
 .fun h3{font-size:12px;font-weight:600;color:var(--faint);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
 .fun table{width:100%;border-collapse:collapse;font-size:13px}.fun td,.fun th{padding:3px 4px;text-align:right}.fun td:first-child,.fun th:first-child{text-align:left}
 .fun th{font-weight:500;color:var(--faint);font-size:11px}.fun .hi{color:var(--ok);font-weight:600}.fun .lo{color:var(--faint)}
+.fu{padding:4px 16px 16px}.fu .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.fu .chip{border:1px solid var(--line,#ddd);border-radius:999px;padding:3px 10px;font-size:12px}
+.fu table{width:100%;border-collapse:collapse;font-size:13px}.fu td{padding:5px 4px;border-top:1px solid var(--line,#eee);vertical-align:top}.fu .y{color:var(--acc);font-weight:600}.fu .lo{color:var(--faint)}
 </style></head><body>
 <div class="wrap">
 <header>
@@ -535,6 +540,7 @@ input.in{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;b
   <section class="panel st" aria-labelledby="h-score"><div class="ph" style="padding:0 0 4px"><h2 id="h-score">Match scores</h2><span class="ic tr sinfo" data-tip="How well jobs matched you, out of 100. 70+ gets prepared (60+ for big companies)." tabindex="0"></span></div><div class="bars" id="scores"></div></section>
   <section class="panel st" aria-labelledby="h-sub"><div class="ph" style="padding:0 0 4px"><h2 id="h-sub">How they get sent</h2><span class="ic tr sinfo" data-tip="For jobs to review, approved or applied: Claude submits the form, the night run uses your browser, or it goes by email." tabindex="0"></span></div><div class="bars" id="routes"></div></section>
 </div>
+<section class="panel" aria-labelledby="h-fu"><div class="ph"><h2 id="h-fu">Follow-ups <span class="c" id="c-fu"></span></h2><span class="ic tr" data-tip="Every job you applied to, day 2 to 30, and the next step to reach a person there. Yours: send the LinkedIn message or approve the email (open it in Needs you). Claude finds people for 4 jobs each morning." tabindex="0"></span></div><div class="fu" id="fu"></div></section>
 <section class="panel" aria-labelledby="h-work"><div class="ph"><h2 id="h-work">What's working <span class="c" id="c-work"></span></h2><span class="ic tr" data-tip="Only jobs that really went out (applied, interview, rejected, offer). Heard back = any answer: interview, rejection or a reply. Do more of what gets answers." tabindex="0"></span></div><div class="fun" id="work"></div></section>
 <section class="panel" aria-labelledby="h-all">
   <div class="ph"><h2 id="h-all">All jobs <span class="c" id="c-all"></span></h2></div>
@@ -871,6 +877,11 @@ function renderStats() {
   $('legend').innerHTML = cnt.filter(x => x[1]).map(([l, v, c, ss]) => `<button class="fbtn" data-fstat="${ss}" data-fl="${esc(l)}"><span><span class="dot" style="background:${c}"></span>${esc(l)}</span><b>${v}</b></button>`).join('');
   const bars = (el, pairs, color, attr) => { const mx = Math.max(1, ...pairs.map(p => p[1]));
     $(el).innerHTML = pairs.map(([l, v]) => `<${attr ? `button class="bar fbtn" ${attr}="${esc(l)}"` : 'div class="bar"'}><span>${esc(l)}</span><span class="tr"><i style="width:${v / mx * 100}%${color ? ';background:' + color : ''}"></i></span><b>${v}</b></${attr ? 'button' : 'div'}>`).join(''); };
+  /* follow-ups */
+  const FU = D.follow || [], FL = {you: 'Waiting on you', prepare: 'Claude drafts next', find: 'Claude finds a person', next: 'Find the next person', waiting: 'Sent, waiting'};
+  const fc = {}; for (const x of FU) fc[x.step] = (fc[x.step] || 0) + 1;
+  $('c-fu').textContent = FU.length ? `${fc.you || 0} waiting on you` : '';
+  $('fu').innerHTML = `<div class="chips">${Object.keys(FL).filter(k => fc[k]).map(k => `<span class="chip">${FL[k]}: <b>${fc[k]}</b></span>`).join('')}</div><table>${FU.filter(x => x.step !== 'find' || x.today).map(x => `<tr><td>${esc(x.company)}<div class="lo">${esc(x.title)} · day ${x.days}</div></td><td class="${x.step === 'you' ? 'y' : ''}">${esc(x.step === 'find' ? 'Claude finds a person this morning' : x.why)}${x.who ? `<div class="lo">${esc(x.who)}</div>` : ''}</td></tr>`).join('')}</table>`;
   /* what's working */
   const F = D.funnel || {groups: []}, pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '';
   $('c-work').textContent = F.sent ? `${F.sent} sent · ${F.heard} heard back · ${F.interviews} interview${F.interviews === 1 ? '' : 's'}` : '';

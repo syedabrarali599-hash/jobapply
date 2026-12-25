@@ -121,6 +121,12 @@ message and in the final reply.
    empty; save a working url back into the file). Any UX/UI/product/experience design role in Hyderabad
    that passes the hard filters is shortlisted from score 60 instead of 70 (the 15-a-day cap still
    applies; mark `why` "big co"). Most need an account (Workday etc.): they are browser jobs.
+   Then the **follow-up queue** (set up 2026-12-25): `python3 scripts/followups.py` lists every applied job (day 2-30)
+   by next step. Work it top down: `prepare` → draft for the found person (Referrals step 2); `find`/`next` rows
+   marked `<- today` (4 a day, newest applications first) → research people as in "Outreach for every job" and draft
+   for them in the same run. `you` and `waiting` need nothing from the run. Most applied jobs had no person at all
+   (37 of 54 on 2026-12-25): this is the main way they now get one. Its limits still apply (2 people per company,
+   ~10-email queue, public addresses only).
    Then "Outreach for every job" (people for newly approved jobs), the "Referrals" step, the "Recruitment agencies" step (targets, up to 3 agency emails,
    `docs/agencies.md`, new `data/inbox.csv` messages) and the "Design studios" step below.
 6. **Publish**: upload new PDFs with `upload_asset`, add urls to `data/review_assets.json`,
@@ -130,7 +136,7 @@ message and in the final reply.
 8. **Final reply = the notification Abrar reads on his phone.** At most 4 short lines:
    "N new applications to approve: https://claude.ai/artifact/W3x3KpgUHqzpJNJ9gNJNZe",
    then the top 1-3 as "Company - Role (score)", then "M approved, waiting to be submitted"
-   if any, "N recruiter messages on Naukri" when data/inbox.csv got new ones, and "Emails paused until <date>" while
+   if any, "K LinkedIn messages waiting for you" when followups.py has `you` rows older than 2 days, "N recruiter messages on Naukri" when data/inbox.csv got new ones, and "Emails paused until <date>" while
    data/email_pause.txt is active. If nothing new:
    "No new strong matches today." Nothing else.
 
