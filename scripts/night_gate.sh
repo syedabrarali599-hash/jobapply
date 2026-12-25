@@ -36,6 +36,7 @@ lock_read() { read -r L_EP L_ID < "$LOCK" 2>/dev/null; L_EP=${L_EP:-0}; }
 in_window() { [ "$H" -ge 20 ] || [ "$H" -lt 7 ]; }
 case "$1" in
   start)
+    python3 "$(dirname "$0")/watch_careers.py" --snapshot >/dev/null 2>&1  # fresh copy for the daytime careers watcher (launchd)
     in_window || { echo "SKIP outside 8 pm-7 am"; exit 0; }
     if [ "$(cat "$STATE/done" 2>/dev/null)" = "$KEY" ]; then echo "SKIP already ran tonight"; exit 0; fi
     if [ -f "$LOCK" ]; then lock_read

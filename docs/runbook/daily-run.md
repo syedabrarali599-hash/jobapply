@@ -90,6 +90,13 @@ message and in the final reply.
    - Weekday: `https://www.weekday.works/jobs/<kw>-jobs-in-hyderabad` for product-designer, ux-designer, ui-ux-designer
    - TimesJobs: `https://www.timesjobs.com/candidate/job-search.html?searchType=personalizedSearch&from=submit&txtKeywords=<kw>&txtLocation=Hyderabad` for ux+designer, product+designer
    - Built In: `https://builtin.com/jobs/as/india/hyderabad/design-ux`
+   - **Company careers pages** (set up 2026-12-25): `python3 scripts/watch_careers.py --add` checks the ~36 companies in
+     `data/companies.yaml` straight from their own boards and adds new Hyderabad design jobs as `unverified`
+     (source `watch:<company>`). Verify, score and prepare them first: they are fresh and often on no job board,
+     so applying the same day is the point. A `page`-type row's url is the company's careers page: open it and
+     find the posting's own link before scoring; drop headings that aren't jobs as `skipped`. Boards that fail are
+     listed in the output; note them in the commit message, never retry in a loop. The Mac also runs `--alert`
+     six times a day (launchd `com.jobapply.careers-watch`, copy in `scripts/`), which only sends phone alerts.
    Google Jobs blocks scripts with a robot check: never try to get around it; the web search above covers it.
    A site that returns 403/429 or a sign-in page from the cloud is skipped that morning with the reason in
    the commit message (never retried in a loop). Naukri, Indeed, foundit, Instahyre and Wellfound stay with

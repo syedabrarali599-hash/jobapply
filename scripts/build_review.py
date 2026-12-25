@@ -254,13 +254,51 @@ for rec in out.split("\x1e"):
 runs = sorted(log.values(), key=lambda e: e["t"], reverse=True)[:120]
 LOG.write_text(json.dumps(runs, indent=1, ensure_ascii=False) + "\n")
 
+# ---- What's working: for every job that really went out, did we hear back? Split by source,
+# role title, company size, match score, and whether we also wrote to a person there.
+SENT_ST = {"applied", "interview", "rejected", "offer"}
+replied_ids = {e["id"] for e in events if e["kind"] == "reply"}
+reached = {r["company"].strip().lower() for r in people if r["status"] in ("emailed", "sent", "replied")}
+def title_kind(t):
+    t = t.lower()
+    for k, v in (("product design", "Product Designer"), ("ui/ux", "UI/UX Designer"), ("ui ux", "UI/UX Designer"),
+                 ("ux", "UX / Experience"), ("experience", "UX / Experience"), ("visual", "Visual / UI"), ("ui", "Visual / UI")):
+        if k in t:
+            return v
+    return "Other titles"
+def size_kind(i):
+    f = ROOT / "applications" / i / "answers.yaml"
+    m = re.search(r"expected_ctc:\s*['\"]?([\d.]+)", f.read_text()) if f.exists() else None
+    if not m:
+        return "Unknown size"
+    v = float(m.group(1))
+    return "Startup (asked 7)" if v < 7.6 else "Mid-size (asked 8)" if v < 8.4 else "MNC / big (asked 8.5+)"
+def score_kind(s):
+    s = int(s) if str(s).isdigit() else 0
+    return "85 and up" if s >= 85 else "70 to 84" if s >= 70 else "Under 70"
+funnel_groups = [("Where found", lambda r: src_name(r["source"])), ("Role title", lambda r: title_kind(r["title"])),
+                 ("Company size", lambda r: size_kind(r["id"])), ("Match score", lambda r: score_kind(r["score"])),
+                 ("Also wrote to a person", lambda r: "Yes" if r["company"].strip().lower() in reached else "No, form only")]
+sent_rows = [r for r in rows if r["status"] in SENT_ST]
+def heard(r):
+    return r["status"] in ("interview", "rejected", "offer") or r["id"] in replied_ids
+funnel = dict(sent=len(sent_rows), heard=sum(heard(r) for r in sent_rows),
+              interviews=sum(r["status"] in ("interview", "offer") for r in sent_rows), groups=[])
+for name, key in funnel_groups:
+    g = {}
+    for r in sent_rows:
+        k = key(r)
+        a = g.setdefault(k, [k, 0, 0, 0])
+        a[1] += 1; a[2] += heard(r); a[3] += r["status"] in ("interview", "offer")
+    funnel["groups"].append(dict(name=name, rows=sorted(g.values(), key=lambda x: -x[1])))
+
 pause = (ROOT / "data/email_pause.txt").read_text().strip() if (ROOT / "data/email_pause.txt").exists() else ""
 inbox_new = 0
 if (ROOT / "data/inbox.csv").exists():
     inbox_new = sum(1 for r in csv.DictReader(open(ROOT / "data/inbox.csv")) if r.get("status") == "new")
 
 data = json.dumps(dict(jobs=jobs, others=others, approved=approved, refs=refs, total=len(rows), date=date,
-                       all=all_jobs, people=people, events=events, runs=runs, replies=replies, sent=sent,
+                       all=all_jobs, people=people, events=events, runs=runs, replies=replies, sent=sent, funnel=funnel,
                        pause=pause, inbox=inbox_new, built=datetime.now(IST).strftime("%Y-%m-%d %H:%M")),
                   ensure_ascii=False).replace("<", "\\u003c")
 
@@ -469,6 +507,10 @@ input.in{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;b
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}td.ro{max-width:180px}}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:minmax(0,1fr)}th.hm,td.hm{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding:4px 16px 16px}
+.fun h3{font-size:12px;font-weight:600;color:var(--faint);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.fun table{width:100%;border-collapse:collapse;font-size:13px}.fun td,.fun th{padding:3px 4px;text-align:right}.fun td:first-child,.fun th:first-child{text-align:left}
+.fun th{font-weight:500;color:var(--faint);font-size:11px}.fun .hi{color:var(--ok);font-weight:600}.fun .lo{color:var(--faint)}
 </style></head><body>
 <div class="wrap">
 <header>
@@ -493,6 +535,7 @@ input.in{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;b
   <section class="panel st" aria-labelledby="h-score"><div class="ph" style="padding:0 0 4px"><h2 id="h-score">Match scores</h2><span class="ic tr sinfo" data-tip="How well jobs matched you, out of 100. 70+ gets prepared (60+ for big companies)." tabindex="0"></span></div><div class="bars" id="scores"></div></section>
   <section class="panel st" aria-labelledby="h-sub"><div class="ph" style="padding:0 0 4px"><h2 id="h-sub">How they get sent</h2><span class="ic tr sinfo" data-tip="For jobs to review, approved or applied: Claude submits the form, the night run uses your browser, or it goes by email." tabindex="0"></span></div><div class="bars" id="routes"></div></section>
 </div>
+<section class="panel" aria-labelledby="h-work"><div class="ph"><h2 id="h-work">What's working <span class="c" id="c-work"></span></h2><span class="ic tr" data-tip="Only jobs that really went out (applied, interview, rejected, offer). Heard back = any answer: interview, rejection or a reply. Do more of what gets answers." tabindex="0"></span></div><div class="fun" id="work"></div></section>
 <section class="panel" aria-labelledby="h-all">
   <div class="ph"><h2 id="h-all">All jobs <span class="c" id="c-all"></span></h2></div>
   <div class="tools">
@@ -828,6 +871,10 @@ function renderStats() {
   $('legend').innerHTML = cnt.filter(x => x[1]).map(([l, v, c, ss]) => `<button class="fbtn" data-fstat="${ss}" data-fl="${esc(l)}"><span><span class="dot" style="background:${c}"></span>${esc(l)}</span><b>${v}</b></button>`).join('');
   const bars = (el, pairs, color, attr) => { const mx = Math.max(1, ...pairs.map(p => p[1]));
     $(el).innerHTML = pairs.map(([l, v]) => `<${attr ? `button class="bar fbtn" ${attr}="${esc(l)}"` : 'div class="bar"'}><span>${esc(l)}</span><span class="tr"><i style="width:${v / mx * 100}%${color ? ';background:' + color : ''}"></i></span><b>${v}</b></${attr ? 'button' : 'div'}>`).join(''); };
+  /* what's working */
+  const F = D.funnel || {groups: []}, pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '';
+  $('c-work').textContent = F.sent ? `${F.sent} sent · ${F.heard} heard back · ${F.interviews} interview${F.interviews === 1 ? '' : 's'}` : '';
+  $('work').innerHTML = F.groups.map(g => `<div><h3>${esc(g.name)}</h3><table><tr><th></th><th>Sent</th><th>Heard back</th><th>Interview</th></tr>${g.rows.map(([l, n, h, iv]) => `<tr><td>${esc(l)}</td><td>${n}</td><td class="${h && n >= 3 && h / n >= F.heard / Math.max(F.sent, 1) * 1.5 ? 'hi' : h ? '' : 'lo'}">${h} <span class="lo">${pct(h, n)}</span></td><td>${iv || ''}</td></tr>`).join('')}</table></div>`).join('');
   /* sources */
   const src = {}; for (const r of D.all) src[r.source] = (src[r.source] || 0) + 1;
   bars('sources', Object.entries(src).sort((a, b) => b[1] - a[1]).slice(0, 7), '', 'data-fsrc');

@@ -1,0 +1,58 @@
+# Companies the careers watcher (scripts/watch_careers.py) checks directly, every 3 h on the Mac and
+# in the morning run. Hyderabad companies with design teams; add any company Abrar wants.
+# board: greenhouse | lever | ashby | smartrecruiters (slug = board name in its URL)
+#        workday (slug = tenant/wdN/site from <tenant>.<wdN>.myworkdayjobs.com/<site>)
+#        amazon | page (url = careers page with the job list; location = where its jobs are)
+# all_hyderabad: true when the board doesn't name a city but the company hires designers only in Hyderabad.
+# pause: true to pause one (reason in a comment). `--check` shows which boards answer.
+companies:
+  # --- from jobs we already found (boards known to exist) ---
+  - {name: Fresh Prints, board: greenhouse, slug: freshprints}
+  - {name: Storable India, board: greenhouse, slug: storableindia}
+  - {name: Envoy Global, board: greenhouse, slug: envoyglobalinc}
+  - {name: Tide, board: greenhouse, slug: tide}
+  - {name: Cohere Health, board: greenhouse, slug: coherehealth}
+  - {name: HackerRank, board: greenhouse, slug: hackerrank}
+  - {name: Backbase, board: greenhouse, slug: workatbackbase}
+  - {name: Mindtickle, board: lever, slug: mindtickle}
+  - {name: Outreach, board: lever, slug: outreach}
+  - {name: Sonatype, board: lever, slug: sonatype}
+  - {name: Cyara, board: lever, slug: cyara}
+  - {name: Accurate Background, board: lever, slug: accurate}
+  - {name: AbhiBus, board: smartrecruiters, slug: AbhiBus, all_hyderabad: true}
+  - {name: Amazon, board: amazon}
+  - {name: Salesforce, board: workday, slug: salesforce/wd12/External_Career_Site}
+  # --- big companies with design teams in Hyderabad ---
+  - {name: Novartis, board: workday, slug: novartis/wd3/Novartis_Careers}
+  - {name: NVIDIA, board: workday, slug: nvidia/wd5/NVIDIAExternalCareerSite, pause: true}  # Workday answers 429 (refuses scripts) 2026-12-25
+  - {name: Wells Fargo, board: workday, slug: wf/wd1/WellsFargoJobs}
+  - {name: S&P Global, board: workday, slug: spgi/wd5/SPGI_Careers}
+  - {name: Medtronic, board: workday, slug: medtronic/wd1/MedtronicCareers, pause: true}  # Workday answers 429 (refuses scripts) 2026-12-25
+  - {name: Pegasystems, board: workday, slug: pega/wd3/Pegasystems, pause: true}  # Workday site name wrong (422); find the real one from its careers link
+  - {name: Thomson Reuters, board: workday, slug: thomsonreuters/wd5/External_Career_Site}
+  - {name: Warner Bros. Discovery, board: workday, slug: warnerbros/wd5/global}
+  - {name: Broadridge, board: workday, slug: broadridge/wd5/Careers, pause: true}  # Workday answers 429 (refuses scripts) 2026-12-25
+  - {name: Qualcomm, board: workday, slug: qualcomm/wd5/External, pause: true}  # Workday site name wrong (422); find the real one from its careers link
+  - {name: Mastercard, board: workday, slug: mastercard/wd1/CorporateCareers, pause: true}  # Workday answers 429 (refuses scripts) 2026-12-25
+  - {name: Intercontinental Exchange, board: workday, slug: ice/wd1/ICE, pause: true}  # Workday site name wrong (422); find the real one from its careers link
+  - {name: ServiceNow, board: smartrecruiters, slug: ServiceNow}
+  - {name: Visa, board: smartrecruiters, slug: Visa}
+  - {name: Bosch, board: smartrecruiters, slug: BoschGroup}
+  - {name: Freshworks, board: smartrecruiters, slug: Freshworks}
+  # --- product companies and startups in Hyderabad (guesses; --check keeps the ones that answer) ---
+  - {name: Zenoti, board: greenhouse, slug: zenoti}
+  - {name: Zeta, board: lever, slug: zeta}
+  - {name: Hevo Data, board: lever, slug: hevodata}
+  - {name: Synchrony, board: workday, slug: synchronyfinancial/wd5/careers}
+  - {name: Experian, board: workday, slug: experian/wd5/Experian_Careers, pause: true}  # Workday site name wrong (422); find the real one from its careers link
+  - {name: Invesco, board: workday, slug: invesco/wd1/IVZ}
+  # --- careers pages without a JSON board ---
+  - {name: Keka HR, board: page, url: "https://hr.keka.com/careers/", location: Hyderabad}
+  - {name: Lemon Yellow, board: page, url: "https://lydesign.keka.com/careers/", location: Hyderabad}
+  - {name: Divami Design Labs, board: page, url: "https://divami.zohorecruit.in/jobs/Careers", location: Hyderabad}
+  - {name: Google, board: page, url: "https://www.google.com/about/careers/applications/jobs/results/?q=designer&location=Hyderabad%2C%20Telangana%2C%20India", location: Hyderabad}
+  - {name: Microsoft, board: page, url: "https://jobs.careers.microsoft.com/global/en/search?q=designer&lc=Hyderabad%2C%20Telangana%2C%20India", location: Hyderabad, pause: true}  # page ignores the search filter (shows jobs worldwide); needs its own reader
+  - {name: Uber, board: page, url: "https://jobs.uber.com/en/jobs/?location=IND-Telangana-Hyderabad&query=designer", location: Hyderabad, pause: true}  # job list does not render for scripts
+  - {name: Darwinbox, board: page, url: "https://darwinbox.com/careers", location: Hyderabad}
+  - {name: HighRadius, board: page, url: "https://www.highradius.com/careers/", location: Hyderabad}
+  - {name: Phenom, board: page, url: "https://www.phenom.com/careers", location: Hyderabad}
