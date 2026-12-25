@@ -11,7 +11,11 @@ Steps, in the order a job moves through them (window: day 2 to day 30 after appl
   you       a draft waits on Abrar: approve the email, or send the LinkedIn message himself
   waiting   email scheduled/sent or LinkedIn sent; the one follow-up comes 6 days after (existing machinery)
   next      the person never answered (no_reply / follow-up + 7 days) and no one else is open -> next person
-  done      someone replied, interview/rejected/offer, or past day 30
+            (a LinkedIn connect not accepted in 7 days counts as no answer: switch to email)
+Email first (Abrar 2026-12-25): LinkedIn only messages contacts, so requests sit unaccepted and lose context.
+For find / prepare / next, look for a public email (recruiter, hiring manager, careers@/hr@ on the company's
+own pages) first; a LinkedIn card only when no email exists.
+  done      `no-outreach` in the job's notes (company asks not to be contacted), someone replied, interview/rejected/offer, or past day 30
 """
 import csv, json, re, sys
 from datetime import date
@@ -23,6 +27,7 @@ OPEN = {"prepared", "approved", "scheduled", "emailed", "sent", "accepted", "nud
 WAIT = {"scheduled", "emailed", "sent", "accepted", "nudged"}
 SENT = {"applied", "interview", "rejected", "offer"}
 FIND_PER_DAY = 4
+CONNECT_DAYS = 7   # LinkedIn request not accepted after this many days -> email instead
 
 
 def co(s):
@@ -62,9 +67,13 @@ def queue(today=None):
         mine = [p for p in people if p["job_id"] == j["id"] or co(p["company"]) == co(j["company"])]
         jm = meta(ROOT / "applications" / j["id"] / "meta.yaml")
         replied = jm.get("reply") or any(p["status"] in ("replied", "referred") for p in mine)
-        open_ = [p for p in mine if p["status"] in OPEN]
+        stale = [p for p in mine if p["channel"] == "linkedin" and p["status"] == "sent"
+                 and (today - (ymd(p["last_update"]) or today)).days >= CONNECT_DAYS]
+        open_ = [p for p in mine if p["status"] in OPEN and p not in stale]
         who = ", ".join(f'{p["name"]} ({p["channel"] or "?"}, {p["status"]})' for p in (open_ or mine)[:3])
-        if j["status"] != "applied" or replied:
+        if "no-outreach" in j["notes"]:
+            step, why = "done", "company asks not to contact employees"
+        elif j["status"] != "applied" or replied:
             step, why = "done", "replied" if replied else j["status"]
         elif days > 30:
             step, why = "done", "past day 30"
@@ -73,18 +82,24 @@ def queue(today=None):
         elif any(p["status"] in ("prepared", "approved") for p in open_):
             p = next(p for p in open_ if p["status"] in ("prepared", "approved"))
             step = "you"
-            why = ("send this LinkedIn message" if p["channel"] == "linkedin" else
+            why = ("send the LinkedIn connect, then tap Sent connect" if p["channel"] == "linkedin" else
                    "approve this email" if p["status"] == "prepared" else "approved; the night run schedules it")
             if p["status"] == "approved":
                 step = "waiting"
+        elif any(p["status"] == "sent" and p["channel"] == "linkedin" for p in open_):
+            p = next(p for p in open_ if p["status"] == "sent" and p["channel"] == "linkedin")
+            d = (today - (ymd(p["last_update"]) or today)).days
+            step, why = "waiting", f"LinkedIn connect sent {d} day{'s' * (d != 1)} ago; email instead if not accepted by day {CONNECT_DAYS}"
         elif any(p["status"] in WAIT for p in open_):
             step, why = "waiting", "sent or scheduled; one follow-up after 6 days"
         elif any(p["status"] == "found" for p in mine):
-            step, why = "prepare", "person found, nothing drafted yet"
+            step, why = "prepare", "person found, nothing drafted yet; email if they have a public address"
+        elif stale:
+            step, why = "next", f"LinkedIn connect not accepted in {CONNECT_DAYS} days; find a public email instead"
         elif mine:
-            step, why = "next", "no one answered; find the next person"
+            step, why = "next", "no one answered; find the next person (email first)"
         else:
-            step, why = "find", "no person at this company yet"
+            step, why = "find", "no person yet; look for a public email first, LinkedIn only if none"
         out.append(dict(id=j["id"], company=j["company"], title=j["title"], applied=a.isoformat(), days=days,
                         step=step, why=why, who=who))
     # find: newest applications first (a fresh application is when a nudge helps most); cap per day

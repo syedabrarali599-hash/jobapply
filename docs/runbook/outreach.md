@@ -79,7 +79,17 @@ Morning run, "Referrals" step (after preparing jobs, before publishing):
    only facts from profile/resume.yaml. Status `prepared`.
 3. Email follow-up: same rule as hiring-post emails (followup.md, `--followup` card, one only).
 4. LinkedIn: no follow-up file needed; the page shows the Nudge once if "Accepted" is 4+ days old with no
-   "Replied". After 14 days in `sent` with no accept, set `no_reply`.
+   "Replied". After **7 days** in `sent` with no accept (last_update = the Sent connect date), set `no_reply`
+   and treat the job as `next` in `followups.py`: look for a public email for someone else there.
+
+**Email first (Abrar 2026-12-25).** LinkedIn only lets him message contacts, so connects sit unaccepted and
+he loses track of them. For every person found for an applied job (follow-up queue, referrals, recruiters),
+look for an email written out in full on a public page first (their own page or post, the company's careers/
+contact/about page, a hiring post; careers@ / hr@ count) and use channel `email`. Make a LinkedIn card only
+when no such email exists. Gmail limits in "Email safety" still apply. On the review page the LinkedIn
+button is "Sent connect" (saves the date); Outreach → "LinkedIn requests" lists every connect by stage.
+If a posting asks candidates not to contact employees (StarRez does), add `no-outreach: <reason>` to that
+job's jobs.csv notes: the follow-up queue then leaves it alone.
 
 Review page: a "Referrals" section. Email ones = Email card labelled "Referral email". LinkedIn ones =
 profile link, job link, the messages for the current step with Copy buttons, and Sent / Accepted /

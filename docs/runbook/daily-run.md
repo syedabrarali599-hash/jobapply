@@ -126,7 +126,8 @@ message and in the final reply.
    marked `<- today` (4 a day, newest applications first) → research people as in "Outreach for every job" and draft
    for them in the same run. `you` and `waiting` need nothing from the run. Most applied jobs had no person at all
    (37 of 54 on 2026-12-25): this is the main way they now get one. Its limits still apply (2 people per company,
-   ~10-email queue, public addresses only).
+   ~10-email queue, public addresses only). **Email first**: find a public email before making any LinkedIn card;
+   a LinkedIn connect not accepted in 7 days makes the job `next` again (outreach.md "Referrals" step 4).
    Then "Outreach for every job" (people for newly approved jobs), the "Referrals" step, the "Recruitment agencies" step (targets, up to 3 agency emails,
    `docs/agencies.md`, new `data/inbox.csv` messages) and the "Design studios" step below.
 6. **Publish**: upload new PDFs with `upload_asset`, add urls to `data/review_assets.json`,

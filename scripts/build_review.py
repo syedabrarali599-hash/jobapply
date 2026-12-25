@@ -18,7 +18,8 @@ Referrals (data/referrals.csv + referrals/<id>/meta.yaml) show in a Referrals se
   channel email    -> a "Referral email" card ("Studio email" for ref-studio-*, "Agency email" for ref-agency-*) from referrals/<id>/email.md (status prepared; follow-up as above)
   channel linkedin -> profile link, the messages in referrals/<id>/linkedin.md ("## Connection note",
                       "## No note", "## After accept", "## Referral blurb", "## Nudge") with Copy buttons, and
-                      Sent / Accepted / Replied / Skip (+ Nudge sent) buttons. Shown while status is prepared,
+                      Sent connect / Accepted / Replied / Skip (+ Nudge sent) buttons; a request not accepted in
+                      7 days is flagged "switch to email". Outreach has a "LinkedIn requests" tab listing them all. Shown while status is prepared,
                       sent, accepted or nudged. Their decision doc keeps <decision>_at times, e.g. accepted_at.
   A company's referral cards sit together under a header; with 2+ undecided emails it offers "Approve all".
   referrals/<id>/meta.yaml `label:` (e.g. "Recruiter email") overrides the card label.
@@ -148,7 +149,7 @@ for r in (csv.DictReader(open(ref_csv)) if ref_csv.exists() else []):
     job = job_by_id.get(r["job_id"], {})
     base = dict(id=r["id"], company=r["company"], person=r["name"], title=r["title"], profile=r["linkedin_url"],
                 job=job.get("title", ""), job_url=job.get("url", ""), job_id=r["job_id"], why=m.get("why", ""), channel=r["channel"],
-                status=r["status"])
+                status=r["status"], since=r["last_update"])
     if r["channel"] == "email":
         follow = (r["status"] == "emailed" and (d / "followup.md").exists()
                   and not m.get("followup_sent") and not m.get("followup_scheduled") and not m.get("reply"))
@@ -775,12 +776,19 @@ function emailCard(j) {
     ${actions(j.id, d, [j.followup ? 'Approve follow-up' : 'Approve email', 'approved'])}</article>`;
 }
 const MSG = {note: 'Connection note', nonote: 'If you connect without a note: first message after they accept', followup: 'After they accept', blurb: 'Blurb for their referral form', nudge: 'Nudge (no reply after 4 days)'};
+const CONNECT_DAYS = 7;
 const liState = r => { const d = decisions[r.id] || {}, st = d.decision || r.status || 'prepared';
-  const days = d.accepted_at ? (Date.now() - Date.parse(d.accepted_at)) / 864e5 : 0; return {d, st, nudge: st === 'accepted' && days >= 4}; };
+  const days = d.accepted_at ? (Date.now() - Date.parse(d.accepted_at)) / 864e5 : 0;
+  const sentOn = d.sent_at || (r.status === 'sent' && r.since ? r.since + 'T12:00:00+05:30' : '');
+  const sentDays = sentOn ? Math.floor((Date.now() - Date.parse(sentOn)) / 864e5) : 0;
+  return {d, st, nudge: st === 'accepted' && days >= 4, sentOn, sentDays, stale: st === 'sent' && sentOn && sentDays >= CONNECT_DAYS}; };
+const agoTxt = n => n <= 0 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago';
 function liCard(r) {
-  const {d, st, nudge} = liState(r);
+  const {d, st, nudge, sentOn, sentDays, stale} = liState(r);
   const show = st === 'prepared' ? ['note', 'nonote'] : st === 'accepted' ? ['followup', 'blurb'].concat(nudge ? ['nudge'] : []) : [];
-  const state = {prepared: 'Send a connection request with this note (or without one), then tap Sent.', sent: 'Waiting for them to accept. Tap Accepted when they do.',
+  const state = {prepared: 'Send a connection request with this note (or without one), then tap Sent connect so you never lose track of it.',
+    sent: stale ? `Connect sent ${agoTxt(sentDays)} and not accepted. Claude switches this job to email (a public address) or another person. Tap Accepted if they did accept.`
+      : `Connect sent ${sentOn ? agoTxt(sentDays) : ''}. Waiting for them to accept; tap Accepted when they do. After ${CONNECT_DAYS} days with no accept, Claude switches to email.`,
     accepted: nudge ? 'No reply after 4 days: send the nudge once, then tap Nudge sent.' : 'They accepted: send the message with the blurb, then wait for a reply.',
     nudged: 'Nudge sent. Tap Replied if they answer.', replied: 'They replied ✓ Add a note if they referred you.', skipped: 'Skipped.'}[st] || '';
   const msgs = show.filter(k => r.msgs[k]).map(k => `<div class="msg"><div class="h"><span><b>${MSG[k]}</b> · ${r.msgs[k].length} chars</span><button class="b" data-rcopy="${esc(r.id)}" data-k="${k}">${copied === r.id + k ? 'Copied ✓' : 'Copy'}</button></div><div class="body">${esc(r.msgs[k])}</div></div>`).join('');
@@ -789,7 +797,7 @@ function liCard(r) {
     <p class="why">${esc(r.why)}</p>
     <div class="files">${link(r.profile, 'Their profile')}${link(r.job_url, 'Job post')}</div>
     <p class="steps">${state}</p>${msgs}
-    <div class="acts">${b('sent', 'Sent')}${b('accepted', 'Accepted')}${nudge || st === 'nudged' ? b('nudged', 'Nudge sent') : ''}${b('replied', 'Replied')}${b('skipped', 'Skip')}</div>
+    <div class="acts">${b('sent', 'Sent connect')}${b('accepted', 'Accepted')}${nudge || st === 'nudged' ? b('nudged', 'Nudge sent') : ''}${b('replied', 'Replied')}${b('skipped', 'Skip')}</div>
     <input class="in" id="n-${esc(r.id)}" data-draft="${esc(r.id)}" placeholder="Note for Claude, e.g. 'referred me'" value="${noteVal(r.id, d)}" aria-label="Note"></article>`;
 }
 const refCard = r => r.kind === 'email' ? emailCard(r) : liCard(r);
@@ -891,7 +899,7 @@ function needItems() {
     out.push({g: 'ask', k: 'appr', id: a.id, icon: 'q', tip: 'Approved, but the form asks something only you can answer', a: a.name.split(' · ')[0], b: `${a.name.split(' · ').slice(1).join(' · ')} · ${a.asks.length} question${a.asks.length > 1 ? 's' : ''}`, sc: '', done: false});
   return out.sort((x, y) => x.done - y.done);
 }
-const NEED_GROUPS = [['app', 'Applications to approve', 'None right now. New ones arrive after the morning run.'], ['mail', 'Emails to approve', 'None right now.'], ['li', 'LinkedIn messages to send', 'None right now.'], ['ask', 'Answers needed', '']];
+const NEED_GROUPS = [['app', 'Applications to approve', 'None right now. New ones arrive after the morning run.'], ['mail', 'Emails to approve', 'None right now.'], ['li', 'LinkedIn to send', 'None right now.'], ['ask', 'Answers needed', '']];
 function upItems() {
   const out = [];
   for (const a of D.approved || []) {
@@ -907,8 +915,8 @@ function upItems() {
     out.push({k: 'ref', id: r.id, icon: 'check', tip: 'Approved email · the night run sends it from your Gmail (5 a night)', a: `${r.person ? r.person + ' · ' : ''}${r.company}`, b: `${refKindLabel(r)} · ${forLine(r)}`, d: 'Tonight'});
   for (const e of D.events) if (e.kind === 'sched' || (e.kind === 'follow' && e.date >= TODAY))
     out.push({k: 'ev', id: e.id, icon: e.kind === 'sched' ? 'send' : 'reply', tip: e.kind === 'sched' ? 'Scheduled in your Gmail, not sent yet. Counts as applied once the night run sees it in Sent.' : 'Follow-up due if they have not replied', a: e.text.split(' · ')[0], b: (e.kind === 'sched' ? 'Email scheduled · ' : 'Follow-up · ') + e.text.split(' · ').slice(1).join(' · '), d: e.date >= TODAY ? rel(e.date) : 'Checking', sort: e.date});
-  for (const r of D.refs || []) if (!isEmailRef(r) && ['sent', 'nudged'].includes(liState(r).st))
-    out.push({k: 'ref', id: r.id, icon: 'clock', tip: 'Waiting on LinkedIn · open it and tap Accepted when they accept', a: `${r.person} · ${r.company}`, b: `Waiting to accept · ${forLine(r)}`, d: ''});
+  for (const r of D.refs || []) if (!isEmailRef(r) && ['sent', 'nudged'].includes(liState(r).st)) { const L = liState(r);
+    out.push({k: 'ref', id: r.id, icon: 'clock', tip: L.stale ? `Not accepted in ${CONNECT_DAYS} days · switching to email` : 'Waiting on LinkedIn · open it and tap Accepted when they accept', a: `${r.person} · ${r.company}`, b: `${L.st === 'nudged' ? 'Nudge sent' : L.stale ? 'Not accepted · switching to email' : 'Waiting to accept'} · ${forLine(r)}`, d: L.st === 'sent' && L.sentOn ? 'Sent ' + agoTxt(L.sentDays) : ''}); }
   return out;
 }
 function rowHtml(x) {
@@ -993,7 +1001,7 @@ function renderHome(need, M) {
   const B = [['applied', 'Applied', M.applied, `of ${D.all.length} jobs checked`], ['emails', 'Emails sent', M.emailed, M.sch.length ? `${M.sch.length} scheduled` : 'from your Gmail'],
     ['replies', 'Replies', M.replies, M.rate], ['interviews', 'Interviews', M.iv, M.iv ? '' : 'none yet']];
   $('h-big').innerHTML = B.map(([k, l, v, s]) => `<button data-open="list" data-oid="${k}" aria-label="${l}: ${v}. Show the list"><span class="l">${l}</span><span class="n">${v}</span><span class="s">${esc(s)}</span></button>`).join('');
-  const G = [['app', 'Applications to approve', 'approve', 'form'], ['ask', 'Answers needed', 'approve', 'q'], ['mail', 'Emails to approve', 'outreach', 'mail'], ['li', 'LinkedIn messages to send', 'outreach', 'in']];
+  const G = [['app', 'Applications to approve', 'approve', 'form'], ['ask', 'Answers needed', 'approve', 'q'], ['mail', 'Emails to approve', 'outreach', 'mail'], ['li', 'LinkedIn to send', 'outreach', 'in']];
   const go = G.map(([g, l, p, ic]) => { const c = cntG(need, g); return c ? `<a class="go hot" href="#${p}">${I(ic)}${l}<span class="n2">${c}</span>${I('chev')}</a>` : ''; }).join('');
   $('c-need2').textContent = n || '';
   $('h-need').innerHTML = go ? go + `<div class="sub">First up</div>` + M.left.slice(0, 3).map(rowHtml).join('') : none('Nothing waiting on you. New items arrive after the morning run.');
@@ -1032,11 +1040,25 @@ function renderApprove(need, M) {
 }
 
 /* ---------- outreach ---------- */
-const OTABS = [['todo', 'To do'], ['follow', 'Follow-ups'], ['waiting', 'Scheduled & waiting'], ['sent', 'Sent'], ['replies', 'Replies'], ['pipe', 'Pipeline']];
+const OTABS = [['todo', 'To do'], ['follow', 'Follow-ups'], ['li', 'LinkedIn requests'], ['waiting', 'Scheduled & waiting'], ['sent', 'Sent'], ['replies', 'Replies'], ['pipe', 'Pipeline']];
 function fuHtml(FU) {
   const FL = {you: 'Waiting on you', prepare: 'Claude drafts next', find: 'Claude finds a person', next: 'Find the next person', waiting: 'Sent, waiting'};
   const fc = {}; for (const x of FU) fc[x.step] = (fc[x.step] || 0) + 1;
   return `<p class="lede">Every job you applied to (day 2 to 30) and the next step to reach a person there. Claude finds people for 4 jobs each morning, newest first.</p><div class="fu"><div class="chips">${Object.keys(FL).filter(k => fc[k]).map(k => `<span class="chip">${FL[k]}: <b>${fc[k]}</b></span>`).join('')}</div><table><tbody>${FU.filter(x => x.step !== 'find' || x.today).map(x => `<tr data-open="row" data-oid="${esc(x.id)}" tabindex="0"><td>${esc(x.company)}<div class="lo">${esc(x.title)} · day ${x.days}</div></td><td class="${x.step === 'you' ? 'y' : ''}">${esc(x.step === 'find' ? 'Claude finds a person this morning' : x.why)}${x.who ? `<div class="lo">${esc(x.who)}</div>` : ''}</td></tr>`).join('')}</tbody></table>${fc.find > FU.filter(x => x.step === 'find' && x.today).length ? `<p class="lede" style="padding:10px 0 0">${fc.find - FU.filter(x => x.step === 'find' && x.today).length} more applied jobs wait their turn for a person.</p>` : ''}</div>`;
+}
+function liGroups() {
+  const xs = (D.refs || []).filter(r => !isEmailRef(r)).map(r => ({r, L: liState(r)}));
+  const it = ({r, L}, d) => ({k: 'ref', id: r.id, icon: 'in', a: `${r.person} · ${r.company}`, b: forLine(r), d});
+  return [
+    ['Waiting to accept', 'You sent these. Tap Accepted on the card when they accept.', xs.filter(x => x.L.st === 'sent' && !x.L.stale).sort((a, b) => b.L.sentDays - a.L.sentDays).map(x => it(x, x.L.sentOn ? 'Sent ' + agoTxt(x.L.sentDays) : 'Sent'))],
+    ['Accepted: send the message', 'They are contacts now. Open the card, copy the message and send it.', xs.filter(x => x.L.st === 'accepted').map(x => it(x, x.L.nudge ? 'Nudge due' : 'Accepted'))],
+    ['To send', 'Not sent yet. Send the connect, then tap Sent connect.', xs.filter(x => x.L.st === 'prepared').map(x => it(x, ''))],
+    [`Not accepted in ${CONNECT_DAYS} days`, 'Claude moves these jobs to email or another person on the next morning run.', xs.filter(x => x.L.stale).map(x => it(x, 'Sent ' + agoTxt(x.L.sentDays)))]];
+}
+function liHtml() {
+  const G = liGroups();
+  return `<p class="lede">Every LinkedIn connect: who it went to, for which job and when. Email comes first now; LinkedIn is only for people with no public email.</p>` +
+    G.map(([l, hint, xs], i) => `<div class="sub">${esc(l)}<b>${xs.length || ''}</b></div>` + (xs.length ? `<p class="lede" style="padding:0 0 6px">${esc(hint)}</p><div class="list">${cap('oli' + i, xs, 10)}</div>` : `<div class="none">None.</div>`)).join('');
 }
 function pipeHtml() {
   const P2 = D.people, named = P2.filter(p => p.name);
@@ -1056,14 +1078,15 @@ function renderOutreach(need, M) {
     {otab: 'follow', ic: 'reply', l: 'Follow-ups', n: M.FU.length, s: fuYou ? `${fuYou} waiting on you` : 'applied jobs, day 2 to 30'},
     {key: 'emails', ic: 'send', l: 'Emails sent', n: M.emailed, s: M.sch.length ? `${M.sch.length} scheduled` : 'from your Gmail'},
     {key: 'replies', ic: 'talk', l: 'Replies', n: M.replies, s: M.rate}].map(tile).join('');
-  const c = {todo: todo.filter(x => !x.done).length, follow: M.FU.length, waiting: waiting.length, sent: sent.length, replies: reps.length};
+  const c = {todo: todo.filter(x => !x.done).length, follow: M.FU.length, li: liGroups()[0][2].length + liGroups()[1][2].length, waiting: waiting.length, sent: sent.length, replies: reps.length};
   $('o-seg').innerHTML = OTABS.map(([k, l]) => `<button data-otab="${k}" aria-pressed="${oTab === k}">${l}${c[k] ? `<span class="bdg${k === 'todo' ? '' : ' q'}">${c[k]}</span>` : ''}</button>`).join('');
   const title = OTABS.find(x => x[0] === oTab)[1];
   let body = '';
-  if (oTab === 'todo') body = [['mail', 'Emails to approve', 'Approve or edit each one; the night run sends it from your Gmail.'], ['li', 'LinkedIn messages to send', 'Copy the note, send it on LinkedIn, then tap Sent.']].map(([g, l, hint]) => {
+  if (oTab === 'todo') body = [['mail', 'Emails to approve', 'Approve or edit each one; the night run sends it from your Gmail.'], ['li', 'LinkedIn connects to send', 'Copy the note, send the connect on LinkedIn, then tap Sent connect.']].map(([g, l, hint]) => {
     const xs = todo.filter(x => x.g === g), n = xs.filter(x => !x.done).length;
     return `<div class="sub">${esc(l)}<b>${n || ''}</b></div>` + (xs.length ? cap('o' + g, xs, 8) : `<div class="none">None right now.</div>`); }).join('');
   else if (oTab === 'follow') body = fuHtml(M.FU);
+  else if (oTab === 'li') body = liHtml();
   else if (oTab === 'waiting') body = waiting.length ? `<p class="lede">Scheduled in your Gmail, follow-ups coming due, and LinkedIn requests waiting to be accepted.</p><div class="list">${cap('owait', waiting, 15)}</div>` : none('Nothing scheduled or waiting.');
   else if (oTab === 'sent') body = sent.length ? `<div class="list">${cap('osent', sent, 15)}</div>` : none('No emails sent yet.');
   else if (oTab === 'replies') body = reps.length ? `<div class="list">${cap('orep', reps, 15)}</div>` : none('No replies yet. Follow-ups go out after 6 days.');
