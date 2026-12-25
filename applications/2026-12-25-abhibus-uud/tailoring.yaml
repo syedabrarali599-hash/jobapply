@@ -1,0 +1,41 @@
+headline: UI/UX Designer | Mobile-First and Travel Booking Experiences
+summary: UI/UX Designer with 3 years at Enspirit, designing mobile-first consumer flows, a corporate travel booking platform and responsive
+  web products for clients including Nike and BMI. I take work end to end, from user flows, wireframes and usability testing to polished,
+  accessible (WCAG) UI and developer handoff, and I build and extend design systems in Figma with components, Auto Layout and Variables.
+experience_bullet_order:
+- 0
+- 2
+- 1
+- 3
+project_order:
+- nike
+- encore
+- bmi
+- website
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  - 2
+  encore:
+  - 0
+  - 1
+  bmi:
+  - 0
+  - 1
+  website:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Mobile-First Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Usability Testing
+  - Responsive Design
+  - Accessibility (WCAG)
+  Systems:
+  - Design Systems
+  - Component Libraries
+  - Figma Variables

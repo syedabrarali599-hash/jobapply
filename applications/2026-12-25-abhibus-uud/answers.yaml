@@ -1,0 +1,35 @@
+platform: 'SmartRecruiters (no login, but a robot check on the form: browser job)'
+apply_url: https://jobs.smartrecruiters.com/AbhiBus/744000168864319-ui-ux-designer
+full_name: Syed Abrar Ali
+first_name: Syed Abrar
+last_name: Ali
+email: syedabrarali599@gmail.com
+phone: +91 9121478439
+country: India
+current_location: Hyderabad, Telangana, India
+total_experience: 3 years
+current_employer: Enspirit (formerly Enterpi)
+current_title: UI/UX Designer
+current_ctc: 4.2 LPA
+current_salary_inr: 420000
+notice_period: 15-20 days
+available_to_join_days: 20
+willing_to_relocate: 'Yes'
+work_location: Hyderabad
+preferred_location: Hyderabad
+authorized_to_work_in_india: 'Yes'
+requires_sponsorship: 'No'
+gender: Male
+portfolio: https://syedabrar.framer.website
+linkedin: https://linkedin.com/in/syedabrar23
+resume_file: Syed_Abrar_Ali_Resume.pdf (this folder)
+cover_letter_file: Syed_Abrar_Ali_Cover_Letter.pdf (this folder)
+ai_tools_used: Claude, ChatGPT, Figma AI (examples in profile/ai_usage.md)
+highest_education: B.Tech Mechanical Engineering, MLR Institute of Technology and Management (MLRITM), Dundigal, Hyderabad, 2020-2023
+expected_ctc: '8 LPA (AbhiBus: 201-500 people, mid-size, part of listed ixigo; no range in the posting); free text: 7-10 LPA, negotiable
+  based on the role'
+expected_salary_inr: 800000
+reason_for_change: ASK
+other_questions: ASK if the form asks anything not covered here
+how_did_you_hear: LinkedIn
+shipped_mobile_app: ASK (posting wants at least one shipped mobile app; resume shows mobile-first flows only)
