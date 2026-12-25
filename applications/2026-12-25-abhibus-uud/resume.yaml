@@ -31,7 +31,6 @@ experience:
   - Present design decisions to clients and stakeholders and refine them based on feedback. Clients include Nike and BMI (Broadcast Music, Inc.).
   - Work within existing design systems and add new components when needed, in Figma with auto layout, components, variants and Variables.
   - Share clear specs with developers and review builds before release so the product matches the design. Follow WCAG on every project.
-projects_intro: Client work at Enspirit
 projects:
 - id: encore
   name: Encore
