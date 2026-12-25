@@ -116,6 +116,7 @@ architecture, design system...), never a wall of jargon. And a term only goes in
 Seeneemaa's research was looking into the industry and the existing screens, not user interviews.
 
 ## Confirmed skills and limits (Abrar, 2026-12-25)
+- Job title is **UI/UX Designer** (not Jr.), confirmed 2026-12-25. The old Framer About page said "Jr.": wrong.
 - Uses Figma variants; reviews builds with developers before release.
 - Has NOT done user interviews: never claim them (usability testing yes, Nike).
 - Rive and HTML/CSS: not claimed.
