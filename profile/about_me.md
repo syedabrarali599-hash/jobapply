@@ -9,7 +9,7 @@ Date of birth is kept only on this Mac, in `profile/private.yaml` (gitignored, s
 - Full name: Syed Abrar Ali · preferred name: Abrar
 - Location: Hyderabad, Telangana, India
 - Email syedabrarali599@gmail.com · mobile +91 9121478439
-- Portfolio https://syedabrar.framer.website · LinkedIn https://linkedin.com/in/syedabrar23 ·
+- Portfolio https://syed-abrar-portfolio.vercel.app · LinkedIn https://linkedin.com/in/syedabrar23 ·
   Dribbble https://dribbble.com/designerabrar
 - Current: UI/UX Designer at Enspirit (formerly Enterpi), Hyderabad
 
