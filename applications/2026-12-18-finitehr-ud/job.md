@@ -33,3 +33,4 @@ Abrar tapped "Prepare it" on the review page, which overrides the score cut-off 
 - 2026-12-18: found (Shine card ~2026-12-16 (skills ExtJS, AngularJS, Photoshop, Illustrator). Shine fails from the cloud; web search found the same FiniteHR UX Designer JD on Built In (client Furdo, Bangalore/Hyderabad, posted ~4 months ago), used as the likely JD. Browser job: open it on Shine in Dia and check the client and location there.)
 - 2026-12-19: prepared by the morning run after Abrar tapped Prepare (expected CTC 7 LPA (client is an early-stage start-up via a staffing firm)).
 - 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
+- 2026-12-26: applied 2026-12-21. Proof: Shine email "Your applications on Shine for 21 December 2026" (21 Dec 12:50) lists it; applied 2026-12-21 on Shine, not by a night run (no fill logged), so most likely Abrar himself. Shine job page shows "You already applied to this job" (checked for Trigent).

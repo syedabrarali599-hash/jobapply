@@ -1,0 +1,10 @@
+filled: 2026-12-26 00:08 IST
+how: night run, Chrome (Shine Apply Now, signed in)
+where: https://www.shine.com/jobs/ai-product-designer/hj-software-private-limited/20195672
+exact: true
+note: Shine's Apply Now sends the application straight away with your Shine profile and the resume on file there; there is no form before it. The posting is open in Chrome on the Apply Now button; pressing it is your Submit.
+answers:
+  - q: Resume
+    a: the resume on your Shine profile (prefilled)
+  - q: Profile details (name, contact, experience, current/expected CTC, notice period)
+    a: from your Shine profile (prefilled)

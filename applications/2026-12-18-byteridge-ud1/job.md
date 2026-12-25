@@ -35,3 +35,4 @@ Abrar tapped "Prepare it" on the review page, which overrides the score cut-off 
 
 ## Outreach
 - 2026-12-23: no named HR or designer with a public contact found; night run Part E
+- 2026-12-26: applied 2026-12-21. Proof: Shine email "Your applications on Shine for 21 December 2026" (21 Dec 12:50) lists it; applied 2026-12-21 on Shine, not by a night run (no fill logged), so most likely Abrar himself. Shine job page shows "You already applied to this job" (checked for Trigent).

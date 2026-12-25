@@ -32,3 +32,4 @@ Abrar tapped "Prepare it" on the review page, which overrides the score cut-off 
 - 2026-12-18: found (Shine card ~1 week old on 2026-12-18 (UX design, UI design, user research, focus groups). Shine fails from the cloud; no Naukri/LinkedIn/CBRE copy of req 520666 found by web search. Browser job: open it on Shine in Dia and check whether it is contract.)
 - 2026-12-19: prepared by the morning run after Abrar tapped Prepare (expected CTC 8.5 LPA (role for CBRE, a large MNC, via Trigent)).
 - 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
+- 2026-12-26: applied 2026-12-21. Proof: Shine email "Your applications on Shine for 21 December 2026" (21 Dec 12:50) lists it; applied 2026-12-21 on Shine, not by a night run (no fill logged), so most likely Abrar himself. Shine job page shows "You already applied to this job" (checked for Trigent).
