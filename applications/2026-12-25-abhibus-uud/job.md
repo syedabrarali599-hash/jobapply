@@ -14,21 +14,27 @@
 - Plan and run usability tests and user interviews with support from the design lead; design end to end; use and extend the design system; hand off and review builds.
 - Bonus: AI design tools, Lottie, Rive or Framer; basic HTML and CSS; travel or e-commerce booking flows.
 
-## Why you fit
-- Travel booking flows (their bonus point) -> Encore, a two-role corporate travel platform: organizer/admin side plus employee booking flow.
-- Usability tests that improve the design -> Nike athlete flow, tested with real athletes and rebuilt mobile-first, 6+ min to ~2 min.
-- Use and extend a design system, propose components -> BMI Tonic + MUI hybrid system; Figma Variables and component libraries.
-- Bonus tools -> built the Enspirit website solo in Framer; Lottie, Claude and Figma AI are on your resume.
+## Why you fit (every posting point, checked 2026-12-25)
+- Shipped mobile app -> Encore iOS app, live on the App Store, plus its desktop dashboard (travel booking: their bonus point).
+- Android, iOS, responsive web -> Encore (iOS), Tepigo (Android, his own project, in progress), Nike and Enspirit site (web).
+- Figma auto layout, components, variants, prototypes -> all confirmed by Abrar.
+- Usability tests -> Nike: tested with real athletes, 6+ min to about 2 min.
+- Use and extend the design system -> BMI: worked within Tonic, built the Tonic + MUI bridge.
+- Specs, handoff, review builds -> Encore design spec; reviews builds before release (confirmed).
+- Platform issues -> Encore Lottie animation empty on mobile, traced and fixed.
+- Accessibility -> WCAG on every project. Bonus tools -> Framer, Lottie, Claude, ChatGPT, Figma AI.
 
 ## Gaps / things to know
-- Asks for at least one shipped mobile app: your resume has mobile-first flows (Nike), not a native iOS/Android app. Not claimed; be ready for the question.
-- User interviews are not on your resume (usability testing is); not claimed.
-- Pay is not stated.
+- User interviews: never done. Not claimed anywhere. In the interview: say usability testing yes, interviews not yet, keen to learn with the design lead.
+- Rive and HTML/CSS: not claimed.
+- Encore screens are private: show them only in the interview, never on the portfolio.
+- Pay is not stated; expected CTC 8 LPA (see answers.yaml).
 
 ## Files
 - `resume.pdf`, `cover_letter.pdf`, `answers.yaml` (attach the `Syed_Abrar_Ali_*.pdf` copies)
 
 ## Application log
+- 2026-12-25 (day): resume and cover letter rewritten from the phone-chat handoff and checked line by line against the posting; old approval was deleted; awaiting Abrar's Approve.
 - 2026-12-25: found on LinkedIn, posting read on AbhiBus's SmartRecruiters page and prepared by the morning run. The apply form shows a robot check from the cloud, so no submit_plan.json: browser job.
 
 ## Outreach
