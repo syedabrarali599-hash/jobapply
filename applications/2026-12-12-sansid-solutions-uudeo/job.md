@@ -26,3 +26,4 @@ Multi-role hiring post for an Enterprise/Odoo team in Hyderabad (PM, UI/UX Desig
 - 2026-12-17: applied, proof: email to shruti.goyal@sansidsolutions.com in Gmail Sent 2026-12-15; no reply yet
 
 - 2026-12-23: follow-up scheduled in Gmail (reply in the same thread) for 2026-12-24 10:07 IST, checked no reply first (done by hand session, Dia via debugging port)
+- 2026-12-25: follow-up confirmed in Gmail Sent (went 2026-12-24)

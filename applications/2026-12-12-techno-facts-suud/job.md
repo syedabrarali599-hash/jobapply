@@ -31,3 +31,4 @@ a plus); also a 2-3 yr UI/UX role. Notice immediate to 15 days. Send resume + de
 - 2026-12-14: confirmed in Gmail Sent (09:47 IST)
 
 - 2026-12-23: follow-up scheduled in Gmail (reply in the same thread) for 2026-12-24 09:44 IST, checked no reply first (done by hand session, Dia via debugging port)
+- 2026-12-25: follow-up confirmed in Gmail Sent (went 2026-12-24)

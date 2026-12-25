@@ -31,3 +31,4 @@
 - 2026-12-17: applied, proof: email in Gmail Sent 2026-12-15; brand.ai auto-acknowledgement 2026-12-15
 
 - 2026-12-23: follow-up scheduled in Gmail (reply in the same thread) for 2026-12-24 09:58 IST, checked no reply first (done by hand session, Dia via debugging port)
+- 2026-12-25: follow-up confirmed in Gmail Sent (went 2026-12-24)
