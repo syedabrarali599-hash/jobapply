@@ -1,14 +1,20 @@
+# Final text from the AbhiBus handoff, 2026-12-25 (Tepigo = his own project, confirmed that day).
 company: AbhiBus
 role: UI/UX Designer
+date: 25 December 2026
+greeting: Dear Hiring Team,
 paragraphs:
-- I am applying for the UI/UX Designer role at AbhiBus in Hyderabad. I have been a UI/UX designer at Enspirit for 3 years, and travel
-  booking is one of the things I have worked on there.
-- 'One of my projects is Encore, a corporate travel platform. It has two sides: organizers manage events and book trips for employees,
-  and employees book for themselves. I designed the dashboards and booking flows for both. It is a process with many steps and many
-  people, and my job was to bring it together in one product.'
-- For Nike I designed the flow where athletes customize their gear. I tested it with real athletes, then rebuilt it mobile-first, one
-  step at a time with a live preview. The time to finish went from 6+ minutes to about 2. I also build design systems. For BMI I made
-  a hybrid system that joins their Tonic design language with the MUI components their developers use, and checked it in light and dark
-  themes.
-- I build in Framer too (I made the Enspirit website on my own), and I use Claude and Figma AI in daily work. I live in Hyderabad and
-  can join within 15-20 days. My work is at syedabrar.framer.website.
+- I'm applying for the UI/UX Designer role at AbhiBus. I live in Hyderabad and have been designing at Enspirit for 3 years.
+  When I saw the opening, I thought of Encore first, because it's the closest thing I've done to what you do.
+- Encore is a corporate travel product. I designed the iOS app, which is live on the App Store, and the desktop dashboard.
+  Some people use it to book their own trips. Others manage events and book for a whole group. The booking flow had to work for both.
+- I'm also designing an Android food delivery app called Tepigo, my own project, which hasn't launched yet. For Nike, I redesigned
+  the tool athletes use to customize their gear. The old one was crowded and hard to use on a phone, so I made it one step per
+  screen with a live preview. When real athletes tested it, they finished in about 2 minutes. It used to take them more than 6.
+- I'm used to working with an existing design system and adding to it, which I did for BMI. I also use Framer, Lottie, Claude
+  and Figma AI in my work.
+- I'm looking to move to a product company, where I can stay with one product and work on its harder flows over time. That's
+  a big part of why I'm applying. I can join in 15-20 days. I'd be happy to come in and show you Encore and the Nike work. The
+  rest is at syedabrar.framer.website.
+- Thank you for reading.
+closing: Regards,

@@ -1,3 +1,5 @@
+# SUPERSEDED 2026-12-25: resume.yaml for this job is hand-written from the AbhiBus handoff (new facts not yet in
+# profile/resume.yaml). Do NOT run tailor.py on this file; it would overwrite the final resume with the old one.
 headline: UI/UX Designer | Mobile-First and Travel Booking Experiences
 summary: UI/UX Designer with 3 years at Enspirit, designing mobile-first consumer flows, a corporate travel booking platform and responsive
   web products for clients including Nike and BMI. I take work end to end, from user flows, wireframes and usability testing to polished,
