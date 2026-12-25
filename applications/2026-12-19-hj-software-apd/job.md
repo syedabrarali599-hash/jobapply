@@ -28,3 +28,4 @@
 - 2026-12-19: prepared by the morning run (expected CTC 8 LPA: Unknown-size company, senior-leaning 5-9 yr AI role). Browser job: apply from Abrar's logged-in browser.
 - 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
 - 2026-12-26: posting live on Shine (shine.com/jobs/ai-product-designer/hj-software-private-limited/20195672); filled in Chrome, waiting for Abrar's Submit (tab: AI Product Designer Job in hj software private limited). Shine Apply Now is one click; press it.
+- 2026-12-26: Part H: still not submitted at the end of the night run; posting reopened in a new Chrome tab (AI Product Designer Job in hj software private limited).
