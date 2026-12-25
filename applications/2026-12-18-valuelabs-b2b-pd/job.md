@@ -32,3 +32,4 @@
 
 ## Outreach
 - 2026-12-23: Kadambari Sahu (SVP Design), LinkedIn card prepared; send after applying
+- 2026-12-25: night run (Chrome): posting closed: foundit says no longer accepting applications. Status closed.

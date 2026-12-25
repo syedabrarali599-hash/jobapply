@@ -29,3 +29,4 @@
 - 2026-12-17: found in a Naukri job-alert email. 2026-12-19: web search confirms Bhanix Finance is the NBFC behind CASHe; posting still unread from the cloud.
 - 2026-12-19: prepared by the morning run (expected CTC 8 LPA: Mid-size fintech (CASHe group NBFC)). Browser job: apply from Abrar's logged-in browser.
 - 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
+- 2026-12-25: night run (Chrome): no Bhanix product designer posting on Naukri (company search shows 11 jobs, all Mumbai, none design). Status closed.

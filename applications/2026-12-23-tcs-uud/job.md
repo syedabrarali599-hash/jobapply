@@ -32,3 +32,4 @@
 
 ## Outreach
 - No one found yet (2026-12-24 web search). Left for the night run (Part E).
+- 2026-12-25: posting live on Naukri; filled in Chrome, waiting for Abrar's Submit (tab: Ux And Ui Designer - Tata Consultancy Services). Naukri Apply is one click, so nothing was typed; press Apply.

@@ -32,3 +32,4 @@
 
 ## Outreach
 - No one found yet (2026-12-24 web search). growbit.in is a field-operations firm, not confirmed as this company. Left for the night run (Part E).
+- 2026-12-25: posting live on Naukri; filled in Chrome, waiting for Abrar's Submit (tab: UI / UX Designer - Hyderabad - Growbit). Naukri Apply is one click, so nothing was typed; press Apply.

@@ -32,3 +32,4 @@
 
 ## Outreach
 - Template.net careers inbox (careers@template.net, email): found, email to be written once the Gmail queue is below 10 and the job is applied.
+- 2026-12-25: night run (Chrome): posting closed: foundit says no longer accepting applications (also same role as the Indeed application 2026-12-14). Status closed.

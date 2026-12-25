@@ -29,3 +29,4 @@
 - 2026-12-18: found on hydjobs.in (from Hirist). 2026-12-19: myjobb copy read (Senior UX Designer, 5-10 yrs, onsite, posted 4d ago, skills ux/wireframe/prototyping/UCD; Radiant = IT services, 118 employees).
 - 2026-12-19: prepared by the morning run (expected CTC 8 LPA: Senior role at a ~118-person IT services firm (mid-size)). Browser job: apply from Abrar's logged-in browser.
 - 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
+- 2026-12-25: night run (Chrome): Hirist not signed in; search for Radiant Systems Senior UX Designer shows no Hyderabad card (Hirist hides company names). Stays approved.

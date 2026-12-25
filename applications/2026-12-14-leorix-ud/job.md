@@ -31,3 +31,4 @@
 - 2026-12-14: found by web search (foundit). 2026-12-19: full JD read from the getmereferred copy (dated 08/01/2026); foundit page still blocked from the cloud.
 - 2026-12-19: prepared by the morning run (expected CTC 8 LPA: Product startup, but a senior-titled, design-systems-heavy AI SaaS role). Browser job: apply from Abrar's logged-in browser.
 - 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
+- 2026-12-25: night run (Chrome): posting closed: foundit says no longer accepting applications. Status closed.

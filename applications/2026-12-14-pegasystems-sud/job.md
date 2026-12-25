@@ -29,3 +29,4 @@
 
 ## Outreach
 - 2026-12-23: no recruiter or designer found by web search; night run Part E
+- 2026-12-25: night run (Chrome): posting closed: foundit says no longer accepting applications; Pega careers search behind a bot check. Status closed.

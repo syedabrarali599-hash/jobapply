@@ -1,0 +1,10 @@
+filled: 2026-12-25 23:40 IST
+how: night run, Chrome (Naukri one-click Apply)
+where: https://www.naukri.com/job-listings-ui-ux-designer-growbit-hyderabad-3-to-5-years-211226011685
+exact: true
+note: Naukri's Apply button sends the application straight away with your Naukri profile and the resume on file there; there is no form to fill before it. The posting is open in Chrome on the Apply button; pressing Apply is your Submit. If Naukri then asks questions in its chat panel, answer them there.
+answers:
+  - q: Resume
+    a: the resume on your Naukri profile (prefilled)
+  - q: Profile details (name, contact, experience, current/expected CTC, notice period)
+    a: from your Naukri profile (prefilled)
