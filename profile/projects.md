@@ -29,7 +29,12 @@ Rules that come with it:
   colors -> semantic tokens -> MUI palette and naming, in Figma Variables, light and dark themes,
   applied to the royalty dashboard. Bridged the brand and the MUI codebase without replacing either.
 
-**Encore** (corporate travel: organizer/admin + employee booking). Screens are NOT public: never on the portfolio site or in public posts; fine to show in interviews (confirmed 2026-12-11).
+**Encore** (corporate travel: organizer/admin + employee booking). **Now OK to show publicly: Abrar said the client is fine with it (2026-12-25)**, replacing the 2026-12-11 "never on the portfolio" rule. Case study lives in `portfolio/`.
+- Team and role (Abrar, 2026-12-25): 2025. A redesign: an older app existed. Team of 3; he led it: ran all the client calls
+  and owned the designs. One teammate was the researcher who wrote the tickets and managed the documents; the other helped
+  complete the work. His job: understand the complex flows described in tickets, explore several solutions for each
+  problem, and keep talking with the client in regular meetings until they landed on a better one. Small team = a real
+  challenge. No user testing on Encore: never claim it.
 - Multi-role workflows, event and booking management, dashboards, booking flows for both roles.
 - AI stories for Encore are in `ai_usage.md`.
 - Confirmed 2026-12-25: he designed the **iOS app (live on the App Store)** and the desktop dashboard. It is his
