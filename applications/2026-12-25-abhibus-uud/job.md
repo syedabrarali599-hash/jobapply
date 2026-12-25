@@ -16,7 +16,7 @@
 
 ## Why you fit (every posting point, checked 2026-12-25)
 - Shipped mobile app -> Encore iOS app, live on the App Store, plus its desktop dashboard (travel booking: their bonus point).
-- Android, iOS, responsive web -> Encore (iOS), Tepigo (Android, his own project, in progress), Nike and Enspirit site (web).
+- Android, iOS, responsive web -> Encore (iOS), Tepigo (Android, Enspirit client work, in progress), Nike and Enspirit site (web).
 - Figma auto layout, components, variants, prototypes -> all confirmed by Abrar.
 - Usability tests -> Nike: tested with real athletes, 6+ min to about 2 min.
 - Use and extend the design system -> BMI: worked within Tonic, built the Tonic + MUI bridge.

@@ -42,9 +42,9 @@ Rules that come with it:
   fixed a Lottie animation that showed empty on mobile (a platform-specific fix). App Store link: not added yet.
 - Matches: travel and booking, consumer mobile apps, jobs asking for a shipped iOS/mobile app, multi-role products.
 
-**Tepigo** (Android food delivery app, also called "Go"). **His own personal project, not Enspirit work** (confirmed
-2026-12-25). Still in progress, not live: always say "in progress" / "hasn't launched yet". Screens he designed: not
-confirmed yet, so keep the claim to "designing the Android app".
+**Tepigo** (Android food delivery app, also called "Go"). **Enspirit work: Abrar is designing it at Enspirit now.**
+Corrected by Abrar 2026-12-25: never call it a personal or own project. Still in progress, not live: always say "in
+progress" / "hasn't launched yet". Screens not confirmed yet, so keep the claim to "designing the Android app".
 - Matches: food delivery, e-commerce, consumer apps, jobs asking for Android experience.
 
 **Enspirit website and brand**

@@ -3,7 +3,7 @@
 # Rule: tailoring may reorder, trim, re-emphasise and reword. It may NEVER add
 # a skill, tool, client, metric or responsibility that is not true.
 # Confirmed by Abrar 2026-12-11: all his designs follow accessibility / WCAG standards, and he has
-# Confirmed by Abrar 2026-12-25: Encore iOS app is live on the App Store; Tepigo is his own Android app (in progress,
+# Confirmed by Abrar 2026-12-25: Encore iOS app is live on the App Store; Tepigo is an Enspirit Android app he is designing now (in progress,
 # not live); he uses Figma variants and reviews builds before release; he has NEVER done user interviews (never claim them).
 # 3 years in each of design systems, UI design, visual design and UX research. Never list these as gaps.
 
@@ -100,8 +100,8 @@ extra_projects:
       - Now in use at Enspirit on an internal project, so small UI changes no longer need a designer.
   - id: tepigo
     name: Tepigo
-    subtitle: Food Delivery, Android App (Personal Project, In Progress)
-    # His own project, not Enspirit work: when used, change projects_intro (e.g. "Work at Enspirit, plus one personal project").
+    subtitle: Food Delivery, Android App (In Progress)
+    # Enspirit client work (corrected by Abrar 2026-12-25). Never call it a personal or own project.
     bullets:
       - Designing the Android app for a food delivery service that has not launched yet.
   - id: empath

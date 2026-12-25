@@ -1,5 +1,5 @@
 # Hand-written 2026-12-25 from the AbhiBus handoff (facts Abrar confirmed that day: Encore iOS live on the
-# App Store, Tepigo = his own project in progress, Figma variants, reviews builds before release).
+# App Store, Tepigo = Enspirit client work in progress (corrected 2026-12-25), Figma variants, reviews builds before release).
 # Do NOT re-run scripts/tailor.py for this job: it would bring back the old version. Render with:
 #   node scripts/render.js resume applications/2026-12-25-abhibus-uud/resume.yaml applications/2026-12-25-abhibus-uud/resume.pdf
 name: Syed Abrar Ali
@@ -18,9 +18,8 @@ links:
 - label: Dribbble
   url: https://dribbble.com/designerabrar
   text: dribbble.com/designerabrar
-summary: UI/UX designer in Hyderabad with 3 years at Enspirit. I designed a corporate travel booking app that is live on the App Store, web products
-  for clients like Nike and BMI, and I am now designing an Android food delivery app of my own. I take a product from user flows and wireframes
-  to prototypes, final UI, handoff and build review, and I test my designs with real users and keep them accessible.
+summary: UI/UX designer in Hyderabad with 3 years of experience designing mobile apps and web products, from user flows and wireframes
+  to final UI, handoff and build review. I keep my work simple, accessible and tested with real users.
 experience:
 - title: UI/UX Designer
   company: Enspirit (formerly Enterpi)
@@ -32,7 +31,7 @@ experience:
   - Present design decisions to clients and stakeholders and refine them based on feedback. Clients include Nike and BMI (Broadcast Music, Inc.).
   - Work within existing design systems and add new components when needed, in Figma with auto layout, components, variants and Variables.
   - Share clear specs with developers and review builds before release so the product matches the design. Follow WCAG on every project.
-projects_intro: Work at Enspirit, plus one personal project
+projects_intro: Client work at Enspirit
 projects:
 - id: encore
   name: Encore
@@ -44,7 +43,7 @@ projects:
   - Found why a Lottie chat animation showed an empty bubble on mobile and fixed it without redoing the animation.
 - id: tepigo
   name: Tepigo
-  subtitle: Food Delivery, Android App (Personal Project, In Progress)
+  subtitle: Food Delivery, Android App (In Progress)
   bullets:
   - Designing the Android app for a food delivery service that has not launched yet.
 - id: nike
