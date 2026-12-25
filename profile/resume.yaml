@@ -50,7 +50,7 @@ projects:
     subtitle: Athlete & Admin Experience
     bullets:
       - Designed the athlete customization flow and the admin platform behind it, where administrators manage leagues (NFL, NCAA, MLB), glove types, colors, materials, and releases.
-      - Redesigned the athlete flow as a mobile-first, step-by-step experience with live gear preview, cutting completion time from 6+ minutes to ~2 minutes (about 67%) in usability testing with real athletes.
+      - Redesigned the athlete flow as a mobile-first, step-by-step experience with live gear preview, cutting completion time from 6+ minutes to about 2 minutes in usability testing with real athletes.
       - Built modular, reusable Figma components for fast, clean developer handoff.
   - id: bmi
     name: BMI
