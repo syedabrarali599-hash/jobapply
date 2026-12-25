@@ -1,0 +1,19 @@
+# What was entered on the AbhiBus SmartRecruiters form, 2026-12-25 (Claude in Abrar's Chrome, after his Approve).
+form: https://jobs.smartrecruiters.com/oneclick-ui/company/AbhiBus/publication/fbdafd97-8820-470b-965d-176f7aec2c56
+page_1:
+  First name: Syed Abrar
+  Last name: Ali
+  Email: syedabrarali599@gmail.com
+  Confirm your email: syedabrarali599@gmail.com
+  City: Hyderabad, Telangana, India
+  Phone number: +91 91214 78439
+  Experience: "UI/UX Designer, Enspirit, office Hyderabad, Telangana, India, from 2023-11-01, I currently work here. Description: I design iOS apps, responsive websites and dashboards for clients like Nike and BMI, from user flows and wireframes to final UI, specs and build review."
+  Education: "MLR Institute of Technology and Management, Major Mechanical Engineering, Degree B.Tech, Hyderabad, Telangana, India (dates left empty: months not on record)"
+  LinkedIn: https://linkedin.com/in/syedabrar23
+  Website: https://syed-abrar-portfolio.vercel.app
+  Resume: Syed_Abrar_Ali_Resume.pdf (the AbhiBus resume, same file as this folder, sha256 1d0a05f0...)
+  Message to the Hiring Team: "Hi, I'm Abrar, a UI/UX designer in Hyderabad with 3 years at Enspirit. I designed Encore, a corporate travel booking app that's live on the App Store, along with its desktop dashboard. For Nike, I redesigned a gear customization tool mobile-first, and when real athletes tested it, it took them about 2 minutes instead of 6+. I'm used to working inside an existing design system, writing specs for developers and checking builds before release. I'd like to bring that to AbhiBus and stay with one product for the long run. My work is at syed-abrar-portfolio.vercel.app. Thank you."
+page_2_preliminary_questions:
+  "What is your notice period? What's your current location? Are you ok for 5 days work from office?": "Notice period: 15-20 days. Current location: Hyderabad. Yes, I'm fine with 5 days work from office."
+  Privacy notice acknowledgement: ticked
+confirmation: "2026-12-25 ~14:30 IST: success page at .../success said \"Application submitted! Your application for UI/UX Designer at AbhiBus has been submitted successfully. You will receive a confirmation email shortly.\""

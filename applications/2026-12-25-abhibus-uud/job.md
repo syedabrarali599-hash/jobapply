@@ -1,6 +1,6 @@
 # AbhiBus (ixigo group): UI/UX Designer
 
-- **Status:** prepared
+- **Status:** applied (2026-12-25)
 - **Score:** 88/100 (role_fit 28, skills_and_domain 20, seniority_fit 15, location_fit 10, pay_fit 6, company_and_freshness 9)
 - **Location:** Cyber Pearl, HITEC City, Hyderabad · work mode not stated
 - **Posted:** 2026-12-24 (LinkedIn) · **Experience asked:** 3-8 yrs · **Salary:** Not stated
@@ -34,6 +34,7 @@
 - `resume.pdf`, `cover_letter.pdf`, `answers.yaml` (attach the `Syed_Abrar_Ali_*.pdf` copies)
 
 ## Application log
+- 2026-12-25: APPLIED. Abrar approved; Claude filled the SmartRecruiters Easy Apply form in his Chrome and pressed Submit. Proof: the success page said "Application submitted! Your application for UI/UX Designer at AbhiBus has been submitted successfully." No robot check appeared. Everything entered is in submitted.yaml. Company confirmation email expected; outreach to a recruiter/designer Monday morning.
 - 2026-12-25 (day): resume and cover letter rewritten from the phone-chat handoff and checked line by line against the posting; old approval was deleted; awaiting Abrar's Approve.
 - 2026-12-25: found on LinkedIn, posting read on AbhiBus's SmartRecruiters page and prepared by the morning run. The apply form shows a robot check from the cloud, so no submit_plan.json: browser job.
 
