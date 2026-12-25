@@ -29,7 +29,7 @@ Rules that come with it:
   colors -> semantic tokens -> MUI palette and naming, in Figma Variables, light and dark themes,
   applied to the royalty dashboard. Bridged the brand and the MUI codebase without replacing either.
 
-**Encore** (corporate travel: organizer/admin + employee booking). **Now OK to show publicly: Abrar said the client is fine with it (2026-12-25)**, replacing the 2026-12-11 "never on the portfolio" rule. Case study lives in `portfolio/`.
+**Encore** (corporate travel: organizer/admin + employee booking). **Now OK to show publicly: Abrar said the client is fine with it (2026-12-25)**, replacing the 2026-12-11 "never on the portfolio" rule. Case study lives in the portfolio site (~/Desktop/Portfolio, Next.js, repo syed-abrar-portfolio).
 - Team and role (Abrar, 2026-12-25): 2025. A redesign: an older app existed. Team of 3; he led it: ran all the client calls
   and owned the designs. One teammate was the researcher who wrote the tickets and managed the documents; the other helped
   complete the work. His job: understand the complex flows described in tickets, explore several solutions for each
