@@ -308,23 +308,18 @@ data = json.dumps(dict(jobs=jobs, others=others, approved=approved, refs=refs, t
 HTML = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Job search dashboard</title>
-<meta name="claude:search" content="A one-screen dashboard for a job search: counts at the top, a list of items waiting for approval, what is scheduled next, a timeline of recent automated runs, small charts of where jobs stand and where they came from, and a searchable table of every job. Clicking any item opens a side panel with the full application, email or message and Approve or Skip.">
+<meta name="claude:search" content="A multi-page job search dashboard with a dark top navigation bar. Home sums everything up with big numbers on a mint band, a short list of what needs attention and one card per page; Applications, Outreach, All jobs, Insights and Activity each have their own stats and actions. Any item opens a side panel with the full application, email or LinkedIn message and Approve or Skip, like a CRM or applicant-tracking inbox.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Clean, minimal, scannable. White panels on a light grey ground, black ink, one orange accent for
-   things waiting on Abrar, green for done. Icons carry meaning; every icon has a tooltip. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f6,#0f1012);--card:light-dark(#fff,#191b1e);--soft:light-dark(#f1f2f4,#23262a);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#646a73,#9aa0a8);--faint:light-dark(#a3a8b0,#5d636b);--line:light-dark(#e4e6e9,#2a2d32);--acc:#ff4f00;--accs:light-dark(#fff1e8,#3a2414);--acci:light-dark(#b83800,#ff8a50);--ok:light-dark(#0b7a3b,#4cc38a);--oks:light-dark(#e7f5ec,#14261c);--warn:light-dark(#8a5300,#f0b44c);--warns:light-dark(#fff4dc,#2e2410);--blue:light-dark(#2257d6,#7aa2ff);--red:light-dark(#b42318,#f97066)}
+/* Pages behind a dark top bar. Mint band for the headline numbers, orange only for what waits on Abrar,
+   green for done. One job per page; every item opens the same side panel. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f7,#0e0f11);--card:light-dark(#fff,#17191c);--soft:light-dark(#f0f1f3,#22252a);--ink:light-dark(#0e0f11,#eceef0);--mute:light-dark(#5f656e,#9aa0a8);--faint:light-dark(#a0a5ad,#5d636b);--line:light-dark(#e3e5e8,#2a2d32);--acc:#ff4f00;--accs:light-dark(#fff1e8,#3a2414);--acci:light-dark(#b83800,#ff8a50);--ok:light-dark(#0b7a3b,#4cc38a);--oks:light-dark(#e7f5ec,#14261c);--warn:light-dark(#8a5300,#f0b44c);--warns:light-dark(#fff4dc,#2e2410);--blue:light-dark(#2257d6,#7aa2ff);--red:light-dark(#b42318,#f97066);--mint:#b8f5d0;--band:light-dark(#b8f5d0,#11291f);--bandi:light-dark(#08231a,#c6f7da);--nav:#0e0f11;--hd:'Space Grotesk',Inter,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1280px;margin:0 auto;padding:clamp(18px,3vw,32px) max(3vw,16px) 64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1280px;margin:0 auto;padding:24px max(3vw,16px) 72px}
 svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:18px}
-h1{font-size:clamp(28px,3.2vw,36px);line-height:1.05;font-weight:700;margin:0;letter-spacing:-.01em}
-.meta{display:flex;gap:6px 16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
-.meta span{display:inline-flex;align-items:center;gap:6px}
-.meta .bad{color:var(--warn)}
 .note{background:var(--card);border:1px solid var(--acc);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 .alert{display:flex;align-items:center;gap:8px;background:var(--warns);color:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;font-weight:500}
 /* tooltips */
@@ -506,9 +501,87 @@ input.in{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;b
 .pages canvas{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.18);border-radius:2px;max-width:100%}
 .pages iframe{width:100%;height:100%;border:0;background:#fff}
 .vmsg{color:var(--mute);margin:24px 0}
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}td.ro{max-width:180px}}
-@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:minmax(0,1fr)}th.hm,td.hm{display:none}}
+/* ---------- top navigation ---------- */
+[data-tip]:hover::after,[data-tip]:focus-visible::after{font-family:Inter,system-ui,sans-serif}
+.nav{position:sticky;top:0;z-index:25;background:var(--nav);color:#fff}
+.nav .in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:8px 20px;padding:0 max(3vw,16px);min-height:62px}
+.brand{flex:none;font:700 18px/1 var(--hd);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;letter-spacing:-.01em}
+.brand i{width:12px;height:12px;border-radius:4px;background:var(--mint)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;padding:9px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;gap:8px;color:#b4b9c1;text-decoration:none;font-weight:500;font-size:14px;padding:0 13px;min-height:44px;border-radius:10px;white-space:nowrap;transition:background .15s,color .15s}
+.tabs a:hover{color:#fff;background:#ffffff14}
+.tabs a[aria-current=page]{color:#0e0f11;background:var(--mint);font-weight:600}
+.bdg{font:700 12px/1 Inter,system-ui,sans-serif;background:var(--acc);color:#fff;border-radius:999px;padding:4px 7px}
+.bdg.q{background:#ffffff1f;color:#d5d9de}
+.tabs a[aria-current=page] .bdg.q{background:#0e0f1114;color:#0e0f11}
+.nav .meta{display:flex;gap:4px 14px;color:#9aa0a8;font-size:13px;white-space:nowrap}
+.nav .meta span{display:inline-flex;align-items:center;gap:6px}
+.nav .meta .bad{color:#f0b44c}
+/* ---------- page heads and tiles ---------- */
+.page[hidden]{display:none}
+.phead{margin:4px 0 18px}
+.phead h1{font:700 clamp(28px,3.4vw,40px)/1.05 var(--hd);margin:0;letter-spacing:-.02em}
+.phead p{color:var(--mute);margin:8px 0 0;max-width:68ch;font-size:15px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-bottom:16px}
+a.kpi{text-decoration:none}
+.kpi .n{font-family:var(--hd);font-size:32px;font-weight:700;letter-spacing:-.02em}
+.kpi.hot{border-color:var(--acc)}
+.panel h2,.needbox h2{font-family:var(--hd);font-size:16px}
+/* ---------- home ---------- */
+.hero{background:var(--band);color:var(--bandi);border-radius:20px;padding:clamp(20px,3.2vw,36px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-bottom:16px;align-items:start}
+.hero h1{font:700 clamp(34px,4.6vw,54px)/1.02 var(--hd);margin:0;letter-spacing:-.03em}
+.hero .lead{margin:12px 0 0;font-size:16px;opacity:.85;max-width:52ch}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+.big button{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:light-dark(#ffffff8c,#ffffff0d);transition:background .15s}
+.big button:hover{background:light-dark(#fff,#ffffff1a)}
+.big button:focus-visible{outline:3px solid var(--bandi);outline-offset:2px}
+.big .n{font:700 clamp(30px,3.6vw,44px)/1 var(--hd);letter-spacing:-.02em}
+.big .l{font-size:13px;font-weight:600;opacity:.85}
+.big .s{font-size:12px;opacity:.7;min-height:16px}
+.needbox{background:var(--card);color:var(--ink);border-radius:16px;padding:6px 0 8px;box-shadow:0 10px 30px light-dark(#0b3d2424,#0007)}
+.go{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-weight:500}
+.go:first-child{border-top:0}
+.go:hover{background:var(--soft)}
+.go .n2{margin-left:auto;font:700 20px/1 var(--hd)}
+.go.hot .n2{color:var(--acc)}
+.go svg.i{color:var(--mute)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:14px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.scard:hover{border-color:var(--faint);box-shadow:0 6px 24px light-dark(#0000000f,#0005)}
+.scard:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sh{display:flex;align-items:center;gap:10px}
+.sh .ico{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--soft)}
+.sh b{font:600 17px var(--hd)}
+.sh .arr{margin-left:auto;color:var(--faint);font-size:13px;display:flex;align-items:center;gap:2px}
+.scard:hover .arr{color:var(--ink)}
+.nums{display:flex;gap:24px;flex-wrap:wrap}
+.nums div{display:flex;flex-direction:column}
+.nums .n{font:700 30px/1 var(--hd);letter-spacing:-.02em}
+.nums .n.hot{color:var(--acc)}
+.nums .l{font-size:13px;color:var(--mute);margin-top:5px}
+.scard .foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.scard .foot b{color:var(--ink);font-weight:600}
+.scard .stack{margin:0}
+/* ---------- page layouts ---------- */
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-bottom:14px;align-items:start}
+.mb{margin-bottom:14px}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg button{flex:none;font:inherit;font-size:14px;font-weight:500;border:0;background:none;color:var(--mute);padding:0 14px;min-height:40px;border-radius:9px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0000001f}
+.seg .bdg{font-size:11px;padding:3px 6px}
+.seg .bdg.q{background:var(--line);color:var(--mute)}
+.lede{color:var(--mute);font-size:14px;margin:0;padding:0 16px 10px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.find{font:600 clamp(18px,2vw,22px)/1.35 var(--hd);margin:10px 0 0;color:var(--ink);max-width:70ch}
+.find b{color:var(--ink);font-weight:700;box-shadow:inset 0 -.38em 0 light-dark(#b8f5d0,#1d4a35)}
+.leg.row2{display:flex;flex-wrap:wrap;gap:8px}
+.leg.row2 .fbtn{grid-column:auto;display:inline-flex;gap:10px;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:38px}
+.fu tbody tr:hover{background:var(--soft)}
+@media(max-width:1040px){.hero,.two{grid-template-columns:minmax(0,1fr)}.nav .meta{display:none}}
+@media(max-width:820px){td.ro{max-width:180px}}
+@media(max-width:560px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}th.hm,td.hm{display:none}.brand span{display:none}.nav .in{gap:10px}.tabs a{padding:0 10px}.tabs a svg.i{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding:4px 16px 16px}
 .fun h3{font-size:12px;font-weight:600;color:var(--faint);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
@@ -517,41 +590,71 @@ input.in{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;b
 .fu{padding:4px 16px 16px}.fu .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.fu .chip{border:1px solid var(--line,#ddd);border-radius:999px;padding:3px 10px;font-size:12px}
 .fu table{width:100%;border-collapse:collapse;font-size:13px}.fu td{padding:5px 4px;border-top:1px solid var(--line,#eee);vertical-align:top}.fu .y{color:var(--acc);font-weight:600}.fu .lo{color:var(--faint)}
 </style></head><body>
+<nav class="nav" aria-label="Pages"><div class="in"><a class="brand" href="#home"><i></i><span>Job search</span></a><div class="tabs" id="tabs"></div><div class="meta" id="meta"></div></div></nav>
 <div class="wrap">
-<header>
-  <h1>Job search</h1>
-  <div class="meta" id="meta"></div>
-</header>
 <div class="note" id="dbnote" hidden></div>
 <div id="alerts"></div>
-<section class="kpis" id="kpis" aria-label="Key numbers"></section>
-<div class="grid">
-  <section class="panel" aria-labelledby="h-need"><div class="ph"><h2 id="h-need">Needs you <span class="c" id="c-need"></span></h2><span class="ic tr" data-tip="Everything waiting on you, grouped: applications, emails, LinkedIn messages, answers. Click a row to open it. Approved rows fade here and show up in Coming up." tabindex="0" id="i-need"></span></div><div class="list" id="need"></div></section>
-  <section class="panel" aria-labelledby="h-up"><div class="ph"><h2 id="h-up">Coming up <span class="c" id="c-up"></span></h2><span class="ic tr" data-tip="What Claude does next, on its own. Nothing to do here." tabindex="0" id="i-up"></span></div><div class="list" id="up"></div></section>
-</div>
-<div class="grid">
-  <section class="panel" aria-labelledby="h-runs"><div class="ph"><h2 id="h-runs">What happened</h2><span class="ic tr" data-tip="Every morning run (sun) and night run (moon), newest first, from the notes each run saves." tabindex="0" id="i-runs"></span></div><div id="runs"></div></section>
-  <section class="panel" aria-labelledby="h-week"><div class="ph"><h2 id="h-week">Jobs found per day</h2><span class="ic tr" data-tip="New jobs added each day (up to the last 14 days). Hover a bar for the date." tabindex="0" id="i-week"></span></div><div class="st" style="padding-top:0"><div class="cols" id="perday"></div></div>
-  <div class="ph" style="padding-top:4px"><h2>Outreach</h2><span class="ic tr" data-tip="People and studios Claude found and wrote to: recruiters, designers, studios, agencies." tabindex="0" id="i-out"></span></div><div class="st" style="padding-top:0"><div class="bars" id="outreach"></div></div></section>
-</div>
-<div class="stats">
-  <section class="panel st" aria-labelledby="h-stand"><div class="ph" style="padding:0 0 4px"><h2 id="h-stand">Where jobs stand</h2><span class="ic tr sinfo" data-tip="Click a row to see those jobs in the table below." tabindex="0"></span></div><div class="stack" id="stackbar"></div><div class="leg" id="legend"></div></section>
-  <section class="panel st" aria-labelledby="h-src"><div class="ph" style="padding:0 0 4px"><h2 id="h-src">Sources</h2><span class="ic tr sinfo" data-tip="Where jobs were found. Click a row to see those jobs in the table." tabindex="0"></span></div><div class="bars" id="sources"></div></section>
-  <section class="panel st" aria-labelledby="h-score"><div class="ph" style="padding:0 0 4px"><h2 id="h-score">Match scores</h2><span class="ic tr sinfo" data-tip="How well jobs matched you, out of 100. 70+ gets prepared (60+ for big companies)." tabindex="0"></span></div><div class="bars" id="scores"></div></section>
-  <section class="panel st" aria-labelledby="h-sub"><div class="ph" style="padding:0 0 4px"><h2 id="h-sub">How they get sent</h2><span class="ic tr sinfo" data-tip="For jobs to review, approved or applied: Claude submits the form, the night run uses your browser, or it goes by email." tabindex="0"></span></div><div class="bars" id="routes"></div></section>
-</div>
-<section class="panel" aria-labelledby="h-fu"><div class="ph"><h2 id="h-fu">Follow-ups <span class="c" id="c-fu"></span></h2><span class="ic tr" data-tip="Every job you applied to, day 2 to 30, and the next step to reach a person there. Yours: send the LinkedIn message or approve the email (open it in Needs you). Claude finds people for 4 jobs each morning." tabindex="0"></span></div><div class="fu" id="fu"></div></section>
-<section class="panel" aria-labelledby="h-work"><div class="ph"><h2 id="h-work">What's working <span class="c" id="c-work"></span></h2><span class="ic tr" data-tip="Only jobs that really went out (applied, interview, rejected, offer). Heard back = any answer: interview, rejection or a reply. Do more of what gets answers." tabindex="0"></span></div><div class="fun" id="work"></div></section>
-<section class="panel" aria-labelledby="h-all">
-  <div class="ph"><h2 id="h-all">All jobs <span class="c" id="c-all"></span></h2></div>
-  <div class="tools">
-    <label class="search" for="q"><span id="i-q"></span><input id="q" type="search" placeholder="Search company, role, notes" autocomplete="off"></label>
-    <select id="fs" aria-label="Status"></select>
-    <select id="fsrc" aria-label="Source"></select>
+<main>
+<section class="page" id="p-home" aria-label="Home">
+  <div class="hero">
+    <div><h1 id="h-head">Job search</h1><p class="lead" id="h-lead"></p><div class="big" id="h-big"></div></div>
+    <section class="needbox" aria-labelledby="h-nb"><div class="ph"><h2 id="h-nb">Needs you <span class="c" id="c-need2"></span></h2></div><div id="h-need"></div></section>
   </div>
-  <div class="tw"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
-  <div class="tfoot" id="tfoot"></div>
+  <div class="sum" id="h-sum"></div>
 </section>
+
+<section class="page" id="p-approve" aria-labelledby="t-approve" hidden>
+  <div class="phead"><h1 id="t-approve">Applications</h1><p>Prepared applications wait here for your Approve or Skip. Approve means Claude submits it for you; forms that need a login go through the night run in your Chrome browser.</p></div>
+  <section class="kpis" id="a-kpis" aria-label="Application numbers"></section>
+  <div class="two">
+    <section class="panel"><div class="ph"><h2>To approve <span class="c" id="c-a1"></span></h2></div><div class="list" id="a-need"></div></section>
+    <section class="panel"><div class="ph"><h2>Being submitted <span class="c" id="c-a2"></span></h2></div><p class="lede">Approved. Claude sends these on the next run; nothing to do.</p><div class="list" id="a-up"></div></section>
+  </div>
+  <section class="panel"><div class="ph"><h2>Applied <span class="c" id="c-a3"></span></h2></div><p class="lede">Only applications with proof they reached the company: a confirmation page or email, or an email in your Gmail Sent.</p><div class="list" id="a-done"></div></section>
+</section>
+
+<section class="page" id="p-outreach" aria-labelledby="t-outreach" hidden>
+  <div class="phead"><h1 id="t-outreach">Outreach</h1><p>Messages to real people at the companies: recruiters, design leads, studios and agencies. Approve emails here (the night run sends up to 5 a night from your Gmail). LinkedIn messages you send yourself, then tap what happened.</p></div>
+  <section class="kpis" id="o-kpis" aria-label="Outreach numbers"></section>
+  <div class="seg" id="o-seg" role="group" aria-label="Outreach views"></div>
+  <section class="panel" id="o-body"></section>
+</section>
+
+<section class="page" id="p-jobs" aria-labelledby="t-jobs" hidden>
+  <div class="phead"><h1 id="t-jobs">All jobs</h1><p>Every job ever found, from every source. Click a status or tile to filter; click a row to see everything about that job.</p></div>
+  <section class="kpis" id="j-kpis" aria-label="Job numbers"></section>
+  <section class="panel st mb" aria-labelledby="h-stand"><div class="ph" style="padding:0 0 8px"><h2 id="h-stand">Where jobs stand</h2></div><div class="stack" id="stackbar"></div><div class="leg row2" id="legend"></div></section>
+  <section class="panel" aria-labelledby="h-all" id="jt">
+    <div class="ph"><h2 id="h-all">Jobs <span class="c" id="c-all"></span></h2></div>
+    <div class="tools">
+      <label class="search" for="q"><span id="i-q"></span><input id="q" type="search" placeholder="Search company, role, notes" autocomplete="off"></label>
+      <select id="fs" aria-label="Status"></select>
+      <select id="fsrc" aria-label="Source"></select>
+    </div>
+    <div class="tw"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div class="tfoot" id="tfoot"></div>
+  </section>
+</section>
+
+<section class="page" id="p-insights" aria-labelledby="t-insights" hidden>
+  <div class="phead"><h1 id="t-insights">Insights</h1><p class="find" id="i-find"></p></div>
+  <section class="panel mb" aria-labelledby="h-work"><div class="ph"><h2 id="h-work">What's working <span class="c" id="c-work"></span></h2></div><p class="lede">Only jobs that really went out. Heard back = any answer: interview, rejection or a reply. Green marks what gets answers well above the average.</p><div class="fun" id="work"></div></section>
+  <div class="stats">
+    <section class="panel st" aria-labelledby="h-week"><div class="ph" style="padding:0 0 8px"><h2 id="h-week">Jobs found per day</h2></div><div class="cols" id="perday"></div></section>
+    <section class="panel st" aria-labelledby="h-src"><div class="ph" style="padding:0 0 8px"><h2 id="h-src">Sources</h2></div><div class="bars" id="sources"></div></section>
+    <section class="panel st" aria-labelledby="h-score"><div class="ph" style="padding:0 0 8px"><h2 id="h-score">Match scores</h2></div><div class="bars" id="scores"></div></section>
+    <section class="panel st" aria-labelledby="h-sub"><div class="ph" style="padding:0 0 8px"><h2 id="h-sub">How they get sent</h2></div><div class="bars" id="routes"></div></section>
+  </div>
+</section>
+
+<section class="page" id="p-activity" aria-labelledby="t-activity" hidden>
+  <div class="phead"><h1 id="t-activity">Activity</h1><p>What the morning run (cloud, 7:45 am) and the night run (your laptop, 8 pm to 7 am) did, and what goes out next. Click a run to see every job it found.</p></div>
+  <div class="two">
+    <section class="panel" aria-labelledby="h-runs"><div class="ph"><h2 id="h-runs">What happened</h2></div><div id="runs"></div></section>
+    <section class="panel" aria-labelledby="h-up"><div class="ph"><h2 id="h-up">Coming up <span class="c" id="c-up"></span></h2></div><div class="list" id="up"></div></section>
+  </div>
+</section>
+</main>
 </div>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dt">
@@ -816,46 +919,194 @@ function rowHtml(x) {
     ${x.d ? `<span class="d">${esc(x.d)}</span>` : ''}${sc}<span class="chev">${I('chev')}</span></div>`;
 }
 
-/* ---------- sections ---------- */
+
+/* ---------- pages and navigation (plain #name in the URL) ---------- */
+const PAGES = [['home', 'Home', 'inbox'], ['approve', 'Applications', 'form'], ['outreach', 'Outreach', 'mail'], ['jobs', 'All jobs', 'search'], ['insights', 'Insights', 'bolt'], ['activity', 'Activity', 'clock']];
+let page = 'home', oTab = 'todo';
+const cntG = (need, g) => need.filter(x => x.g === g && !x.done).length;
+function route() {
+  const h = location.hash.slice(1), p = PAGES.some(x => x[0] === h) ? h : 'home';
+  if (p !== page) window.scrollTo(0, 0);
+  page = p;
+  for (const [k] of PAGES) $('p-' + k).hidden = k !== p;
+  renderNav(needItems());
+  const a = $('tabs').querySelector('[aria-current]'); if (a) $('tabs').scrollLeft = a.offsetLeft - $('tabs').offsetLeft - 16;
+}
+function renderNav(need) {
+  const b = {approve: cntG(need, 'app') + cntG(need, 'ask'), outreach: cntG(need, 'mail') + cntG(need, 'li'), jobs: D.all.length};
+  $('tabs').innerHTML = PAGES.map(([k, l, ic]) => `<a href="#${k}"${page === k ? ' aria-current="page"' : ''}>${I(ic)}${l}${b[k] ? `<span class="bdg${k === 'jobs' ? ' q' : ''}">${b[k]}</span>` : ''}</a>`).join('');
+}
 function renderTop() {
   const nights = D.runs.filter(r => r.kind === 'night'), morns = D.runs.filter(r => r.kind === 'morning');
   const ln = nights[0], lm = morns[0];
   const hrs = ln ? (Date.now() - new Date(ln.t.replace(' ', 'T') + ':00')) / 36e5 : 99;
-  $('meta').innerHTML = `<span data-tip="When this page was last rebuilt (the morning run does it)" class="tb">${I('clock')}Updated ${esc(fshort(D.built))}, ${esc(ftime(D.built))}</span>`
-    + (lm ? `<span data-tip="Last morning run: finds, scores and prepares jobs, submits approved forms" class="tb">${I('sun')}${esc(rel(lm.t))}, ${esc(ftime(lm.t))}</span>` : '')
+  $('meta').innerHTML = (lm ? `<span data-tip="Last morning run: finds, scores and prepares jobs, submits approved forms. Page updated ${esc(fshort(D.built))}, ${esc(ftime(D.built))}." class="tb tr">${I('sun')}${esc(rel(lm.t))}, ${esc(ftime(lm.t))}</span>` : '')
     + (ln ? `<span data-tip="${hrs > 30 ? 'No night run saved in the last 30 hours. Is the laptop on at night?' : 'Last night run: job sites, emails, browser applications'}" class="tb tr ${hrs > 30 ? 'bad' : ''}">${I(hrs > 30 ? 'alert' : 'moon')}${esc(rel(ln.t))}, ${esc(ftime(ln.t))}</span>` : '');
   const al = [];
   if (D.pause) al.push(`${I('pause')}Emails paused · ${esc(D.pause)}`);
   if (D.inbox) al.push(`${I('talk')}${D.inbox} new recruiter message${D.inbox > 1 ? 's' : ''} on Naukri`);
+  if (hrs > 30 && ln) al.push(`${I('alert')}No night run in the last 30 hours. Is the laptop on at night?`);
   $('alerts').innerHTML = al.map(a => `<div class="alert">${a}</div>`).join('');
 }
-function renderKpis(need) {
-  const left = need.filter(x => !x.done).length;
+const cap = (key, xs, n) => (showAll[key] ? xs : xs.slice(0, n)).map(rowHtml).join('') + (xs.length > n ? `<button class="more" data-all-list="${key}">${showAll[key] ? 'Show less' : `Show all ${xs.length}`}</button>` : '');
+const none = t => `<div class="empty">${I('check')}${esc(t)}</div>`;
+function tile(t) {
+  const inner = `<span class="l">${I(t.ic)}${esc(t.l)}${t.tip ? `<span class="ic kinfo tr" data-tip="${esc(t.tip)}">${I('info')}</span>` : ''}</span><span class="n">${t.n}</span><span class="s">${esc(t.s || '')}</span>`;
+  const cls = `kpi${t.hot && t.n ? ' hot' : ''}`, al = `aria-label="${esc(t.l)}: ${t.n}"`;
+  if (t.key) return `<button class="${cls}" data-open="list" data-oid="${t.key}" ${al}>${inner}</button>`;
+  if (t.otab) return `<button class="${cls}" data-otab="${t.otab}" ${al}>${inner}</button>`;
+  if (t.fstat) return `<button class="${cls}" data-fstat="${t.fstat}" data-fl="${esc(t.l)}" ${al}>${inner}</button>`;
+  return `<a class="${cls}" href="#${t.go}" ${al}>${inner}</a>`;
+}
+const STAND = [['To review', ['prepared'], 'var(--acc)'], ['Approved', ['approved'], 'var(--ok)'], ['Scheduled', ['scheduled'], 'light-dark(#7cc49a,#3f8a5e)'], ['Applied', ['applied'], 'var(--blue)'],
+  ['Interview / offer', ['interview', 'offer'], 'var(--warn)'], ['Rejected', ['rejected'], 'var(--red)'], ['Still checking', ['unverified', 'found', 'shortlisted'], 'var(--faint)'],
+  ['Skipped', ['skipped'], 'light-dark(#d5d8dc,#3a3e44)'], ['Closed', ['closed'], 'light-dark(#e8eaed,#2a2d32)']];
+function standCounts() { return STAND.map(([l, ss, c]) => [l, D.all.filter(r => ss.includes(liveStatus(r))).length, c, ss.join(',')]); }
+const stackHtml = cnt => { const n = D.all.length || 1; return cnt.filter(x => x[1]).map(([l, v, c]) => `<i style="width:${v / n * 100}%;background:${c}" title="${esc(l)}: ${v}"></i>`).join(''); };
+function metrics(need) {
+  const left = need.filter(x => !x.done);
   const appr = D.all.filter(r => ['approved', 'scheduled'].includes(liveStatus(r))).length;
   const applied = D.all.filter(r => ['applied', 'interview', 'offer', 'rejected'].includes(liveStatus(r))).length;
   const emailed = listItems('emails').filter(x => !x.sched).length, replies = listItems('replies').length;
   const sch = D.events.filter(e => e.kind === 'sched'), next = sch.map(e => e.date).sort()[0];
   const iv = D.all.filter(r => ['interview', 'offer'].includes(r.status)).length;
-  const K = [
-    ['review', 'inbox', 'To review', left, left ? 'waiting on you' : 'all clear', 'Applications, emails and messages waiting for your Approve or Skip', left ? 'hot' : ''],
-    ['approved', 'check', 'Approved', appr, WEEKEND ? 'submits Monday' : 'being submitted', 'You approved these; Claude is submitting them'],
-    ['applied', 'send', 'Applied', applied, `of ${D.all.length} jobs checked`, 'Only applications that really reached the company: a confirmation page or email, or an email that left your Gmail (incl. rejected and interviews). Scheduled emails are not counted.'],
-    ['emails', 'mail', 'Emails sent', emailed, sch.length ? `${sch.length} scheduled · ${next >= TODAY ? rel(next).replace(/^T/, 't') : 'checking'}` : 'from your Gmail', 'Hiring-manager, recruiter, referral, studio and agency emails that have left your Gmail (scheduled ones are under Coming up)'],
-    ['replies', 'reply', 'Replies', replies, emailed ? `${Math.round(replies / Math.max(emailed, 1) * 100)}% reply rate` : '', 'People who wrote back to an email or LinkedIn message'],
-    ['interviews', 'talk', 'Interviews', iv, '', 'Jobs that reached an interview or offer']];
-  $('kpis').innerHTML = K.map(([key, ic, l, n, s, tip, cls], i) => `<button class="kpi ${cls || ''}" data-open="list" data-oid="${key}" aria-label="${esc(l)}: ${n}. Show the list"><span class="l">${I(ic)}${l}<span class="ic kinfo ${i === 5 ? 'tr' : ''}" data-tip="${esc(tip)} · Click the tile to see them.">${I('info')}</span></span><span class="n">${n}</span><span class="s">${esc(s)}</span></button>`).join('');
+  const F = D.funnel || {groups: [], sent: 0, heard: 0, interviews: 0}, FU = D.follow || [];
+  return {left, appr, applied, emailed, replies, sch, next, iv, F, FU, rate: emailed ? Math.round(replies / emailed * 100) + '% reply rate' : ''};
 }
-function renderLists(need) {
-  const left = need.filter(x => !x.done).length;
-  $('c-need').textContent = left || '';
-  const cap = (key, xs, n) => (showAll[key] ? xs : xs.slice(0, n)).map(rowHtml).join('') + (xs.length > n ? `<button class="more" data-all-list="${key}">${showAll[key] ? 'Show less' : `Show all ${xs.length}`}</button>` : '');
-  $('need').innerHTML = NEED_GROUPS.map(([g, l, none]) => { const xs = need.filter(x => x.g === g), n = xs.filter(x => !x.done).length;
-    if (!xs.length && !none) return '';
-    return `<div class="sub">${esc(l)}<b>${n || ''}</b></div>` + (xs.length ? cap(g, xs, 5) : `<div class="none">${esc(none)}</div>`); }).join('');
-  const up = upItems();
-  $('c-up').textContent = up.length || '';
-  $('up').innerHTML = up.length ? cap('up', up, 8) : `<div class="empty">${I('clock')}Nothing scheduled yet.</div>`;
+function finding() {
+  const F = D.funnel; if (!F || !F.sent) return '';
+  const avg = F.heard / F.sent, skip = ['Unknown size', 'Other sites', 'Other titles'];
+  let best = null, worst = null;
+  for (const g of F.groups) for (const [l, n, h] of g.rows) {
+    if (skip.includes(l)) continue;
+    if (n >= 5 && (!best || h / n > best.r)) best = {l, n, h, r: h / n};
+    if (n >= 8 && h === 0 && (!worst || n > worst.n)) worst = {l, n};
+  }
+  return [best && best.r > avg ? `${esc(best.l)} gets answers most often: <b>${best.h} of ${best.n}</b>.` : '', worst ? `${esc(worst.l)}: <b>${worst.n} sent, no answer yet</b>.` : ''].filter(Boolean).join(' ');
 }
+
+/* ---------- home: the summary of every page ---------- */
+function renderHome(need, M) {
+  const n = M.left.length;
+  $('h-head').textContent = n ? `${n} thing${n > 1 ? 's' : ''} need${n > 1 ? '' : 's'} you` : 'All clear for now';
+  $('h-lead').textContent = `${M.applied} applications reached companies; ${M.F.heard} heard back and ${M.iv} turned into an interview.` + (M.appr ? ` ${M.appr} approved and on their way.` : '');
+  const B = [['applied', 'Applied', M.applied, `of ${D.all.length} jobs checked`], ['emails', 'Emails sent', M.emailed, M.sch.length ? `${M.sch.length} scheduled` : 'from your Gmail'],
+    ['replies', 'Replies', M.replies, M.rate], ['interviews', 'Interviews', M.iv, M.iv ? '' : 'none yet']];
+  $('h-big').innerHTML = B.map(([k, l, v, s]) => `<button data-open="list" data-oid="${k}" aria-label="${l}: ${v}. Show the list"><span class="l">${l}</span><span class="n">${v}</span><span class="s">${esc(s)}</span></button>`).join('');
+  const G = [['app', 'Applications to approve', 'approve', 'form'], ['ask', 'Answers needed', 'approve', 'q'], ['mail', 'Emails to approve', 'outreach', 'mail'], ['li', 'LinkedIn messages to send', 'outreach', 'in']];
+  const go = G.map(([g, l, p, ic]) => { const c = cntG(need, g); return c ? `<a class="go hot" href="#${p}">${I(ic)}${l}<span class="n2">${c}</span>${I('chev')}</a>` : ''; }).join('');
+  $('c-need2').textContent = n || '';
+  $('h-need').innerHTML = go ? go + `<div class="sub">First up</div>` + M.left.slice(0, 3).map(rowHtml).join('') : none('Nothing waiting on you. New items arrive after the morning run.');
+  const up = upItems(), active = D.all.filter(r => !['skipped', 'closed'].includes(liveStatus(r))).length;
+  const findN = M.FU.filter(x => x.step === 'find' || x.step === 'next').length;
+  const runsToday = D.runs.filter(r => r.t.slice(0, 10) === TODAY).length, lr = D.runs[0];
+  const sc = (href, ic, title, nums, foot) => `<a class="scard" href="#${href}"><div class="sh"><span class="ico">${I(ic)}</span><b>${title}</b><span class="arr">Open${I('chev')}</span></div><div class="nums">${nums.map(([v, l, hot]) => `<div><span class="n${hot && v ? ' hot' : ''}">${v}</span><span class="l">${esc(l)}</span></div>`).join('')}</div>${foot ? `<div class="foot">${foot}</div>` : ''}</a>`;
+  $('h-sum').innerHTML = [
+    sc('approve', 'form', 'Applications', [[cntG(need, 'app'), 'to approve', 1], [M.appr, 'being submitted'], [M.applied, 'applied']],
+      up.length ? `Next: <b>${esc(up[0].a)}</b> · ${esc(up[0].d || up[0].b)}` : 'Nothing queued to go out.'),
+    sc('outreach', 'mail', 'Outreach', [[cntG(need, 'mail'), 'emails to approve', 1], [cntG(need, 'li'), 'LinkedIn to send', 1], [M.replies, 'replies']],
+      findN ? `<b>${findN} applied jobs</b> still need a person to write to; Claude finds 4 each morning.` : 'Every applied job has someone to write to.'),
+    sc('jobs', 'search', 'All jobs', [[D.all.length, 'checked'], [active, 'active'], [standCounts()[6][1], 'still checking']], `<div class="stack">${stackHtml(standCounts())}</div>`),
+    sc('insights', 'bolt', 'Insights', [[M.F.sent, 'sent'], [M.F.heard, 'heard back'], [M.F.interviews, 'interviews']], finding() || 'Fills in as answers come back.'),
+    sc('activity', 'clock', 'Activity', [[runsToday, 'runs today'], [up.length, 'coming up']], lr ? `<b>${esc(lr.kind === 'night' ? 'Night' : 'Morning')} run, ${esc(rel(lr.t).toLowerCase())} ${esc(ftime(lr.t))}:</b> ${esc(lr.text.slice(0, 110))}` : '')
+  ].join('');
+}
+
+/* ---------- applications ---------- */
+function renderApprove(need, M) {
+  const apps = need.filter(x => x.g === 'app' || x.g === 'ask');
+  $('a-kpis').innerHTML = [
+    {key: 'review', ic: 'inbox', l: 'To approve', n: cntG(need, 'app'), s: cntG(need, 'app') ? 'waiting on you' : 'all clear', hot: 1},
+    {go: 'approve', ic: 'q', l: 'Answers needed', n: cntG(need, 'ask'), s: 'questions only you can answer', hot: 1},
+    {key: 'approved', ic: 'check', l: 'Being submitted', n: M.appr, s: WEEKEND ? 'submits Monday' : 'next run'},
+    {key: 'applied', ic: 'send', l: 'Applied', n: M.applied, s: `of ${D.all.length} checked`, tip: 'Only applications that really reached the company: a confirmation page or email, or an email that left your Gmail. Scheduled emails are not counted.'},
+    {key: 'interviews', ic: 'talk', l: 'Interviews', n: M.iv, s: ''}].map(tile).join('');
+  $('c-a1').textContent = apps.filter(x => !x.done).length || '';
+  $('a-need').innerHTML = apps.length ? cap('app', apps, 10) : none('Nothing to approve right now. New ones arrive after the morning run.');
+  const subm = upItems().filter(x => ['appr', 'job', 'mail'].includes(x.k));
+  $('c-a2').textContent = subm.length || '';
+  $('a-up').innerHTML = subm.length ? cap('aup', subm, 8) : none('Nothing being submitted right now.');
+  const done = listItems('applied').sort((a, b) => String((ALL.get(b.id) || {}).found).localeCompare(String((ALL.get(a.id) || {}).found)));
+  $('c-a3').textContent = done.length || '';
+  $('a-done').innerHTML = done.length ? cap('adone', done, 8) : none('No confirmed applications yet.');
+}
+
+/* ---------- outreach ---------- */
+const OTABS = [['todo', 'To do'], ['follow', 'Follow-ups'], ['waiting', 'Scheduled & waiting'], ['sent', 'Sent'], ['replies', 'Replies'], ['pipe', 'Pipeline']];
+function fuHtml(FU) {
+  const FL = {you: 'Waiting on you', prepare: 'Claude drafts next', find: 'Claude finds a person', next: 'Find the next person', waiting: 'Sent, waiting'};
+  const fc = {}; for (const x of FU) fc[x.step] = (fc[x.step] || 0) + 1;
+  return `<p class="lede">Every job you applied to (day 2 to 30) and the next step to reach a person there. Claude finds people for 4 jobs each morning, newest first.</p><div class="fu"><div class="chips">${Object.keys(FL).filter(k => fc[k]).map(k => `<span class="chip">${FL[k]}: <b>${fc[k]}</b></span>`).join('')}</div><table><tbody>${FU.filter(x => x.step !== 'find' || x.today).map(x => `<tr data-open="row" data-oid="${esc(x.id)}" tabindex="0"><td>${esc(x.company)}<div class="lo">${esc(x.title)} · day ${x.days}</div></td><td class="${x.step === 'you' ? 'y' : ''}">${esc(x.step === 'find' ? 'Claude finds a person this morning' : x.why)}${x.who ? `<div class="lo">${esc(x.who)}</div>` : ''}</td></tr>`).join('')}</tbody></table>${fc.find > FU.filter(x => x.step === 'find' && x.today).length ? `<p class="lede" style="padding:10px 0 0">${fc.find - FU.filter(x => x.step === 'find' && x.today).length} more applied jobs wait their turn for a person.</p>` : ''}</div>`;
+}
+function pipeHtml() {
+  const P2 = D.people, named = P2.filter(p => p.name);
+  const pairs = [['Companies', P2.filter(p => !p.name && p.status === 'target').length], ['People found', named.filter(p => p.status === 'found').length],
+    ['Ready to send', named.filter(p => ['prepared', 'scheduled'].includes(p.status)).length + (D.refs || []).filter(r => (decisions[r.id] || {}).decision === 'approved').length],
+    ['Sent', named.filter(p => ['emailed', 'sent', 'accepted', 'nudged', 'no_reply'].includes(p.status)).length], ['Replied', named.filter(p => ['replied', 'referred'].includes(p.status)).length]];
+  const mx = Math.max(1, ...pairs.map(p => p[1]));
+  return `<p class="lede">People and studios Claude found and wrote to, from first find to reply.</p><div class="st" style="padding-top:0"><div class="bars">${pairs.map(([l, v]) => `<div class="bar"><span>${esc(l)}</span><span class="tr"><i style="width:${v / mx * 100}%"></i></span><b>${v}</b></div>`).join('')}</div></div>`;
+}
+function renderOutreach(need, M) {
+  const todo = need.filter(x => x.g === 'mail' || x.g === 'li'), waiting = upItems().filter(x => ['ev', 'ref'].includes(x.k));
+  const sent = listItems('emails').filter(x => !x.sched), reps = listItems('replies');
+  const fuYou = M.FU.filter(x => x.step === 'you').length;
+  $('o-kpis').innerHTML = [
+    {otab: 'todo', ic: 'mail', l: 'Emails to approve', n: cntG(need, 'mail'), s: 'up to 5 go out a night', hot: 1},
+    {otab: 'todo', ic: 'in', l: 'LinkedIn to send', n: cntG(need, 'li'), s: 'you send these yourself', hot: 1},
+    {otab: 'follow', ic: 'reply', l: 'Follow-ups', n: M.FU.length, s: fuYou ? `${fuYou} waiting on you` : 'applied jobs, day 2 to 30'},
+    {key: 'emails', ic: 'send', l: 'Emails sent', n: M.emailed, s: M.sch.length ? `${M.sch.length} scheduled` : 'from your Gmail'},
+    {key: 'replies', ic: 'talk', l: 'Replies', n: M.replies, s: M.rate}].map(tile).join('');
+  const c = {todo: todo.filter(x => !x.done).length, follow: M.FU.length, waiting: waiting.length, sent: sent.length, replies: reps.length};
+  $('o-seg').innerHTML = OTABS.map(([k, l]) => `<button data-otab="${k}" aria-pressed="${oTab === k}">${l}${c[k] ? `<span class="bdg${k === 'todo' ? '' : ' q'}">${c[k]}</span>` : ''}</button>`).join('');
+  const title = OTABS.find(x => x[0] === oTab)[1];
+  let body = '';
+  if (oTab === 'todo') body = [['mail', 'Emails to approve', 'Approve or edit each one; the night run sends it from your Gmail.'], ['li', 'LinkedIn messages to send', 'Copy the note, send it on LinkedIn, then tap Sent.']].map(([g, l, hint]) => {
+    const xs = todo.filter(x => x.g === g), n = xs.filter(x => !x.done).length;
+    return `<div class="sub">${esc(l)}<b>${n || ''}</b></div>` + (xs.length ? cap('o' + g, xs, 8) : `<div class="none">None right now.</div>`); }).join('');
+  else if (oTab === 'follow') body = fuHtml(M.FU);
+  else if (oTab === 'waiting') body = waiting.length ? `<p class="lede">Scheduled in your Gmail, follow-ups coming due, and LinkedIn requests waiting to be accepted.</p><div class="list">${cap('owait', waiting, 15)}</div>` : none('Nothing scheduled or waiting.');
+  else if (oTab === 'sent') body = sent.length ? `<div class="list">${cap('osent', sent, 15)}</div>` : none('No emails sent yet.');
+  else if (oTab === 'replies') body = reps.length ? `<div class="list">${cap('orep', reps, 15)}</div>` : none('No replies yet. Follow-ups go out after 6 days.');
+  else body = pipeHtml();
+  $('o-body').innerHTML = `<div class="ph"><h2>${esc(title)}</h2></div>${body}`;
+}
+
+/* ---------- all jobs ---------- */
+function renderJobs() {
+  const cnt = standCounts(), active = D.all.filter(r => !['skipped', 'closed'].includes(liveStatus(r))).length;
+  $('j-kpis').innerHTML = [
+    {fstat: 'all', ic: 'search', l: 'All checked', n: D.all.length, s: 'every job ever found'},
+    {fstat: 'active', ic: 'bolt', l: 'Active', n: active, s: 'skipped and closed hidden'},
+    {fstat: 'unverified,found,shortlisted', ic: 'clock', l: 'Still checking', n: cnt[6][1], s: 'not scored or prepared yet'},
+    {fstat: 'skipped', ic: 'x', l: 'Skipped', n: cnt[7][1], s: 'low score or a filter'},
+    {fstat: 'closed', ic: 'pause', l: 'Closed', n: cnt[8][1], s: 'posting gone'}].map(tile).join('');
+  $('stackbar').innerHTML = stackHtml(cnt);
+  $('legend').innerHTML = cnt.filter(x => x[1]).map(([l, v, c, ss]) => `<button class="fbtn" data-fstat="${ss}" data-fl="${esc(l)}"><span><span class="dot" style="background:${c}"></span>${esc(l)}</span><b>${v}</b></button>`).join('');
+}
+
+/* ---------- insights ---------- */
+function renderInsights() {
+  $('i-find').innerHTML = finding() || 'The numbers fill in as applications get answers.';
+  const bars = (el, pairs, color, attr) => { const mx = Math.max(1, ...pairs.map(p => p[1]));
+    $(el).innerHTML = pairs.map(([l, v]) => `<${attr ? `button class="bar fbtn" ${attr}="${esc(l)}"` : 'div class="bar"'}><span>${esc(l)}</span><span class="tr"><i style="width:${v / mx * 100}%${color ? ';background:' + color : ''}"></i></span><b>${v}</b></${attr ? 'button' : 'div'}>`).join(''); };
+  const F = D.funnel || {groups: []}, pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '';
+  $('c-work').textContent = F.sent ? `${F.sent} sent · ${F.heard} heard back · ${F.interviews} interview${F.interviews === 1 ? '' : 's'}` : '';
+  $('work').innerHTML = F.groups.map(g => `<div><h3>${esc(g.name)}</h3><table><tr><th></th><th>Sent</th><th>Heard back</th><th>Interview</th></tr>${g.rows.map(([l, n, h, iv]) => `<tr><td>${esc(l)}</td><td>${n}</td><td class="${h && n >= 3 && h / n >= F.heard / Math.max(F.sent, 1) * 1.5 ? 'hi' : h ? '' : 'lo'}">${h} <span class="lo">${pct(h, n)}</span></td><td>${iv || ''}</td></tr>`).join('')}</table></div>`).join('');
+  const src = {}; for (const r of D.all) src[r.source] = (src[r.source] || 0) + 1;
+  bars('sources', Object.entries(src).sort((a, b) => b[1] - a[1]).slice(0, 8), '', 'data-fsrc');
+  const sc = D.all.map(r => +r.score).filter(x => x > 0);
+  bars('scores', [['85 and up', sc.filter(x => x >= 85).length], ['70 to 84', sc.filter(x => x >= 70 && x < 85).length], ['60 to 69', sc.filter(x => x >= 60 && x < 70).length], ['Under 60', sc.filter(x => x < 60).length]]);
+  const live = D.all.filter(r => ['prepared', 'approved', 'scheduled', 'applied', 'interview', 'offer'].includes(liveStatus(r)));
+  const autoIds = new Set([...formJobs.filter(j => j.auto).map(j => j.id), ...(D.approved || []).filter(a => a.auto).map(a => a.id)]);
+  const emailN = live.filter(r => r.src === 'post:linkedin').length, autoN = live.filter(r => autoIds.has(r.id)).length;
+  bars('routes', [['Auto-submit', autoN], ['Your browser', live.length - autoN - emailN], ['By email', emailN]]);
+  const first = D.all.map(r => r.found).filter(Boolean).sort()[0] || TODAY, span = Math.min(13, Math.max(6, Math.round((pday(TODAY) - pday(first)) / 864e5)));
+  const days = []; for (let i = span; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(ymd(d)); }
+  const per = days.map(d => [d, D.all.filter(r => r.found === d).length]), mx = Math.max(1, ...per.map(p => p[1]));
+  $('perday').innerHTML = per.map(([d, v]) => `<div class="col" title="${esc(fday(d))}: ${v}"><b>${v || ''}</b><i style="height:${v / mx * 78}%"></i><span>${pday(d).getDate()}</span></div>`).join('');
+}
+
+/* ---------- activity ---------- */
 function renderRuns() {
   const xs = D.runs.slice(0, runsShown);
   let last = '', h = '';
@@ -867,47 +1118,10 @@ function renderRuns() {
   $('runs').innerHTML = (h || `<div class="empty">${I('info')}Runs show up here after the next morning run.</div>`)
     + (D.runs.length > runsShown ? `<button class="more" id="morer">Show older</button>` : '');
 }
-function renderStats() {
-  /* where jobs stand */
-  const G = [['To review', ['prepared'], 'var(--acc)'], ['Approved', ['approved'], 'var(--ok)'], ['Scheduled', ['scheduled'], 'light-dark(#7cc49a,#3f8a5e)'], ['Applied', ['applied'], 'var(--blue)'],
-    ['Interview / offer', ['interview', 'offer'], 'var(--warn)'], ['Rejected', ['rejected'], 'var(--red)'], ['Still checking', ['unverified', 'found', 'shortlisted'], 'var(--faint)'],
-    ['Skipped', ['skipped'], 'light-dark(#d5d8dc,#3a3e44)'], ['Closed', ['closed'], 'light-dark(#e8eaed,#2a2d32)']];
-  const n = D.all.length || 1, cnt = G.map(([l, ss, c]) => [l, D.all.filter(r => ss.includes(liveStatus(r))).length, c, ss.join(',')]);
-  $('stackbar').innerHTML = cnt.filter(x => x[1]).map(([l, v, c]) => `<i style="width:${v / n * 100}%;background:${c}"></i>`).join('');
-  $('legend').innerHTML = cnt.filter(x => x[1]).map(([l, v, c, ss]) => `<button class="fbtn" data-fstat="${ss}" data-fl="${esc(l)}"><span><span class="dot" style="background:${c}"></span>${esc(l)}</span><b>${v}</b></button>`).join('');
-  const bars = (el, pairs, color, attr) => { const mx = Math.max(1, ...pairs.map(p => p[1]));
-    $(el).innerHTML = pairs.map(([l, v]) => `<${attr ? `button class="bar fbtn" ${attr}="${esc(l)}"` : 'div class="bar"'}><span>${esc(l)}</span><span class="tr"><i style="width:${v / mx * 100}%${color ? ';background:' + color : ''}"></i></span><b>${v}</b></${attr ? 'button' : 'div'}>`).join(''); };
-  /* follow-ups */
-  const FU = D.follow || [], FL = {you: 'Waiting on you', prepare: 'Claude drafts next', find: 'Claude finds a person', next: 'Find the next person', waiting: 'Sent, waiting'};
-  const fc = {}; for (const x of FU) fc[x.step] = (fc[x.step] || 0) + 1;
-  $('c-fu').textContent = FU.length ? `${fc.you || 0} waiting on you` : '';
-  $('fu').innerHTML = `<div class="chips">${Object.keys(FL).filter(k => fc[k]).map(k => `<span class="chip">${FL[k]}: <b>${fc[k]}</b></span>`).join('')}</div><table>${FU.filter(x => x.step !== 'find' || x.today).map(x => `<tr><td>${esc(x.company)}<div class="lo">${esc(x.title)} · day ${x.days}</div></td><td class="${x.step === 'you' ? 'y' : ''}">${esc(x.step === 'find' ? 'Claude finds a person this morning' : x.why)}${x.who ? `<div class="lo">${esc(x.who)}</div>` : ''}</td></tr>`).join('')}</table>`;
-  /* what's working */
-  const F = D.funnel || {groups: []}, pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '';
-  $('c-work').textContent = F.sent ? `${F.sent} sent · ${F.heard} heard back · ${F.interviews} interview${F.interviews === 1 ? '' : 's'}` : '';
-  $('work').innerHTML = F.groups.map(g => `<div><h3>${esc(g.name)}</h3><table><tr><th></th><th>Sent</th><th>Heard back</th><th>Interview</th></tr>${g.rows.map(([l, n, h, iv]) => `<tr><td>${esc(l)}</td><td>${n}</td><td class="${h && n >= 3 && h / n >= F.heard / Math.max(F.sent, 1) * 1.5 ? 'hi' : h ? '' : 'lo'}">${h} <span class="lo">${pct(h, n)}</span></td><td>${iv || ''}</td></tr>`).join('')}</table></div>`).join('');
-  /* sources */
-  const src = {}; for (const r of D.all) src[r.source] = (src[r.source] || 0) + 1;
-  bars('sources', Object.entries(src).sort((a, b) => b[1] - a[1]).slice(0, 7), '', 'data-fsrc');
-  /* scores */
-  const sc = D.all.map(r => +r.score).filter(x => x > 0);
-  bars('scores', [['85 and up', sc.filter(x => x >= 85).length], ['70 to 84', sc.filter(x => x >= 70 && x < 85).length], ['60 to 69', sc.filter(x => x >= 60 && x < 70).length], ['Under 60', sc.filter(x => x < 60).length]]);
-  /* routes for jobs still in play */
-  const live = D.all.filter(r => ['prepared', 'approved', 'scheduled', 'applied', 'interview', 'offer'].includes(liveStatus(r)));
-  const autoIds = new Set([...formJobs.filter(j => j.auto).map(j => j.id), ...(D.approved || []).filter(a => a.auto).map(a => a.id)]);
-  const emailN = live.filter(r => r.src === 'post:linkedin').length, autoN = live.filter(r => autoIds.has(r.id)).length;
-  bars('routes', [['Auto-submit', autoN], ['Your browser', live.length - autoN - emailN], ['By email', emailN]]);
-  /* per day */
-  const first = D.all.map(r => r.found).filter(Boolean).sort()[0] || TODAY, span = Math.min(13, Math.max(6, Math.round((pday(TODAY) - pday(first)) / 864e5)));
-  const days = []; for (let i = span; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(ymd(d)); }
-  const per = days.map(d => [d, D.all.filter(r => r.found === d).length]), mx = Math.max(1, ...per.map(p => p[1]));
-  $('perday').innerHTML = per.map(([d, v], i) => `<div class="col"><b>${v || ''}</b><i style="height:${v / mx * 78}%"></i><span>${pday(d).getDate()}</span></div>`).join('');
-  /* outreach */
-  const P2 = D.people, named = P2.filter(p => p.name);
-  bars('outreach', [['Companies', P2.filter(p => !p.name && p.status === 'target').length], ['People found', named.filter(p => p.status === 'found').length],
-    ['Ready to send', named.filter(p => ['prepared', 'scheduled'].includes(p.status)).length + (D.refs || []).filter(r => (decisions[r.id] || {}).decision === 'approved').length],
-    ['Sent', named.filter(p => ['emailed', 'sent', 'accepted', 'nudged', 'no_reply'].includes(p.status)).length],
-    ['Replied', named.filter(p => ['replied', 'referred'].includes(p.status)).length]]);
+function renderUp() {
+  const up = upItems();
+  $('c-up').textContent = up.length || '';
+  $('up').innerHTML = up.length ? cap('up', up, 12) : `<div class="empty">${I('clock')}Nothing scheduled yet.</div>`;
 }
 const COLS = [['company', 'Company'], ['title', 'Role'], ['score', 'Score'], ['status', 'Status'], ['source', 'Source', 'hm'], ['found', 'Found', 'hm']];
 function renderTable() {
@@ -933,8 +1147,6 @@ function fillFilters() {
   const srcs = [...new Set(D.all.map(r => r.source))].sort();
   $('fsrc').innerHTML = `<option value="">All sources</option>` + srcs.map(s => `<option>${esc(s)}</option>`).join('');
   $('i-q').innerHTML = I('search');
-  for (const el of document.querySelectorAll('.sinfo')) el.innerHTML = I('info');
-  for (const [id, ic] of [['i-need', 'info'], ['i-up', 'info'], ['i-runs', 'info'], ['i-week', 'info'], ['i-out', 'info']]) $(id).innerHTML = I(ic);
   $('dclose').innerHTML = I('x'); $('dback').innerHTML = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>';
 }
 
@@ -1012,7 +1224,8 @@ function closeDrawer() { cur2 = null; $('drawer').hidden = true; $('scrim').hidd
 function render() {
   PDFS = [];
   const need = needItems();
-  renderTop(); renderKpis(need); renderLists(need); renderRuns(); renderStats(); renderTable(); renderDrawer();
+  const M = metrics(need);
+  renderTop(); renderNav(need); renderHome(need, M); renderApprove(need, M); renderOutreach(need, M); renderJobs(); renderInsights(); renderRuns(); renderUp(); renderTable(); renderDrawer();
 }
 function showNote(t) { const n = $('dbnote'); n.textContent = t; n.hidden = !t; }
 
@@ -1103,7 +1316,9 @@ document.addEventListener('click', e => {
   const fb = e.target.closest('[data-fstat],[data-fsrc]');
   if (fb) { if (fb.dataset.fstat) { const sel = $('fs'); if (![...sel.options].some(o => o.value === fb.dataset.fstat)) sel.add(new Option(fb.dataset.fl, fb.dataset.fstat)); sel.value = fb.dataset.fstat; $('fsrc').value = ''; }
     else { $('fsrc').value = fb.dataset.fsrc; $('fs').value = 'all'; }
-    $('q').value = ''; renderTable(); $('h-all').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return; }
+    $('q').value = ''; renderTable(); if (page !== 'jobs') location.hash = 'jobs'; else $('jt').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return; }
+  const ot = e.target.closest('[data-otab]');
+  if (ot) { oTab = ot.dataset.otab; render(); if (page !== 'outreach') location.hash = 'outreach'; return; }
   const al = e.target.closest('[data-all-list]');
   if (al) { showAll[al.dataset.allList] = !showAll[al.dataset.allList]; render(); return; }
   const so = e.target.closest('[data-sort]');
@@ -1130,6 +1345,8 @@ document.addEventListener('click', e => {
 
 fillFilters();
 render();
+route();
+addEventListener('hashchange', route);
 
 (async () => {
   const timer = setTimeout(() => { if (!db) showNote('Connecting… If this stays, open the page on claude.ai while signed in.'); }, 10000);
