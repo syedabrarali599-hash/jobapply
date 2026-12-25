@@ -25,7 +25,7 @@ ever sent without his Approve on the review page.
   ```
   The body is 5-7 short lines in Abrar's own voice ("Write as Abrar" rules): he saw their post, why
   this role fits (specific to the post), 1-2 matching real projects (see "Matching projects"), he can
-  join by early January, portfolio https://syed-abrar-portfolio.vercel.app, resume attached, then "Thanks,
+  join by early January, portfolio https://syedabrar.framer.website, resume attached, then "Thanks,
   Abrar" and his phone. No cover letter, no answers.yaml. Status `prepared`.
 - **Review page** shows it as an Email card: recipient, post link, subject, full text, Approve email /
   Skip, and a note box (a note is an edit to the email, applied before sending).
@@ -69,7 +69,7 @@ Morning run, "Referrals" step (after preparing jobs, before publishing):
      tailored `resume.pdf` for that job (or the company's best-fit target role). To a designer: 4-6 lines,
      who he is, the specific role (job link), 1 real project that fits, would they be open to referring
      him or pointing him to the right person. To a recruiter: a short pitch for the role. Both: can join
-     by early January, portfolio https://syed-abrar-portfolio.vercel.app, resume attached, "Thanks, Abrar" + phone.
+     by early January, portfolio https://syedabrar.framer.website, resume attached, "Thanks, Abrar" + phone.
      Upload the PDF, add `<id>/resume.pdf` to review_assets.json.
    - channel `linkedin`: `linkedin.md` with sections `## Connection note` (under 300 characters, check the
      count), `## No note` (first message if he connects without a note), `## After accept` (thanks, job
@@ -230,6 +230,6 @@ review-page card "Studio email", night run sends approved ones (14b), never the 
   at Enspirit and how it went (with a default project, don't call it "similar": say what he liked about
   their work, then what he did on his project) (from projects.md, simple words, a design term here and there), then either
   "I think I'd fit your <Role> opening" (open role, link it) or "if you have a design role open now or soon,
-  I'd love to be considered"; can join by early January; portfolio https://syed-abrar-portfolio.vercel.app;
+  I'd love to be considered"; can join by early January; portfolio https://syedabrar.framer.website;
   resume attached; "Thanks, Abrar" + phone. **At most 3 studio emails a day** on the review page.
   Follow-up: same rule as hiring-post emails (one, after 6 days, no reply).

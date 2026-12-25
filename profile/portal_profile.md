@@ -32,7 +32,7 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 - Education: B.Tech (Bachelor of Technology) Mechanical Engineering, MLR Institute of Technology and Management (MLRITM), Dundigal, Hyderabad, 2020-2023 (B.Tech, not B.E.; MLRITM, not MLR Institute of Technology)
 - Location: Hyderabad; preferred: Hyderabad only (onsite or hybrid; no remote, Abrar 2026-12-12). Where a site has a "remote" preference, turn it off.
 - Current CTC 4.2 LPA; expected 7-10 LPA (one number 7-9, picked per job); notice 15-20 days
-- Portfolio: https://syed-abrar-portfolio.vercel.app · Dribbble: https://dribbble.com/designerabrar
+- Portfolio: https://syedabrar.framer.website · Dribbble: https://dribbble.com/designerabrar
 - Resume to upload: `out/general/Syed_Abrar_Ali_Resume.pdf` (1 page, generic; rebuild with
   `python3 scripts/tailor.py out/general/tailoring.yaml` if the master resume changes)
 - Profile photo: `out/photo/Profile_Picture.jpg` (1000px square, gitignored; source
