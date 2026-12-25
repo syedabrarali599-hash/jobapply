@@ -27,7 +27,7 @@
 ## Gaps / things to know
 - User interviews: never done. Not claimed anywhere. In the interview: say usability testing yes, interviews not yet, keen to learn with the design lead.
 - Rive and HTML/CSS: not claimed.
-- Encore screens are private: show them only in the interview, never on the portfolio.
+- Encore is OK to show publicly (client OK, 2026-12-25). Portfolio for this job: branch `abhibus` of ~/Desktop/Portfolio (Encore first, booking/mobile copy, AbhiBus resume as the download). Not hosted yet.
 - Pay is not stated; expected CTC 8 LPA (see answers.yaml).
 
 ## Files
