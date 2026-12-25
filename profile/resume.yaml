@@ -3,6 +3,8 @@
 # Rule: tailoring may reorder, trim, re-emphasise and reword. It may NEVER add
 # a skill, tool, client, metric or responsibility that is not true.
 # Confirmed by Abrar 2026-12-11: all his designs follow accessibility / WCAG standards, and he has
+# Confirmed by Abrar 2026-12-25: Encore iOS app is live on the App Store; Tepigo is his own Android app (in progress,
+# not live); he uses Figma variants and reviews builds before release; he has NEVER done user interviews (never claim them).
 # 3 years in each of design systems, UI design, visual design and UX research. Never list these as gaps.
 
 name: Syed Abrar Ali
@@ -39,6 +41,7 @@ experience:
       - "Design both sides of two-sided products: admin platforms that control what is available, and the end-user experiences that consume it."
       - Build and scale design-system infrastructure by mapping design tokens and Figma Variables across products, working with developers so components ship as designed.
       - Lead client and stakeholder discussions, requirements gathering, and design presentations for brands including Nike and BMI (Broadcast Music, Inc.).
+      - Share clear specs with developers and review builds before release so the product matches the design.
 
 projects_intro: Client and product work delivered at Enspirit
 projects:
@@ -58,10 +61,13 @@ projects:
       - Applied the system to BMI's royalty analytics dashboard, structuring dense earnings and track-level data into a clear hierarchy of overview metrics and detail views.
   - id: encore
     name: Encore
-    subtitle: Corporate Travel Platform
+    subtitle: Corporate Travel Platform (iOS App and Desktop Dashboard)
     bullets:
       - "Designed a two-role corporate travel platform: an organizer/admin experience for managing events and booking trips on behalf of employees, plus an employee booking experience."
       - Designed dashboard and booking-flow UI for both roles, unifying a multi-step, multi-party process in one product.
+      - Designed the iOS app, now live on the App Store, and the desktop dashboard for the same product.
+      - "Wrote the design spec developers built from: type, icons, spacing, grid and accessibility notes."
+      - Found why a Lottie chat animation showed an empty bubble on mobile and fixed it without redoing the animation.
   - id: website
     name: Enspirit Website
     subtitle: Design, Branding & Development
@@ -92,6 +98,12 @@ extra_projects:
     bullets:
       - "Built a design system that AI agents use to create screens in the team's own style: a Figma library, matching coded components and documentation for the agent."
       - Now in use at Enspirit on an internal project, so small UI changes no longer need a designer.
+  - id: tepigo
+    name: Tepigo
+    subtitle: Food Delivery, Android App (Personal Project, In Progress)
+    # His own project, not Enspirit work: when used, change projects_intro (e.g. "Work at Enspirit, plus one personal project").
+    bullets:
+      - Designing the Android app for a food delivery service that has not launched yet.
   - id: empath
     name: Empath
     subtitle: Brand Identity for a Corporate Travel Platform
@@ -101,15 +113,15 @@ extra_projects:
 
 skills:
   - group: Design
-    items: [UI/UX Design, Product Design, UI Design, Visual Design, UX Research, Accessibility (WCAG), User Flows, Wireframing, Prototyping, Usability Testing, Information Architecture, Interaction Design, Responsive Design, Mobile-First Design, Dashboard Design]
+    items: [UI/UX Design, Product Design, UI Design, Visual Design, UX Research, Accessibility (WCAG), User Flows, Wireframing, Prototyping, Usability Testing, Information Architecture, Interaction Design, Responsive Design, Mobile-First Design, iOS App Design, Android App Design, Dashboard Design]
   - group: Systems
     items: [Design Systems, Component Libraries, Design Tokens, Figma Variables, Light/Dark Theming, MUI]
   - group: Collaboration
-    items: [Developer Handoff, Stakeholder Communication, Requirements Gathering, Cross-functional Collaboration]
+    items: [Developer Handoff, Design Specs, Build Reviews, Stakeholder Communication, Requirements Gathering, Cross-functional Collaboration]
   - group: Tools
-    items: [Figma (Variables, Auto Layout, Components), FigJam, Miro, Framer, Spline, Photoshop, Illustrator, Lottie]
+    items: [Figma (Variables, Auto Layout, Components, Variants, Prototypes), FigJam, Miro, Framer, Spline, Photoshop, Illustrator, Lottie]
   - group: AI Tools
-    items: [Claude, Figma AI]
+    items: [Claude, ChatGPT, Figma AI]
 
 education:
   - degree: B.Tech, Mechanical Engineering

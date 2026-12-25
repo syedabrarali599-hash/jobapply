@@ -32,6 +32,15 @@ Rules that come with it:
 **Encore** (corporate travel: organizer/admin + employee booking). Screens are NOT public: never on the portfolio site or in public posts; fine to show in interviews (confirmed 2026-12-11).
 - Multi-role workflows, event and booking management, dashboards, booking flows for both roles.
 - AI stories for Encore are in `ai_usage.md`.
+- Confirmed 2026-12-25: he designed the **iOS app (live on the App Store)** and the desktop dashboard. It is his
+  shipped mobile app; say so whenever a posting asks for one. Wrote the design spec for developers; traced and
+  fixed a Lottie animation that showed empty on mobile (a platform-specific fix). App Store link: not added yet.
+- Matches: travel and booking, consumer mobile apps, jobs asking for a shipped iOS/mobile app, multi-role products.
+
+**Tepigo** (Android food delivery app, also called "Go"). **His own personal project, not Enspirit work** (confirmed
+2026-12-25). Still in progress, not live: always say "in progress" / "hasn't launched yet". Screens he designed: not
+confirmed yet, so keep the claim to "designing the Android app".
+- Matches: food delivery, e-commerce, consumer apps, jobs asking for Android experience.
 
 **Enspirit website and brand**
 - Redesign, brand direction, UI/UX, built solo in Framer with Framer CMS; project-first case
@@ -100,6 +109,11 @@ Matches: sports and consumer apps, websites.
 **Wording rule:** keep it simple. Plain sentences with a few design terms (user flows, information
 architecture, design system...), never a wall of jargon. And a term only goes in if he really did it:
 Seeneemaa's research was looking into the industry and the existing screens, not user interviews.
+
+## Confirmed skills and limits (Abrar, 2026-12-25)
+- Uses Figma variants; reviews builds with developers before release.
+- Has NOT done user interviews: never claim them (usability testing yes, Nike).
+- Rive and HTML/CSS: not claimed.
 
 ## Other projects (limited detail: name them, keep claims small)
 
