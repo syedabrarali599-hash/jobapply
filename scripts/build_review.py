@@ -399,7 +399,7 @@ h2 .c{color:var(--mute);font-weight:500}
 .row .d{color:var(--mute);font-size:13px;white-space:nowrap}
 .row.done{opacity:.5}
 .row .chev{color:var(--faint)}
-.prow{display:flex;align-items:center;border-top:1px solid var(--line)}.prow .row{border-top:0;flex:1;min-width:0}.prow>.b{flex:none;margin-right:12px;min-height:36px;padding:0 14px;font-size:14px}
+.prow{display:flex;align-items:center;border-top:1px solid var(--line)}.prow .row{border-top:0;flex:1;min-width:0}.prow .b2{white-space:normal}.prow>.b{flex:none;margin-right:12px;min-height:36px;padding:0 14px;font-size:14px}
 button.scard{font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer}
 .row:hover .chev{color:var(--ink)}
 .sub{display:flex;align-items:center;gap:8px;padding:14px 16px 6px;color:var(--mute);font-size:13px;font-weight:600;border-top:1px solid var(--line)}
@@ -748,7 +748,7 @@ const ICON = {doc: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" s
   out: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2.75h4.25V7M13 3 7.5 8.5M11.5 9.5v3.75h-8.75V4.5H6.5"/></svg>'};
 const link = (u, t) => okUrl(u) ? `<a class="fl" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ${ICON.out}</a>` : '';
 let decisions = {}, db = null, dl = null, busy = {}, open = {}, copied = '', PDFS = [], drafts = {}, cur2 = null;
-let runsShown = 8, sortK = 'found', sortDir = -1, showAll = {}, showSkipped = false, justApproved = new Set();
+let runsShown = 8, sortK = 'found', sortDir = -1, showAll = {}, showSkipped = false, justApproved = new Set(), poolTab = null;
 const mailJobs = D.jobs.filter(j => j.kind === 'email'), formJobs = D.jobs.filter(j => j.kind !== 'email');
 const ALL = new Map(D.all.map(r => [r.id, r]));
 
@@ -1250,9 +1250,13 @@ function poolRow(r) {
   return `<div class="prow">${rowHtml(x)}${btn}</div>`;
 }
 function poolHtml() {
-  return poolGroups().map(([h, sub, xs], i) => `<div class="rgrp">${esc(h)} · ${xs.length}</div><p class="lede" style="padding:2px 0 6px">${esc(sub)}</p>`
-    + (xs.length ? `<div class="list dl">${(showAll['pool' + i] ? xs : xs.slice(0, 15)).map(poolRow).join('')}</div>${xs.length > 15 ? `<button class="more" data-all-list="pool${i}">${showAll['pool' + i] ? 'Show less' : `Show all ${xs.length}`}</button>` : ''}`
-      : `<div class="empty">${I('info')}None right now.</div>`)).join('')
+  const G = poolGroups(), tabs = ['Ready to approve', 'Not prepared', 'Skipped'];
+  if (poolTab === null) poolTab = G[0][2].length ? 0 : 1;
+  const [, sub, xs] = G[poolTab], key = 'pool' + poolTab;
+  return `<div class="seg" role="group" aria-label="Jobs found views">${tabs.map((l, i) => `<button data-ptab="${i}" aria-pressed="${poolTab === i}">${l}<span class="bdg${i === 0 && G[0][2].length ? '' : ' q'}">${G[i][2].length}</span></button>`).join('')}</div>`
+    + `<p class="lede" style="padding:0 0 8px">${esc(sub)}</p>`
+    + (xs.length ? `<div class="list dl">${(showAll[key] ? xs : xs.slice(0, 25)).map(poolRow).join('')}</div>${xs.length > 25 ? `<button class="more" data-all-list="${key}">${showAll[key] ? 'Show less' : `Show all ${xs.length}`}</button>` : ''}`
+      : `<div class="empty">${I('info')}None right now.</div>`)
     + `<p class="why" style="margin-top:12px">Tap a job to see everything about it, or Prepare first if you want to see the application before it goes.</p>`;
 }
 
@@ -1448,6 +1452,8 @@ document.addEventListener('click', e => {
     return; }
   const m = e.target.closest('[data-more]');
   if (m) { open[m.dataset.more] = !open[m.dataset.more]; renderDrawer(); return; }
+  const pt = e.target.closest('[data-ptab]');
+  if (pt) { poolTab = +pt.dataset.ptab; renderDrawer(); return; }
   if (e.target.closest('#a-skt')) { showSkipped = !showSkipped; render(); return; }
   const ab = e.target.closest('button[data-all]');
   if (ab) { approveAll(ab.dataset.all); return; }
