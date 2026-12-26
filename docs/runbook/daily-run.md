@@ -70,6 +70,12 @@ message and in the final reply.
 
 1. Setup: `cd` into the repo, `npm install`.
 2. **Collect decisions**: `db_list` slug `eb426da7-3953-4b57-aec9-0b2de8942d31`, collection `decisions`.
+   `approved` on a job that was never prepared (status `found`, `shortlisted`, `unverified` or `skipped`: Abrar
+   tapped Approve in the Applications page's "Jobs found" panel, set 2026-12-27) = his approval as is, whatever
+   the score: prepare it in step 5 like a `prepare` job (overrides score cut-off and soft filters; say in job.md it
+   was approved from Jobs found), set status `approved` and submit it in step 6 with no second review. Hard rules
+   still stop it (pay below his floor, Enspirit, a question answers.yaml doesn't cover): then tell Abrar.
+   Keep that decision doc (the page shows it under "Being submitted").
    Write them into `data/jobs.csv`: `approved` → status `approved`, `applied` → `applied`
    (log the date in job.md), `skipped` → `skipped`,
    `prepare` → prepare that job in step 5 (also for a `found`, `unverified` or `skipped` job: Abrar tapped

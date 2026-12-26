@@ -11,6 +11,9 @@ Each applications/<id>/meta.yaml needs a short `why` line (under ~80 characters)
 assets json maps "<job id>/resume.pdf" and "<job id>/cover_letter.pdf" to /_blob/ urls.
 Decisions are stored in the artifact's db collection "decisions", one doc per job id:
   {decision: "approved" | "skipped" | "prepare", note: str, at: ISO time}
+  "approved" on a job that is not prepared (found / shortlisted / unverified / skipped, from the Applications
+  page's "Jobs found" panel or its side panel) = Abrar approved it as is: the next run prepares it and submits it
+  without a second review.
 Email jobs (meta.yaml platform: email, from LinkedIn hiring posts) show as Email cards built from
 applications/<id>/email.md (To:/Subject:/Post: lines, then the text under "## Body"). An applied email
 job with a followup.md and no followup_sent/reply in meta.yaml shows a follow-up card, doc id "<id>--followup".
@@ -611,6 +614,7 @@ a.kpi{text-decoration:none}
     <section class="panel"><div class="ph"><h2>To approve <span class="c" id="c-a1"></span></h2></div><div class="list" id="a-need"></div></section>
     <section class="panel"><div class="ph"><h2>Being submitted <span class="c" id="c-a2"></span></h2></div><p class="lede">Approved. Claude sends these on the next run; nothing to do.</p><div class="list" id="a-up"></div></section>
   </div>
+  <section class="panel mb"><div class="ph"><h2>Jobs found <span class="c" id="c-a4"></span></h2><button class="b" id="a-skt" aria-pressed="false"></button></div><p class="lede">Every job found and not approved yet, best match first, whatever its score. Open one to Approve it (Claude prepares and submits it on the next run) or Prepare first (you review it before it goes).</p><div class="list" id="a-found"></div></section>
   <section class="panel"><div class="ph"><h2>Applied <span class="c" id="c-a3"></span></h2></div><p class="lede">Only applications with proof they reached the company: a confirmation page or email, or an email in your Gmail Sent.</p><div class="list" id="a-done"></div></section>
 </section>
 
@@ -705,7 +709,7 @@ const ICON = {doc: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" s
   out: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2.75h4.25V7M13 3 7.5 8.5M11.5 9.5v3.75h-8.75V4.5H6.5"/></svg>'};
 const link = (u, t) => okUrl(u) ? `<a class="fl" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ${ICON.out}</a>` : '';
 let decisions = {}, db = null, dl = null, busy = {}, open = {}, copied = '', PDFS = [], drafts = {}, cur2 = null;
-let runsShown = 8, sortK = 'found', sortDir = -1, showAll = {};
+let runsShown = 8, sortK = 'found', sortDir = -1, showAll = {}, showSkipped = false;
 const mailJobs = D.jobs.filter(j => j.kind === 'email'), formJobs = D.jobs.filter(j => j.kind !== 'email');
 const ALL = new Map(D.all.map(r => [r.id, r]));
 
@@ -742,9 +746,13 @@ function actions(id, d, labels) {
   if (d.decision === 'applied') return `<div class="state"><span>Submitted ✓</span><button class="b" data-id="${esc(id)}" data-d="approved">Undo</button></div>`;
   return `<div class="acts"><button class="b ok" data-id="${esc(id)}" data-d="${labels[1]}">${labels[0]}</button><button class="b" data-id="${esc(id)}" data-d="skipped">Skip</button></div>`;
 }
-function prepAnyway(id, d, st) {
-  if (d.decision === 'prepare') return `<div class="state"><span>Will prepare on the next run</span><button class="b" data-id="${esc(id)}" data-d="">Undo</button></div>`;
-  return `<div class="acts"><button class="b ok" data-id="${esc(id)}" data-d="prepare">${st === 'skipped' ? 'Prepare it anyway' : 'Prepare it'}</button></div>`;
+const FOUND_ST = ['found', 'shortlisted', 'unverified', 'skipped'];
+function foundActs(id, d, st) {
+  if (d.decision === 'approved') return `<div class="state"><span>Approved ✓ Claude prepares and submits it on the next run</span><button class="b" data-id="${esc(id)}" data-d="">Undo</button></div>`;
+  if (d.decision === 'prepare') return `<div class="state"><span>Will prepare on the next run, then you approve it</span><button class="b" data-id="${esc(id)}" data-d="">Undo</button></div>`;
+  if (d.decision === 'skipped') return `<div class="state sk"><span>Skipped</span><button class="b" data-id="${esc(id)}" data-d="">Undo</button></div>`;
+  return `<p class="why">Approve: Claude tailors your resume and submits it on the next run, no second review. Prepare first: you see the application before it goes.</p>
+    <div class="acts"><button class="b ok" data-id="${esc(id)}" data-d="approved">Approve</button><button class="b" data-id="${esc(id)}" data-d="prepare">Prepare first</button>${st === 'skipped' ? '' : `<button class="b" data-id="${esc(id)}" data-d="skipped">Skip</button>`}</div>`;
 }
 function head(company, role, sc) {
   return `<div class="top"><div><div class="co">${esc(company)}</div><div class="role">${esc(role)}</div></div>${score(sc)}</div>`;
@@ -837,6 +845,7 @@ const ST = {unverified: ['To check', 'var(--faint)'], found: ['Found', 'var(--fa
 const liveStatus = r => { const d = (decisions[r.id] || {}).decision;
   if (r.status === 'prepared' && (d === 'approved' || d === 'skipped')) return d;
   if (r.status === 'approved' && (d === 'applied' || d === 'scheduled')) return d;
+  if (FOUND_ST.includes(r.status) && d === 'approved') return d;
   return r.status; };
 const statTag = s => `<span class="stat"><span class="dot" style="background:${(ST[s] || ST.found)[1]}"></span>${esc((ST[s] || [s])[0])}</span>`;
 function rowCard(r) {
@@ -846,7 +855,7 @@ function rowCard(r) {
   return `<article class="card">${head(r.company, r.title, r.score)}<div class="kv">${kv}</div>
     ${r.notes ? `<p class="why">${esc(r.notes)}</p>` : ''}
     <div class="files">${pdf(r.resume, 'Resume', 'Syed_Abrar_Ali_Resume.pdf', `Resume · ${r.company}`)}${pdf(r.cover, 'Cover letter', 'Syed_Abrar_Ali_Cover_Letter.pdf', `Cover letter · ${r.company}`)}${link(r.url, 'Job post')}</div>
-    ${r.status === 'found' ? actions(r.id, d, ['Prepare it', 'prepare']) : ['skipped', 'unverified'].includes(r.status) ? prepAnyway(r.id, d, r.status) : ''}</article>${enteredCard(r.entered)}`;
+    ${FOUND_ST.includes(r.status) ? foundActs(r.id, d, r.status) : ''}</article>${enteredCard(r.entered)}`;
 }
 function enteredCard(e) {
   if (!e || !(e.answers || []).length) return '';
@@ -877,7 +886,7 @@ function runCard(r) {
     h += `<div class="rgrp">${esc(label)} · ${xs.length}</div><div class="list dl">` + xs.map(j => rowHtml({k: 'row', id: j.id, icon: '', a: `${j.company} · ${j.title}`,
       b: [(ST[liveStatus(j)] || [liveStatus(j)])[0], j.source, (j.notes || '').split('; ').slice(-1)[0]].filter(Boolean).join(' · ').slice(0, 160), sc: j.score || '–'})).join('') + '</div>';
   }
-  return h + `<p class="why" style="margin-top:12px">Tap any job to see everything about it. Found, skipped or unchecked ones have a "Prepare it" button: the next morning run prepares it for you to approve.</p>`;
+  return h + `<p class="why" style="margin-top:12px">Tap any job to see everything about it. Found, skipped or unchecked ones have Approve (prepared and submitted on the next run) and Prepare first (you review it before it goes).</p>`;
 }
 
 /* ---------- what goes in each list ---------- */
@@ -909,6 +918,8 @@ function upItems() {
     const when = a.email ? 'Tonight' : a.auto ? (WEEKEND ? 'Monday' : 'Next morning') : (dow === 6 ? 'Sunday night' : 'Tonight');
     out.push({k: 'appr', id: a.id, icon: a.email ? 'mail' : a.auto ? 'bolt' : 'moon', tip: a.email ? 'Approved email · the night run schedules it from your Gmail' : a.auto ? 'Approved · Claude submits the form on the morning run' : 'Approved · the night run submits it in your Chrome browser', a: co, b: rest.join(' · '), d: when});
   }
+  for (const r of D.all) if (FOUND_ST.includes(r.status) && (decisions[r.id] || {}).decision === 'approved')
+    out.push({k: 'row', id: r.id, icon: 'check', tip: 'Approved from Jobs found · Claude prepares and submits it on the next run', a: r.company, b: r.title, d: 'Next run'});
   for (const j of D.jobs) if ((decisions[j.id] || {}).decision === 'approved')
     out.push({k: j.kind === 'email' ? 'mail' : 'job', id: j.id, icon: 'check', tip: 'Approved just now · goes out on the next run', a: j.company, b: j.title, d: 'Next run'});
   for (const r of D.refs || []) if (isEmailRef(r) && (decisions[r.id] || {}).decision === 'approved')
@@ -1026,6 +1037,7 @@ function renderApprove(need, M) {
   $('a-kpis').innerHTML = [
     {key: 'review', ic: 'inbox', l: 'To approve', n: cntG(need, 'app'), s: cntG(need, 'app') ? 'waiting on you' : 'all clear', hot: 1},
     {go: 'approve', ic: 'q', l: 'Answers needed', n: cntG(need, 'ask'), s: 'questions only you can answer', hot: 1},
+    {key: 'found', ic: 'search', l: 'Jobs found', n: listItems('found').length, s: 'not approved yet, any score'},
     {key: 'approved', ic: 'check', l: 'Being submitted', n: M.appr, s: WEEKEND ? 'submits Monday' : 'next run'},
     {key: 'applied', ic: 'send', l: 'Applied', n: M.applied, s: `of ${D.all.length} checked`, tip: 'Only applications that really reached the company: a confirmation page or email, or an email that left your Gmail. Scheduled emails are not counted.'},
     {key: 'interviews', ic: 'talk', l: 'Interviews', n: M.iv, s: ''}].map(tile).join('');
@@ -1034,6 +1046,11 @@ function renderApprove(need, M) {
   const subm = upItems().filter(x => ['appr', 'job', 'mail'].includes(x.k));
   $('c-a2').textContent = subm.length || '';
   $('a-up').innerHTML = subm.length ? cap('aup', subm, 8) : none('Nothing being submitted right now.');
+  const fnd = listItems(showSkipped ? 'found+' : 'found');
+  $('c-a4').textContent = listItems('found').length || '';
+  $('a-skt').textContent = showSkipped ? 'Hide skipped' : `Show skipped (${D.all.filter(r => r.status === 'skipped').length})`;
+  $('a-skt').setAttribute('aria-pressed', showSkipped);
+  $('a-found').innerHTML = fnd.length ? cap('afound', fnd, 12) : none('No found jobs waiting. New ones arrive after each run.');
   const done = listItems('applied').sort((a, b) => String((ALL.get(b.id) || {}).found).localeCompare(String((ALL.get(a.id) || {}).found)));
   $('c-a3').textContent = done.length || '';
   $('a-done').innerHTML = done.length ? cap('adone', done, 8) : none('No confirmed applications yet.');
@@ -1174,10 +1191,17 @@ function fillFilters() {
 }
 
 /* ---------- tile lists ---------- */
-const LIST_TITLE = {review: 'To review', approved: 'Approved, being submitted', applied: 'Applied', emails: 'Emails: scheduled and sent', replies: 'Replies', interviews: 'Interviews'};
+const LIST_TITLE = {found: 'Jobs found, not approved yet', review: 'To review', approved: 'Approved, being submitted', applied: 'Applied', emails: 'Emails: scheduled and sent', replies: 'Replies', interviews: 'Interviews'};
 function listItems(key) {
   const jobRow = (r, d) => ({k: 'row', id: r.id, icon: '', a: r.company, b: r.title, sc: r.score, d});
   if (key === 'review') return needItems().filter(x => !x.done);
+  if (key === 'found' || key === 'found+') {
+    const sts = key === 'found+' ? FOUND_ST : FOUND_ST.filter(s => s !== 'skipped');
+    const dl = {approved: 'Approved', prepare: 'Will prepare', skipped: 'Skipped'};
+    return D.all.filter(r => sts.includes(r.status) && (decisions[r.id] || {}).decision !== 'approved')
+      .sort((a, b) => (+b.score || 0) - (+a.score || 0) || String(b.found).localeCompare(String(a.found)))
+      .map(r => ({k: 'row', id: r.id, icon: '', a: r.company, b: [r.title, (ST[r.status] || [r.status])[0], r.source].filter(Boolean).join(' · '), sc: r.score || '–', d: dl[(decisions[r.id] || {}).decision] || fshort(r.found)}));
+  }
   if (key === 'approved') return D.all.filter(r => ['approved', 'scheduled'].includes(liveStatus(r))).map(r => { if (liveStatus(r) === 'scheduled') return jobRow(r, 'Email scheduled'); const a = (D.approved || []).find(x => x.id === r.id);
     return jobRow(r, !a ? 'Next run' : a.email ? 'Tonight' : a.auto ? (WEEKEND ? 'Monday' : 'Next morning') : (dow === 6 ? 'Sunday night' : 'Tonight')); });
   if (key === 'applied') return D.all.filter(r => ['applied', 'interview', 'offer', 'rejected'].includes(liveStatus(r))).map(r => jobRow(r, (ST[liveStatus(r)] || [''])[0]));
@@ -1356,6 +1380,7 @@ document.addEventListener('click', e => {
     return; }
   const m = e.target.closest('[data-more]');
   if (m) { open[m.dataset.more] = !open[m.dataset.more]; renderDrawer(); return; }
+  if (e.target.closest('#a-skt')) { showSkipped = !showSkipped; render(); return; }
   const ab = e.target.closest('button[data-all]');
   if (ab) { approveAll(ab.dataset.all); return; }
   const rb = e.target.closest('button[data-rid]');
