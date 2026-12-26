@@ -1,0 +1,42 @@
+headline: UI/UX & Product Designer | AI Workflows, Web Apps, Design Systems
+summary: UI/UX and Product Designer with 3 years at Enspirit, designing web apps, dashboards and mobile products for clients including
+  Nike and BMI. I built an agentic design system that AI agents use to create screens in our own style, and I use Claude, ChatGPT and
+  Figma AI in day-to-day work.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- baseline
+- bmi
+- nike
+- encore
+project_bullet_order:
+  baseline:
+  - 0
+  - 1
+  bmi:
+  - 0
+  - 2
+  nike:
+  - 0
+  - 1
+  encore:
+  - 0
+  - 2
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Prototyping
+  - Usability Testing
+  - Accessibility (WCAG)
+  Systems:
+  - Design Systems
+  - Design Tokens
+  - Figma Variables
+  - Component Libraries

@@ -1,0 +1,42 @@
+headline: Senior UI/UX Designer | Client-Facing Product Design, Design Systems
+summary: UI/UX Designer with 3 years at Enspirit, leading client discussions and design presentations for brands including Nike and
+  BMI. I design web and mobile products end to end, build design systems in Figma with tokens and Variables, and use Claude and Figma
+  AI in day-to-day work.
+experience_bullet_order:
+- 0
+- 3
+- 2
+- 1
+project_order:
+- nike
+- bmi
+- encore
+- baseline
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 0
+  - 1
+  encore:
+  - 0
+  - 2
+  baseline:
+  - 0
+  - 1
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Prototyping
+  - Usability Testing
+  - Accessibility (WCAG)
+  Systems:
+  - Design Systems
+  - Design Tokens
+  - Figma Variables
+  - Component Libraries

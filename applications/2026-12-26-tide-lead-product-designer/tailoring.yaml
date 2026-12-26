@@ -1,0 +1,42 @@
+headline: Product Designer | Complex Workflows, Mobile & Web, Design Systems
+summary: Product Designer with 3 years at Enspirit, taking complex, multi-role products from early flows to shipped UI across iOS and
+  web for clients including Nike and BMI. I turn dense workflows into simple journeys, test them with real users, work closely with
+  developers, and build design systems with tokens and Figma Variables. I use Claude and Figma AI in day-to-day design work.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- encore
+- nike
+- bmi
+- baseline
+project_bullet_order:
+  encore:
+  - 0
+  - 2
+  - 3
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 0
+  - 2
+  baseline:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Prototyping
+  - Usability Testing
+  - Accessibility (WCAG)
+  Systems:
+  - Design Systems
+  - Design Tokens
+  - Figma Variables
+  - Component Libraries

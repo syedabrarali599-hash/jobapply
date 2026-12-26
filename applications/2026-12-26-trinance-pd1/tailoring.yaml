@@ -1,0 +1,41 @@
+headline: Product Designer | UI/UX for Web & Mobile
+summary: Product Designer with 3 years at Enspirit, designing web and mobile products end to end for clients including Nike and BMI.
+  I work out the flow first, prototype it in Figma, test it, polish the UI and stay close to developers until it ships.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- encore
+- bmi
+- website
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  encore:
+  - 0
+  - 2
+  - 3
+  bmi:
+  - 2
+  - 0
+  website:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Prototyping
+  - Usability Testing
+  - Accessibility (WCAG)
+  Systems:
+  - Design Systems
+  - Design Tokens
+  - Figma Variables
+  - Component Libraries

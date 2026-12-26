@@ -1,0 +1,42 @@
+headline: UI/UX Designer | Web & Mobile Apps, Design Systems, Usability Testing
+summary: UI/UX Designer with 3 years at Enspirit, designing web and mobile products end to end for clients including Nike and BMI, from
+  user flows and wireframes to usability testing, polished UI and developer handoff. I build accessible (WCAG) design systems with tokens,
+  Figma Variables and component libraries.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- encore
+- bmi
+- website
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  encore:
+  - 0
+  - 2
+  - 3
+  bmi:
+  - 0
+  - 1
+  website:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Prototyping
+  - Usability Testing
+  - Accessibility (WCAG)
+  Systems:
+  - Design Systems
+  - Design Tokens
+  - Figma Variables
+  - Component Libraries

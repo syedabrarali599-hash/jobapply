@@ -1,0 +1,42 @@
+headline: UX Designer | Multi-Role Platforms, Dashboards, Web & Mobile
+summary: UX Designer with 3 years at Enspirit, designing multi-role platforms, admin tools and dashboards for web and mobile, with clients
+  including Nike and BMI. I gather requirements, work out the flows and navigation, wireframe and prototype them, and turn complex daily
+  work into clear, accessible (WCAG) screens developers can build.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- encore
+- bmi
+- nike
+- website
+project_bullet_order:
+  encore:
+  - 0
+  - 1
+  - 2
+  bmi:
+  - 2
+  - 0
+  nike:
+  - 0
+  - 1
+  website:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Prototyping
+  - Usability Testing
+  - Accessibility (WCAG)
+  Systems:
+  - Design Systems
+  - Design Tokens
+  - Figma Variables
+  - Component Libraries

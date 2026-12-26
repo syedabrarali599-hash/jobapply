@@ -40,3 +40,5 @@
 
 ## Outreach
 - 2026-12-25: web search found no named recruiter or designer. Left for the night run (Part E) after approval.
+- 2026-12-26: Nikhil Anudeep, Senior Interaction Designer (UI/UX) at AbhiBus, LinkedIn, card prepared for Abrar to send.
+- 2026-12-26: Sundeep Reddy, Principal UX Designer at AbhiBus, LinkedIn, card prepared for Abrar to send.
