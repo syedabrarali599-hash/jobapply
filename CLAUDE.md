@@ -53,7 +53,7 @@ Scheduled). No proof = the job stays `approved` (or `scheduled`) and Abrar hears
 proves an application exists, but check Gmail for the company's confirmation and its date and write down
 whether the application was ours or Abrar's own earlier one (WSA 2026-11-24 was his own).
 Referral emails follow the same rule: `scheduled` until seen in Sent, then `emailed`.
-Side exits: `skipped` (low score or Abrar said no; reason in notes), `closed` (posting gone).
+Side exits: `skipped` (low score or Abrar said no; end notes with `skipped YYYY-MM-DD: <one plain line why>`, shown on the review page as the skip reason), `closed` (posting gone).
 
 Sources: LinkedIn / company sites from the morning run; `night:<site>` (job sites, night run);
 `post:linkedin` (a LinkedIn post asking designers to email a portfolio; url = the post, notes start

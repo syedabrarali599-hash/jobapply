@@ -27,7 +27,7 @@ Referrals (data/referrals.csv + referrals/<id>/meta.yaml) show in a Referrals se
   A company's referral cards sit together under a header; with 2+ undecided emails it offers "Approve all".
   referrals/<id>/meta.yaml `label:` (e.g. "Recruiter email") overrides the card label.
 """
-import csv, json, sys
+import csv, json, re, sys
 from pathlib import Path
 import yaml
 
@@ -184,6 +184,42 @@ SOURCES = [("watch:", "Careers watcher"), ("post:linkedin", "LinkedIn posts"), (
            ("linkedin", "LinkedIn"), ("greenhouse", "Company sites"), ("lever", "Company sites"), ("keka", "Company sites"),
            ("teamtailor", "Company sites"), ("ashby", "Company sites"), ("workable", "Company sites"),
            ("company site", "Company sites"), ("careers", "Company sites"), ("amazon.jobs", "Company sites")]
+SRC_SEG = re.compile(r"^(naukri|indeed|instahyre|foundit|wellfound|shine|linkedin|hirist|cutshort)\b[^,]{0,40}$", re.I)
+def _clip(t, n=100):
+    t = re.sub(r"\bAbrar wants\b", "you want", re.sub(r"\bAbrar is\b", "You are", t.strip().rstrip(".")))
+    t = t[0].upper() + t[1:] if t else t
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+def skip_reason(n, score=""):
+    """One line on why a skipped job was skipped, from its notes (newest 'skipped ...:' line wins)."""
+    n = (n or "").strip(); low = n.lower()
+    m = re.findall(r"skipped(?: \d{4}-\d{2}-\d{2})?\s*:\s*([^|]+)", n, re.I)
+    if m: return _clip(m[-1])
+    yrs = re.search(r"(?:needs|min(?:imum)?|requires?)\s*(\d+)\s*(?:-\s*(\d+))?\+?\s*yrs|(\d+)\s*(?:-\s*(\d+)|\+)?\s*yrs", low)
+    rules = [
+        (r"(not (a )?design|developer role|coding role|ui developer|front-end engineering|frontend engineering|development role|engineering role|requires react)", "A developer role, not design"),
+        (r"(over the 45|>\s*45|months? ago|year ago|\(stale\))", "Posting too old (over 45 days)"),
+        (r"(closed|expired|no longer|not visible)", "Posting looks closed"),
+        (r"(outside hyderabad|bengaluru|bangalore|pune|mumbai|chennai|gurugram|gurgaon|noida|delhi)", "Not in Hyderabad"),
+        (r"\b(remote|work from home)\b", "Remote role; you want Hyderabad only"),
+        (r"(contract|consultant|freelance|part[- ]time)", "Contract or part-time, not full-time"),
+        (r"(intern\b|fresher|entry level|entry-level|0-[12] yrs|junior)", "Entry level; pay likely too low"),
+        (r"(\bsenior\b|\blead\b|\bstaff\b|principal|head of|director|manager)", "Too senior a title"),
+        (r"(staffing|unnamed client)", "Staffing firm for an unnamed client"),
+        (r"((below|under)[^;]{0,20}(floor|lpa|pay|range)|pay (far|likely) below)", "Pay below your range"),
+        (r"(duplicate|dupe)", "Duplicate of another posting"),
+    ]
+    for i, (pat, why) in enumerate(rules):
+        if i == 2 and yrs and int([x for x in yrs.groups() if x][0]) >= 5:
+            g = [x for x in yrs.groups() if x]; return f"Needs {'-'.join(g[:2])}+ yrs; you have 3" if len(g) == 1 else f"Needs {g[0]}-{g[1]} yrs; you have 3"
+        if re.search(pat, low): return why
+    if yrs and int([x for x in yrs.groups() if x][0]) >= 5:
+        g = [x for x in yrs.groups() if x]; return f"Needs {g[0]}+ yrs; you have 3" if len(g) == 1 else f"Needs {g[0]}-{g[1]} yrs; you have 3"
+    for seg in re.split(r"[;|]", n):
+        seg = seg.strip()
+        if seg and re.search(r"\b(not|needs|requires?|only|already|says|wants|asks)\b", seg, re.I) and not re.search(r"check|captured", seg, re.I):
+            return _clip(seg)
+    return f"Low match score ({score})" if score else "Low match score"
+
 def src_name(s):
     s = (s or "").lower()
     return next((v for k, v in SOURCES if k in s), "Other sites")
@@ -204,7 +240,8 @@ all_jobs = [dict(id=r["id"], company=r["company"], title=r["title"], score=r["sc
                  source=src_name(r["source"]), src=r["source"], url=r["url"], found=r["found_on"],
                  loc=short(r["location"]), exp=short(r["experience"]), pay=short(r["salary"]), notes=r["notes"],
                  resume=assets.get(f'{r["id"]}/resume.pdf', ""), cover=assets.get(f'{r["id"]}/cover_letter.pdf', ""),
-                 entered=load_entered(r["id"]))
+                 entered=load_entered(r["id"]),
+                 skip=skip_reason(r["notes"], r["score"]) if r["status"] == "skipped" else "")
             for r in rows]
 
 def ref_kind(i):
@@ -362,6 +399,8 @@ h2 .c{color:var(--mute);font-weight:500}
 .row .d{color:var(--mute);font-size:13px;white-space:nowrap}
 .row.done{opacity:.5}
 .row .chev{color:var(--faint)}
+.prow{display:flex;align-items:center;border-top:1px solid var(--line)}.prow .row{border-top:0;flex:1;min-width:0}.prow>.b{flex:none;margin-right:12px;min-height:36px;padding:0 14px;font-size:14px}
+button.scard{font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer}
 .row:hover .chev{color:var(--ink)}
 .sub{display:flex;align-items:center;gap:8px;padding:14px 16px 6px;color:var(--mute);font-size:13px;font-weight:600;border-top:1px solid var(--line)}
 .sub:first-child{border-top:0;padding-top:4px}
@@ -709,7 +748,7 @@ const ICON = {doc: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" s
   out: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2.75h4.25V7M13 3 7.5 8.5M11.5 9.5v3.75h-8.75V4.5H6.5"/></svg>'};
 const link = (u, t) => okUrl(u) ? `<a class="fl" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ${ICON.out}</a>` : '';
 let decisions = {}, db = null, dl = null, busy = {}, open = {}, copied = '', PDFS = [], drafts = {}, cur2 = null;
-let runsShown = 8, sortK = 'found', sortDir = -1, showAll = {}, showSkipped = false;
+let runsShown = 8, sortK = 'found', sortDir = -1, showAll = {}, showSkipped = false, justApproved = new Set();
 const mailJobs = D.jobs.filter(j => j.kind === 'email'), formJobs = D.jobs.filter(j => j.kind !== 'email');
 const ALL = new Map(D.all.map(r => [r.id, r]));
 
@@ -853,7 +892,7 @@ function rowCard(r) {
   const kv = [['Status', statTag(s)], ['Found', esc(fday(r.found))], ['Source', esc(r.src)], ['Location', esc(r.loc)], ['Experience', esc(r.exp)], ['Pay', esc(r.pay)]]
     .filter(([, v]) => v).map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join('');
   return `<article class="card">${head(r.company, r.title, r.score)}<div class="kv">${kv}</div>
-    ${r.notes ? `<p class="why">${esc(r.notes)}</p>` : ''}
+    ${r.skip ? `<p class="why"><b>Why skipped:</b> ${esc(r.skip)}</p>` : ''}${r.notes ? `<p class="why">${esc(r.notes)}</p>` : ''}
     <div class="files">${pdf(r.resume, 'Resume', 'Syed_Abrar_Ali_Resume.pdf', `Resume · ${r.company}`)}${pdf(r.cover, 'Cover letter', 'Syed_Abrar_Ali_Cover_Letter.pdf', `Cover letter · ${r.company}`)}${link(r.url, 'Job post')}</div>
     ${FOUND_ST.includes(r.status) ? foundActs(r.id, d, r.status) : ''}</article>${enteredCard(r.entered)}`;
 }
@@ -1020,7 +1059,9 @@ function renderHome(need, M) {
   const findN = M.FU.filter(x => x.step === 'find' || x.step === 'next').length;
   const runsToday = D.runs.filter(r => r.t.slice(0, 10) === TODAY).length, lr = D.runs[0];
   const sc = (href, ic, title, nums, foot) => `<a class="scard" href="#${href}"><div class="sh"><span class="ico">${I(ic)}</span><b>${title}</b><span class="arr">Open${I('chev')}</span></div><div class="nums">${nums.map(([v, l, hot]) => `<div><span class="n${hot && v ? ' hot' : ''}">${v}</span><span class="l">${esc(l)}</span></div>`).join('')}</div>${foot ? `<div class="foot">${foot}</div>` : ''}</a>`;
-  $('h-sum').innerHTML = [
+  const PG = poolGroups();
+  const pod = `<button class="scard" data-open="list" data-oid="pool" aria-label="Jobs found: open the list to approve any job"><div class="sh"><span class="ico">${I('search')}</span><b>Jobs found</b><span class="arr">Open${I('chev')}</span></div><div class="nums">${PG.map(([l, , xs], i) => `<div><span class="n${i === 0 && xs.length ? ' hot' : ''}">${xs.length}</span><span class="l">${esc(['ready to approve', 'not prepared', 'skipped'][i])}</span></div>`).join('')}</div><div class="foot">Approve any of them, whatever the score.</div></button>`;
+  $('h-sum').innerHTML = [pod,
     sc('approve', 'form', 'Applications', [[cntG(need, 'app'), 'to approve', 1], [M.appr, 'being submitted'], [M.applied, 'applied']],
       up.length ? `Next: <b>${esc(up[0].a)}</b> · ${esc(up[0].d || up[0].b)}` : 'Nothing queued to go out.'),
     sc('outreach', 'mail', 'Outreach', [[cntG(need, 'mail'), 'emails to approve', 1], [cntG(need, 'li'), 'LinkedIn to send', 1], [M.replies, 'replies']],
@@ -1190,6 +1231,31 @@ function fillFilters() {
   $('dclose').innerHTML = I('x'); $('dback').innerHTML = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>';
 }
 
+/* ---------- jobs found pool (Home pod): approve any job from one drawer ---------- */
+function poolGroups() {
+  const dec = id => { const d = (decisions[id] || {}).decision; return d === 'approved' && justApproved.has(id) ? '' : d; }, byScore = (a, b) => (+b.score || 0) - (+a.score || 0);
+  const ready = D.all.filter(r => r.status === 'prepared' && !['skipped', 'approved'].includes(dec(r.id))).sort(byScore);
+  const found = D.all.filter(r => ['found', 'shortlisted', 'unverified'].includes(r.status) && !['skipped', 'approved'].includes(dec(r.id))).sort(byScore);
+  const skipped = D.all.filter(r => (r.status === 'skipped' && dec(r.id) !== 'approved') || (FOUND_ST.includes(r.status) && dec(r.id) === 'skipped')).sort(byScore);
+  return [['Ready for your Approve', 'Prepared: resume and answers done. Approve and Claude submits it.', ready],
+    ['Found, not prepared yet', 'Any score. Approve and Claude prepares and submits it on the next run, no second review.', found],
+    ['Skipped', 'Left out by a filter or by you. Approve one to send it anyway.', skipped]];
+}
+function poolRow(r) {
+  const d = (decisions[r.id] || {}).decision, prep = r.status === 'prepared', mail = prep && mailJobs.some(j => j.id === r.id);
+  const x = {k: prep ? (mail ? 'mail' : 'job') : 'row', id: r.id, icon: '', a: r.company,
+    b: r.skip ? `${r.title} · ${r.skip}` : `${r.title}${r.source ? ' · ' + r.source : ''}`, sc: r.score || '–', done: d === 'approved'};
+  const btn = d === 'approved' ? `<button class="b on" data-id="${esc(r.id)}" data-d="" aria-label="Undo approve for ${esc(r.company)}">Approved ✓ · Undo</button>`
+    : `<button class="b ok" data-id="${esc(r.id)}" data-d="approved" aria-label="Approve ${esc(r.company)}, ${esc(r.title)}">Approve</button>`;
+  return `<div class="prow">${rowHtml(x)}${btn}</div>`;
+}
+function poolHtml() {
+  return poolGroups().map(([h, sub, xs], i) => `<div class="rgrp">${esc(h)} · ${xs.length}</div><p class="lede" style="padding:2px 0 6px">${esc(sub)}</p>`
+    + (xs.length ? `<div class="list dl">${(showAll['pool' + i] ? xs : xs.slice(0, 15)).map(poolRow).join('')}</div>${xs.length > 15 ? `<button class="more" data-all-list="pool${i}">${showAll['pool' + i] ? 'Show less' : `Show all ${xs.length}`}</button>` : ''}`
+      : `<div class="empty">${I('info')}None right now.</div>`)).join('')
+    + `<p class="why" style="margin-top:12px">Tap a job to see everything about it, or Prepare first if you want to see the application before it goes.</p>`;
+}
+
 /* ---------- tile lists ---------- */
 const LIST_TITLE = {found: 'Jobs found, not approved yet', review: 'To review', approved: 'Approved, being submitted', applied: 'Applied', emails: 'Emails: scheduled and sent', replies: 'Replies', interviews: 'Interviews'};
 function listItems(key) {
@@ -1200,7 +1266,7 @@ function listItems(key) {
     const dl = {approved: 'Approved', prepare: 'Will prepare', skipped: 'Skipped'};
     return D.all.filter(r => sts.includes(r.status) && (decisions[r.id] || {}).decision !== 'approved')
       .sort((a, b) => (+b.score || 0) - (+a.score || 0) || String(b.found).localeCompare(String(a.found)))
-      .map(r => ({k: 'row', id: r.id, icon: '', a: r.company, b: [r.title, (ST[r.status] || [r.status])[0], r.source].filter(Boolean).join(' · '), sc: r.score || '–', d: dl[(decisions[r.id] || {}).decision] || fshort(r.found)}));
+      .map(r => ({k: 'row', id: r.id, icon: '', a: r.company, b: r.skip ? `${r.title} · Skipped: ${r.skip}` : [r.title, (ST[r.status] || [r.status])[0], r.source].filter(Boolean).join(' · '), sc: r.score || '–', d: dl[(decisions[r.id] || {}).decision] || fshort(r.found)}));
   }
   if (key === 'approved') return D.all.filter(r => ['approved', 'scheduled'].includes(liveStatus(r))).map(r => { if (liveStatus(r) === 'scheduled') return jobRow(r, 'Email scheduled'); const a = (D.approved || []).find(x => x.id === r.id);
     return jobRow(r, !a ? 'Next run' : a.email ? 'Tonight' : a.auto ? (WEEKEND ? 'Monday' : 'Next morning') : (dow === 6 ? 'Sunday night' : 'Tonight')); });
@@ -1232,6 +1298,7 @@ function refHtml(r) {
   return ctx + refCard(r) + (left.length > 1 && left.some(x => x.id === r.id) ? `<div class="acts"><button class="b" data-all="${esc(r.company)}">Approve all ${left.length} emails at ${esc(r.company)}</button></div>` : '');
 }
 function drawerHtml(k, id) {
+  if (k === 'list' && id === 'pool') return ['Jobs found', poolHtml()];
   if (k === 'list') { const xs = listItems(id); return [LIST_TITLE[id] || '', `<div class="list dl">${xs.map(rowHtml).join('') || `<div class="empty">${I('info')}Nothing here yet.</div>`}</div>`]; }
   if (k === 'ref') { const r = (D.refs || []).find(x => x.id === id); return r && [r.company, refHtml(r)]; }
   if (k === 'job') { const j = formJobs.find(x => x.id === id); return j && [j.company, jobCard(j)]; }
@@ -1283,6 +1350,7 @@ async function decide(id, decision) {
   const note = drafts[id] ?? (decisions[id] || {}).note ?? '';
   const prev = decisions[id], at = new Date().toISOString();
   decisions[id] = decision ? {decision, note, at} : {};
+  if (decision === 'approved') justApproved.add(id);
   render();
   try {
     if (decision) await db.doc('decisions/' + id).set({decision, note, at});
