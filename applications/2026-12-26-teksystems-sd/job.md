@@ -32,3 +32,5 @@
 
 ## Outreach
 - After approval (see docs/runbook/outreach.md).
+- 2026-12-27: email scheduled to esharma@teksystems.com for 2026-12-28 09:44 IST (night run, Gmail Schedule send)
+- Follow-up due: 2027-01-03

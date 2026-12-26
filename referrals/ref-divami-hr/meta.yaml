@@ -6,3 +6,5 @@ channel: email
 to: hr@divami.com
 why: HR inbox (Glassdoor says share your resume) · Lead UI/UX · applied 14 Dec
 label: Recruiter email
+scheduled_for: '2026-12-28 10:19'
+followup_due: 2027-01-03

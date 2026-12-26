@@ -31,3 +31,5 @@
 
 ## Outreach
 - After approval (see docs/runbook/outreach.md).
+- 2026-12-27: email scheduled to hr@liafon.com for 2026-12-28 10:08 IST (night run, Gmail Schedule send)
+- Follow-up due: 2027-01-03
