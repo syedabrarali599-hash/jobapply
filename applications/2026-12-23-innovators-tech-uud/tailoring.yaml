@@ -1,0 +1,40 @@
+headline: UI/UX Designer | Web & Mobile Apps, Websites, Visual Design
+summary: UI/UX Designer with 3 years at Enspirit, a services company, designing web apps, mobile-first flows and websites for clients
+  including Nike. I take client requirements through user flows, mockups and prototypes to responsive, accessible (WCAG) UI in Figma,
+  and I have built a client website myself in Framer and another with Claude.
+experience_bullet_order:
+- 0
+- 3
+- 1
+- 4
+project_order:
+- nike
+- website
+- seeneemaa
+- bookmyca
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  website:
+  - 0
+  - 1
+  seeneemaa:
+  - 0
+  - 2
+  bookmyca:
+  - 0
+  - 1
+skills_order:
+  Design:
+  - UI/UX Design
+  - Visual Design
+  - UI Design
+  - Responsive Design
+  - Mobile-First Design
+  - Wireframing
+  - Prototyping
+  - User Flows
+  - Information Architecture
+  - Usability Testing
+  - Accessibility (WCAG)
