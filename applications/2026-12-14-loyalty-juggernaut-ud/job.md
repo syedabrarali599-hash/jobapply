@@ -30,3 +30,4 @@
 
 ## Outreach
 - Aleksandar Pavicevic (Director of Design & UX, LinkedIn): found
+- 2026-12-28: night run searched foundit by company name; no UI/UX posting there any more. Status closed.

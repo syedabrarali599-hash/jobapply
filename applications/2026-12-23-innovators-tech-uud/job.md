@@ -28,3 +28,4 @@
 ## Application log
 - 2026-12-27: prepared at Abrar's request (chat), waiting for Approve.
 - 2026-12-27: Approve collected. Weekend hold: nothing sent. Browser job for the night run.
+- 2026-12-28: night run: Naukri's 'Apply on company site' leads to innovatorstech.com/careers/ui-ux-designer/, whose Apply Now is only a mailto: hr@innovatorstech.com (written on the page). No form. Needs an email.md (platform: email) for Abrar to approve; left approved.

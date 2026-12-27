@@ -1,0 +1,53 @@
+submitted: 2026-12-28 01:27 IST (pressed by Abrar)
+how: night run, Chrome (Keka careers form, linked from LinkedIn "Apply on company website")
+where: https://cognine.keka.com/careers/applyjob/150194
+exact: true
+answers:
+  - q: Upload resume
+    a: Syed_Abrar_Ali_Resume.pdf (attached; the form auto-filled the fields below from it)
+  - q: First Name *
+    a: Syed Abrar
+  - q: Middle Name
+    a: (left empty)
+  - q: Last Name *
+    a: Ali
+  - q: Mobile Phone *
+    a: +91 9121478439 (number prefilled from the resume, code picked)
+  - q: Email *
+    a: syedabrarali599@gmail.com (prefilled)
+  - q: Gender *
+    a: Male
+  - q: Date of Birth
+    a: (left empty, optional)
+  - q: Experience
+    a: 3 Years 2 Months (prefilled from the resume)
+  - q: Current Salary
+    a: INR 4,20,000
+  - q: Expected Salary
+    a: INR 8,00,000
+  - q: Available To Join (in days)
+    a: "20"
+  - q: Preferred Location
+    a: Hyderabad
+  - q: Current Location
+    a: Hyderabad (prefilled)
+  - q: Experience Details
+    a: Enspirit formerly Enterpi, UI UX Designer, Currently working here (ticked), joined November 2023, Hyderabad (prefilled; tick added)
+  - q: Education Details
+    a: B.Tech, Mechanical Engineering; Mechanical Engineering; January 2020 - December 2023; MLR Institute of Technology and Management; Hyderabad (prefilled)
+  - q: Skills
+    a: (prefilled from the resume) Collaboration, Cross-Functional Collaboration, Stakeholder Communication, Information Architecture, Requirements Gathering, Mobile-First Design, Interaction Design, Responsive Design, Usability Testing, Dashboard Design, Customer-Facing, Design Language, Managing Events, Design Systems, Product Design, Documentation, User Research, Visual Design, UI/UX Design, Client Work, Prototyping, Analytics, Photoshop, UI Design, Codebase, Figma, AI
+  - q: Referred By / Referred On
+    a: (left empty)
+  - q: Attending In-Person Interview *
+    a: "Yes"
+  - q: Year of Pass out *
+    a: "2023"
+  - q: Branch *
+    a: Mechanical Engineering
+  - q: By applying, you hereby accept the data processing terms under the Privacy Policy...
+    a: ticked
+  - q: Captcha
+    a: (left for Abrar)
+note: The posting says "Role Type: Consultant / Contract", 5+ yrs, banking domain (you approved it from Skipped). A few parsed skills look odd (Managing Events, Codebase); remove them before Submit if you like.
+confirmation: Keka page "Application Submitted!"

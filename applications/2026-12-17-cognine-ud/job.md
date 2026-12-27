@@ -30,3 +30,5 @@
 - 2026-12-17: prepared (expected CTC 8 LPA: mid-size services company)
 - 2026-12-17 (later): skipped. The real LinkedIn description says "Role Type: Consultant / Contract", 5+ yrs, banking domain; not full-time.
 - 2026-12-27: Approve collected (contract role, approved from the Skipped list). Weekend hold: nothing sent. Browser job for the night run.
+- 2026-12-28: filled in Chrome, waiting for Abrar's Submit (tab: Cognine Keka apply form; captcha left for you)
+- 2026-12-28: applied (Abrar pressed Submit). Proof: Keka page "Application Submitted!"
