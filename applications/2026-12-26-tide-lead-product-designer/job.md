@@ -37,3 +37,4 @@
 - 2026-12-27: Approve collected. Weekend hold: nothing sent. Browser job for the night run.
 - searched 2026-12-27, no one found by name
 - 2026-12-28: filled in Chrome, waiting for Abrar's Submit (tab: Job Application for Lead Product Designer at Careers at Tide); the 'well designed product' question is left for you
+- 2026-12-28: applied (Abrar pressed Submit). Proof: Greenhouse confirmation page "Thank you for applying" (job-boards.greenhouse.io/tide/jobs/8203048003/confirmation)

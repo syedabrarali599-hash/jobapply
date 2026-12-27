@@ -36,3 +36,4 @@
 - 2026-12-27: Approve collected. Weekend hold: nothing sent. Browser job for the night run.
 - 2026-12-28: night run: Indeed showed a Cloudflare human check; tab left open for Abrar, not filled.
 - 2026-12-28: filled in Chrome, waiting for Abrar's Submit (tab: Review the contents of this job application | Indeed)
+- 2026-12-28: applied (Abrar pressed Submit). Proof: Indeed post-apply page "Your application has been submitted"
