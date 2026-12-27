@@ -34,3 +34,4 @@
 ## Outreach
 - After approval (see docs/runbook/outreach.md).
 - 2026-12-27: Approve collected. Weekend hold: nothing sent. Browser job for the night run.
+- 2026-12-28: night run: Indeed showed a Cloudflare human check; tab left open for Abrar, not filled.

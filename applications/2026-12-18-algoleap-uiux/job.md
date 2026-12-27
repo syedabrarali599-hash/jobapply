@@ -29,3 +29,4 @@
 
 ## Outreach
 - AlgoLeap inbox (email): found
+- 2026-12-28: night run: hydjobs' 'Original posting' now points to myjobb.ai (an AI-apply aggregator), and Hirist's AlgoLeap search shows no UI/UX role. Not filled; left approved.

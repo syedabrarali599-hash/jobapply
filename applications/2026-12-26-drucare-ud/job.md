@@ -33,3 +33,4 @@
 - After approval (see docs/runbook/outreach.md).
 - 2026-12-27: Approve collected. Weekend hold: nothing sent. Browser job for the night run.
 - Dr. Rajendra P. Vennam (founder, LinkedIn): found
+- 2026-12-28: night run: Instahyre card's Apply sends to dru.zohorecruit.com, which says 'This job posting is no longer available'. Status closed.

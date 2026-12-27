@@ -27,3 +27,4 @@
 
 ## Application log
 - 2026-12-27: Abrar tapped Approve in "Jobs found" on the review page (03:3x am IST: prepare and submit, no second review). Prepared by the morning run the same day. Weekend hold: nothing sent. Browser job: the night run confirms the posting is live, then fills it; Abrar presses Submit.
+- 2026-12-28: night run: Shine shows 'You already applied to this job'. Checking Gmail for the confirmation.

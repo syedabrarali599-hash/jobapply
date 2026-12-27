@@ -1,0 +1,33 @@
+filled: 2026-12-28 01:38 IST
+how: night run, Chrome (Greenhouse)
+where: https://job-boards.greenhouse.io/tide/jobs/8203048003
+exact: true
+answers:
+  - q: First Name *
+    a: Syed Abrar
+  - q: Last Name *
+    a: Ali
+  - q: Email *
+    a: syedabrarali599@gmail.com
+  - q: Country *
+    a: India +91
+  - q: Phone *
+    a: 9121478439
+  - q: Resume/CV *
+    a: Syed_Abrar_Ali_Resume.pdf (attached)
+  - q: LinkedIn Profile
+    a: https://linkedin.com/in/syedabrar23
+  - q: Portfolio link *
+    a: https://syedabrar.framer.website
+  - q: Tell us about a product you think is well designed. Why does it work, and what's one thing you'd change? *
+    a: (EMPTY: not in your answers; please write it yourself before Submit)
+  - q: What are your base salary expectations? *
+    a: 7-10 LPA, negotiable based on the role
+  - q: What is your availability to start? (notice period) *
+    a: 15-20 days notice period
+  - q: Do you require visa sponsorship? *
+    a: "No"
+  - q: Have you previously been employed by, or have engaged with Tide in any capacity? (Full time, part time, contractor) *
+    a: "No"
+  - q: reCAPTCHA
+    a: (Greenhouse's robot check, runs on Submit)
