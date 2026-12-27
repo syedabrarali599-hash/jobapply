@@ -123,7 +123,8 @@ def matches(c):
 def known():
     rows = list(csv.DictReader(open(JOBS)))
     key = lambda co, t: re.sub(r"\W+", "", (re.sub(r"\(.*?\)", "", co) + t).lower())  # "AbhiBus (ixigo group)" = "AbhiBus"
-    return rows, {r["url"] for r in rows}, {key(r["company"], r["title"]) for r in rows}, key
+    urls = {r["url"] for r in rows} | {u.rstrip(".,;)") for r in rows for u in re.findall(r"https?://\S+", r["notes"] or "")}  # a job applied to via another site: its own-site url sits in notes
+    return rows, urls, {key(r["company"], r["title"]) for r in rows}, key
 
 
 def slug(s, n=4):

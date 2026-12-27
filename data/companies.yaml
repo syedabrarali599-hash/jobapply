@@ -44,9 +44,27 @@ companies:
   - {name: Zeta, board: lever, slug: zeta}
   - {name: Hevo Data, board: lever, slug: hevodata}
   - {name: Synchrony, board: workday, slug: synchronyfinancial/wd5/careers}
-  - {name: Experian, board: workday, slug: experian/wd5/Experian_Careers, pause: true}  # Workday site name wrong (422); find the real one from its careers link
+  - {name: Experian, board: smartrecruiters, slug: Experian}  # was a wrong Workday name; SmartRecruiters works (2026-12-27)
   - {name: Invesco, board: workday, slug: invesco/wd1/IVZ}
+  # --- added 2026-12-27 (strategy: reach Hyderabad companies on their own sites); each board listed Hyderabad jobs that day ---
+  - {name: Zscaler, board: greenhouse, slug: zscaler}
+  - {name: MongoDB, board: greenhouse, slug: mongodb}
+  - {name: New Relic, board: greenhouse, slug: newrelic}
+  - {name: Meesho, board: lever, slug: meesho}
+  - {name: CRED, board: lever, slug: cred}
+  - {name: Model N, board: lever, slug: modeln}
+  - {name: Gainsight, board: ashby, slug: gainsight}
+  - {name: Swiggy, board: smartrecruiters, slug: swiggy}
+  - {name: Wise, board: smartrecruiters, slug: Wise}
+  - {name: Nagarro, board: smartrecruiters, slug: Nagarro1}
+  - {name: Sutherland, board: smartrecruiters, slug: Sutherland}
+  - {name: AbbVie, board: smartrecruiters, slug: AbbVie}
+  - {name: Entain, board: smartrecruiters, slug: Entain}
+  - {name: Eurofins, board: smartrecruiters, slug: Eurofins}
+  - {name: Amgen, board: workday, slug: amgen/wd1/Careers}
+  - {name: Micron, board: workday, slug: micron/wd1/External}
   # --- careers pages without a JSON board ---
+  - {name: Charles Schwab, board: page, url: "https://www.schwabjobs.com/search-jobs/Hyderabad", location: Hyderabad}  # new Hyderabad office (Aug 2026); 15 jobs, none design, 2026-12-27
   - {name: Keka HR, board: page, url: "https://hr.keka.com/careers/", location: Hyderabad}
   - {name: Lemon Yellow, board: page, url: "https://lydesign.keka.com/careers/", location: Hyderabad}
   - {name: Divami Design Labs, board: page, url: "https://divami.zohorecruit.in/jobs/Careers", location: Hyderabad}
