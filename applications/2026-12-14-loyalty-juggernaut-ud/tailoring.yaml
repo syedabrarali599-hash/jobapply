@@ -1,0 +1,45 @@
+headline: UX Designer | B2B SaaS, Design Systems, Complex Workflows
+summary: UI/UX Designer with 3 years of experience taking web products from ideation, flows and wireframes to visual design, prototypes
+  and developer handoff. Turns complex workflows into simple, accessible (WCAG) interfaces, maintains design systems and component libraries
+  in Figma, and reviews builds so the product matches the design.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+- 4
+project_order:
+- bmi
+- nike
+- encore
+- website
+project_bullet_order:
+  bmi:
+  - 0
+  - 1
+  - 2
+  nike:
+  - 0
+  - 1
+  encore:
+  - 0
+  - 1
+  website:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Information Architecture
+  - UX Research
+  - Usability Testing
+  - Accessibility (WCAG)
+  - Visual Design
+  - UI Design
+  - Interaction Design
+  - Responsive Design
+  - Mobile-First Design
+  - Dashboard Design

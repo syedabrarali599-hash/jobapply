@@ -1,0 +1,45 @@
+headline: UI/UX Designer | Interface Design, Wireframing, Websites
+summary: UI/UX Designer with 3 years of experience in interface design, wireframing and prototyping in Figma across websites, web apps
+  and mobile-first flows. Has designed and built full websites with their branding, and keeps layouts clear, responsive and accessible
+  (WCAG).
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+- 4
+project_order:
+- website
+- bookmyca
+- nike
+- seeneemaa
+project_bullet_order:
+  website:
+  - 0
+  - 1
+  bookmyca:
+  - 0
+  - 1
+  nike:
+  - 1
+  - 0
+  seeneemaa:
+  - 0
+  - 1
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Information Architecture
+  - UX Research
+  - Usability Testing
+  - Accessibility (WCAG)
+  - Visual Design
+  - UI Design
+  - Interaction Design
+  - Responsive Design
+  - Mobile-First Design
+  - Dashboard Design

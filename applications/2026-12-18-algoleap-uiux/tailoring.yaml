@@ -1,0 +1,45 @@
+headline: UI/UX Designer | User-Centered Design, Enterprise Web Apps
+summary: UI/UX Designer with 3 years of experience in user-centered design for enterprise web apps, dashboards and mobile-first flows,
+  with clients including Nike and BMI. Works from requirements and user flows to prototypes, usability testing and developer handoff,
+  and builds the design systems behind them.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+- 4
+project_order:
+- nike
+- bmi
+- encore
+- website
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 0
+  - 1
+  - 2
+  encore:
+  - 0
+  - 1
+  website:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Information Architecture
+  - UX Research
+  - Usability Testing
+  - Accessibility (WCAG)
+  - Visual Design
+  - UI Design
+  - Interaction Design
+  - Responsive Design
+  - Mobile-First Design
+  - Dashboard Design

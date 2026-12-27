@@ -27,3 +27,4 @@
 
 ## Application log
 - 2026-12-27: prepared at Abrar's request (chat), waiting for Approve.
+- 2026-12-27: Approve collected. Weekend hold: nothing sent. Browser job for the night run.

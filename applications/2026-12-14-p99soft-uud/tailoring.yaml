@@ -1,0 +1,45 @@
+headline: UI/UX Designer | SaaS & AI Products, Web and Mobile
+summary: UI/UX Designer with 3 years at Enspirit designing web apps, mobile-first flows and dashboards for clients including Nike and
+  BMI. Works from user flows and wireframes to clean, accessible (WCAG) UI and prototypes in Figma, and builds the design systems that
+  keep products consistent, including one made for AI agents.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+- 4
+project_order:
+- nike
+- bmi
+- baseline
+- encore
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 0
+  - 2
+  baseline:
+  - 0
+  - 1
+  encore:
+  - 0
+  - 2
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Information Architecture
+  - UX Research
+  - Usability Testing
+  - Accessibility (WCAG)
+  - Visual Design
+  - UI Design
+  - Interaction Design
+  - Responsive Design
+  - Mobile-First Design
+  - Dashboard Design

@@ -33,3 +33,4 @@
 - 2026-12-23: found on Weekday and prepared by the morning run.
 
 - 2026-12-23 18:19 IST: applied. Submitted the reelOn contact form (topic Careers) with resume + cover letter; page confirmed: "We have received your message and our team will get back to you soon." (submit_result.txt)
+- searched 2026-12-27, only support@reelon.com (support inbox, not used)

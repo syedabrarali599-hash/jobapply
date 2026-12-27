@@ -1,0 +1,46 @@
+headline: Product Designer (UI/UX) | User Journeys, Wireframes, Usability Testing
+summary: Product Designer with 3 years of experience taking products from user journeys and wireframes to tested, developer-ready UI.
+  Has designed mobile-first consumer flows, two-sided platforms and enterprise dashboards for clients including Nike and BMI, with accessible
+  (WCAG) design and reusable design systems.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+- 4
+project_order:
+- nike
+- encore
+- seeneemaa
+- bmi
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  - 2
+  encore:
+  - 0
+  - 1
+  - 2
+  seeneemaa:
+  - 0
+  - 1
+  bmi:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Information Architecture
+  - UX Research
+  - Usability Testing
+  - Accessibility (WCAG)
+  - Visual Design
+  - UI Design
+  - Interaction Design
+  - Responsive Design
+  - Mobile-First Design
+  - Dashboard Design

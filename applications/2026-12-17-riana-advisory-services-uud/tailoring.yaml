@@ -1,0 +1,45 @@
+headline: UX/UI Designer | Web Apps, Mobile-First Flows, Design Systems
+summary: UX/UI Designer with 3 years of experience designing web apps, mobile-first flows and enterprise dashboards for clients including
+  Nike and BMI. Covers user flows, wireframes, visual design and prototypes through to developer handoff, with accessible (WCAG) UI
+  and reusable design systems.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+- 4
+project_order:
+- nike
+- bmi
+- encore
+- website
+project_bullet_order:
+  nike:
+  - 0
+  - 1
+  - 2
+  bmi:
+  - 0
+  - 2
+  encore:
+  - 0
+  - 1
+  website:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Information Architecture
+  - UX Research
+  - Usability Testing
+  - Accessibility (WCAG)
+  - Visual Design
+  - UI Design
+  - Interaction Design
+  - Responsive Design
+  - Mobile-First Design
+  - Dashboard Design

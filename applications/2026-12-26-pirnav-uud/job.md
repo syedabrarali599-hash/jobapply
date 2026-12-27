@@ -33,3 +33,4 @@
 
 ## Outreach
 - After approval (see docs/runbook/outreach.md).
+- 2026-12-27: Approve collected. Weekend hold: nothing sent. Browser job for the night run.
