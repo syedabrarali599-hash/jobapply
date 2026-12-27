@@ -20,7 +20,10 @@ answers:
   - q: Portfolio link *
     a: https://syedabrar.framer.website
   - q: Tell us about a product you think is well designed. Why does it work, and what's one thing you'd change? *
-    a: (EMPTY: not in your answers; please write it yourself before Submit)
+    a: |
+      Figma. I use it every day, and the thing that works best for me is how it keeps everyone in one file. Developers, PMs and other designers can open the same link, leave comments right on the screen and inspect spacing or colors without me exporting anything. Components and variants also make it easy to build a design system once and reuse it, which is how I worked on a hybrid design system for a client project at Enspirit.
+
+      One thing I'd change: managing variables and modes in a big file gets messy. When a system has many tokens and themes, it's hard to see where a variable is used or what breaks if you change it. A clearer usage view (like 'find all layers using this token') would save a lot of time.
   - q: What are your base salary expectations? *
     a: 7-10 LPA, negotiable based on the role
   - q: What is your availability to start? (notice period) *

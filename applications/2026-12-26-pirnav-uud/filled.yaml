@@ -1,0 +1,17 @@
+filled: 2026-12-28 01:48 IST
+how: night run, Chrome (Apply with Indeed)
+where: https://smartapply.indeed.com/beta/indeedapply/form/review-module
+exact: true
+answers:
+  - q: Full name
+    a: Syed Abrar Ali (prefilled)
+  - q: Email
+    a: syedabrarali599@gmail.com (prefilled)
+  - q: Phone number
+    a: +91 91214 78439 (prefilled)
+  - q: City, state/territory
+    a: Hyderabad, Telangana (prefilled)
+  - q: Resume
+    a: Syed_Abrar_Ali_Resume.pdf (your saved Indeed resume, the general one; prefilled. Use Edit on the page to swap in the tailored copy if you want)
+  - q: Employer questions
+    a: none asked; Indeed went straight to "Review your application"
