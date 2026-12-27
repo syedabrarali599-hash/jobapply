@@ -1,5 +1,41 @@
 [
  {
+  "h": "85a820b",
+  "t": "2026-12-27 07:56",
+  "kind": "morning",
+  "run": "2026-12-27",
+  "part": "",
+  "text": "1 found, 1 to approve, 11 approved held for the weekend",
+  "body": "New to approve\n- Cornerstone OnDemand - Product (UX) Designer (88): design systems + AI UX, 2-6 yrs. The Shine page would not open from the cloud, so requirements come from an August copy of the posting.\n\nApprovals collected (11, all need a browser login; nothing sent, weekend hold)\n- Already prepared: Tide, Pirnav, Drucare, Innovators Tech, Cognine (contract role, approved from Skipped)\n- Prepared today because you approved them from Jobs found: Loyalty Juggernaut, P99Soft, Quantum Cyber & Ai Institute, Riana Advisory, AlgoLeap, HireDesigners\n- Check before submitting: Loyalty Juggernaut, P99Soft and HireDesigners may be closed; AlgoLeap's years are unclear (3-6 or 8-10); Riana's text asks 6-11 yrs\n- Email approved: Tetrahed. LinkedIn connect sent: Sundeep Reddy (AbhiBus)\n\nSkipped\n- Matrix Missions UI/UX Designer Internship: not full-time\n- Kitab Product Design Consultant (reposted): contract, 3-6 months\n- Everything else from LinkedIn, Shine, Weekday, Peerlist, Cutshort and the big-company sites was already in the list or not in Hyderabad\n\nOutreach\n- New contacts saved: LJI's Director of Design, Drucare's founder, ParamInfo and AlgoLeap inboxes\n- Searched, nobody found: Swayam Group, JPMorgan, reelOn, Tide\n- No new referral, agency or studio emails drafted: 10 emails are already scheduled or approved (the queue limit)\n- Studios: one search, no new studio added (Clutch lists only, not checked one by one)\n\nCould not be checked from the cloud\n- Careers boards that failed: Novartis, Wells Fargo, Thomson Reuters, Warner Bros. Discovery, Invesco\n- Blocked or empty: Infosys, TCS, Oracle, Accenture, Salesforce, LTIMindtree, MSD, TimesJobs, two Weekday pages, foundit, Naukri\n\nReview page\n- The live page has a newer Approve flow published from the Mac that was never pushed. It was kept; scripts/build_review.py here is still the older one. Push the Mac's copy."
+ },
+ {
+  "h": "516ef86",
+  "t": "2026-12-27 02:58",
+  "kind": "night",
+  "run": "2026-12-27",
+  "part": "",
+  "text": "filled 0 for your Submit, applied 0 (confirmed), emails scheduled 5, found 1 new (shine; naukri, indeed, instahyre, foundit, wellfound all dupes), 0 hiring posts, 0 referral people",
+  "body": ""
+ },
+ {
+  "h": "dc3c771",
+  "t": "2026-12-27 02:34",
+  "kind": "night",
+  "run": "2026-12-27",
+  "part": "Part B",
+  "text": "1 new job (shine), naukri/instahyre/foundit/wellfound/indeed all dupes; 2 naukri NVites logged",
+  "body": ""
+ },
+ {
+  "h": "e44736d",
+  "t": "2026-12-27 01:40",
+  "kind": "night",
+  "run": "2026-12-27",
+  "part": "Part A",
+  "text": "emails scheduled 5 (TEKsystems, Liafon, Trinance, Divami HR, Tanla) for Mon 28 Dec",
+  "body": ""
+ },
+ {
   "h": "f9629cd",
   "t": "2026-12-26 07:56",
   "kind": "morning",
