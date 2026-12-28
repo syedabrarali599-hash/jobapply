@@ -32,3 +32,4 @@
 - 2026-12-29: filled in Chrome, waiting for Abrar's Submit (tab: Review the contents of this job application | Indeed)
 - 2026-12-29: applied (Abrar pressed Submit). Proof: Indeed 'Your application has been submitted!' page in the night run's tab, ~00:05 IST.
 - 2026-12-29: applied (Abrar pressed Submit). Proof: Indeed 'Your application has been submitted!' page in the night run's tab, ~00:05 IST.
+- 2026-12-29: Indeed confirmation email 'Indeed Application: Senior Visual Designer / Design Engineer' received 28 Dec 23:33 IST (second proof).

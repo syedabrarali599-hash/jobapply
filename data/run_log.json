@@ -1,5 +1,23 @@
 [
  {
+  "h": "40826cd",
+  "t": "2026-12-29 00:15",
+  "kind": "night",
+  "run": "2026-12-29",
+  "part": "Part B",
+  "text": "7 found (indeed 3, shine 2, instahyre 1, wellfound 1; foundit 0); Naukri safety stop (error page)",
+  "body": ""
+ },
+ {
+  "h": "b96d587",
+  "t": "2026-12-28 23:46",
+  "kind": "night",
+  "run": "2026-12-29",
+  "part": "Part A",
+  "text": "UiSER applied (Abrar pressed Submit), Cornerstone waiting for Submit, 15 emails confirmed in Sent, STIC Soft closed",
+  "body": ""
+ },
+ {
   "h": "13625e6",
   "t": "2026-12-28 08:00",
   "kind": "morning",
