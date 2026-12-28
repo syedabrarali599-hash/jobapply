@@ -1,0 +1,29 @@
+# iPrism Technologies: UI Designer
+
+- **Status:** approved (from Jobs found)
+- **Score:** 58/100 (scored from limited details)
+- **Location:** Hyderabad · Not stated
+- **Posted:** Not dated (Indeed; may be 30+ days old) · **Experience asked:** Not shown · **Salary:** Not disclosed
+- **Posting:** https://in.indeed.com/viewjob?jk=b1247707c3e3feac
+- **Apply:** Indeed (browser job, needs your login): https://in.indeed.com/viewjob?jk=b1247707c3e3feac
+
+## Key requirements
+- UI Designer, Hyderabad, full-time (Indeed card only; the full posting could not be read from the cloud).
+
+## Why you fit
+- UI for mobile and web -> Nike mobile-first flow, Encore iOS app and desktop dashboard.
+- Visual design and websites -> Enspirit website, BookMyCA site and brand.
+- Developer-ready handoff -> specs and build reviews at Enspirit.
+
+## Gaps / things to know
+- JD, years and pay not read; the listing may be old: check it is live and pays 6 LPA or more before filling.
+
+## Files
+- `resume.pdf`, `cover_letter.pdf`, `answers.yaml` (attach the `Syed_Abrar_Ali_*.pdf` copies)
+
+## Application log
+- 2026-12-28: Abrar approved it in "Jobs found" on the review page (tapped 2026-12-27: prepare and submit, no second review). Prepared by the morning run.
+- 2026-12-28: browser job: the night run reads the posting first (live, under 8 yrs, pay 6 LPA or more), then fills it; Abrar presses Submit.
+
+## Outreach
+- searched 2026-12-28: careers page blocks the cloud (403), no public email found; nobody added

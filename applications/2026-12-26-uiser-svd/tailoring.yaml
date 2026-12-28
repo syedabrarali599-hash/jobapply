@@ -1,0 +1,38 @@
+headline: Visual Designer | Websites, Brand, Design Systems, Framer
+summary: 'Visual and UI/UX Designer with 3 years of experience designing websites, brand identities and product interfaces for clients
+  including Nike and BMI. Takes work past the mockup: redesigned and built a full website in Framer, designed another and built it with
+  Claude, and builds design systems with matching coded components.'
+experience_bullet_order:
+- 0
+- 2
+- 3
+- 4
+project_order:
+- website
+- bookmyca
+- baseline
+- nike
+project_bullet_order:
+  website:
+  - 0
+  - 1
+  bookmyca:
+  - 0
+  - 1
+  baseline:
+  - 0
+  - 1
+  nike:
+  - 1
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Visual Design
+  - UI Design
+  - Product Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Interaction Design
+  - Responsive Design

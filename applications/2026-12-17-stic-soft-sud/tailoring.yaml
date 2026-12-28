@@ -1,0 +1,38 @@
+headline: UX Designer | Enterprise Web Apps, User Flows, Design Systems
+summary: UX Designer with 3 years of experience designing enterprise web apps, admin platforms and dashboards for clients including
+  Nike and BMI. Turns complex, multi-role workflows into clear user flows, prototypes and accessible (WCAG), developer-ready UI, and
+  builds the design systems behind them.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+- 4
+project_order:
+- bmi
+- encore
+- nike
+- website
+project_bullet_order:
+  bmi:
+  - 2
+  - 0
+  encore:
+  - 0
+  - 3
+  nike:
+  - 0
+  - 1
+  website:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Visual Design
+  - UI Design
+  - Product Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Interaction Design
+  - Responsive Design

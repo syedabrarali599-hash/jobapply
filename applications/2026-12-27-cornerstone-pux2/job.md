@@ -1,6 +1,6 @@
 # Cornerstone OnDemand: Product (UX) Designer
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 88/100 (role_fit 27, skills_and_domain 21, seniority_fit 15, location_fit 10, pay_fit 7, company_and_freshness 8)
 - **Location:** Hyderabad · Hybrid (per the older copy of this posting)
 - **Posted:** ~2026-12-26 (Shine card) · **Experience asked:** 2-5+ yrs (Shine card: 2-6) · **Salary:** Not disclosed
@@ -8,7 +8,7 @@
 - **Apply:** Shine listing (browser job, needs your login); prefer the same role on Cornerstone's own careers site if it is listed there
 
 ## Key requirements
-- (From an older copy of the same posting, Aug 2026; the Shine page would not open from the cloud.)
+- (Checked against the live Shine posting 2026-12-28.)
 - End-to-end UX with Lovable: wireframes, flows, high-fidelity prototypes.
 - Standardize templates and components; contribute to a centralized design system.
 - Design AI-powered experiences (conversational interfaces, recommendations, automation).
@@ -21,11 +21,14 @@
 
 ## Gaps / things to know
 - Lovable is the preferred tool: not on your resume, not claimed.
-- Shine page would not load from the cloud: key requirements come from an August copy. Read the live posting before applying.
-- That older copy mentions Pune as well: confirm the seat is Hyderabad.
+- An older copy mentioned Pune as well; the live Shine posting says Hyderabad.
 
 ## Files
 - `resume.pdf`, `cover_letter.pdf`, `answers.yaml` (attach the `Syed_Abrar_Ali_*.pdf` copies)
 
 ## Application log
 - 2026-12-27: prepared by the morning run, waiting for Approve.
+- 2026-12-28: Approve collected (tapped 2026-12-27). Shine posting is live. Browser job for the night run.
+
+## Outreach
+- Cornerstone careers inbox (careers@csod.com, their careers page), email, found; prepare once applied and the Gmail queue is below 10

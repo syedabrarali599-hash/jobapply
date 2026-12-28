@@ -1,0 +1,14 @@
+{
+ "url": "https://reinvision.com/careers",
+ "open": [],
+ "fields": [
+  {"sel": "[href='#collapse4'], [data-bs-target='#collapse4']", "click": true},
+  {"sel": "#collapse4 :text-is('Apply Now')", "click": true},
+  {"sel": "#exampleModal4 input[name=name]", "fill": "Syed Abrar Ali"},
+  {"sel": "#exampleModal4 input[name=phone_number]", "fill": "9121478439"},
+  {"sel": "#exampleModal4 input[name=email]", "fill": "syedabrarali599@gmail.com"},
+  {"sel": "#exampleModal4 input[name=resume]", "file": "resume.pdf"}
+ ],
+ "submit": "#exampleModal4 button[type=submit]",
+ "success": "thank you|success|application (has been )?(received|submitted)"
+}

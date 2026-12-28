@@ -1,0 +1,38 @@
+headline: UI/UX Designer | Interactive Product UI, Prototyping, Usability Testing
+summary: UI/UX Designer with 3 years of experience designing web apps, mobile-first flows and visual, interactive product experiences
+  for clients including Nike. Takes ideas from user flows and wireframes to prototypes, usability testing and developer-ready, accessible
+  (WCAG) UI, and works closely with developers until the build matches the design.
+experience_bullet_order:
+- 0
+- 4
+- 3
+- 2
+project_order:
+- nike
+- seeneemaa
+- encore
+- bmi
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  - 2
+  seeneemaa:
+  - 2
+  - 1
+  encore:
+  - 0
+  - 2
+  bmi:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Visual Design
+  - UI Design
+  - Product Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Interaction Design
+  - Responsive Design

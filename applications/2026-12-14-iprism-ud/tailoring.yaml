@@ -1,0 +1,36 @@
+headline: UI Designer | Mobile Apps, Web Apps, Websites
+summary: UI/UX Designer with 3 years of experience designing mobile apps, web apps and websites for clients including Nike. Creates
+  clean, responsive and accessible (WCAG) UI in Figma, with reusable components and clear specs so developers can build it as designed.
+experience_bullet_order:
+- 0
+- 3
+- 4
+- 2
+project_order:
+- nike
+- encore
+- website
+- bookmyca
+project_bullet_order:
+  nike:
+  - 1
+  - 2
+  encore:
+  - 2
+  - 1
+  website:
+  - 0
+  bookmyca:
+  - 0
+  - 1
+skills_order:
+  Design:
+  - UI/UX Design
+  - Visual Design
+  - UI Design
+  - Product Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Interaction Design
+  - Responsive Design

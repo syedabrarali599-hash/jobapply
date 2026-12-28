@@ -34,3 +34,4 @@
 - No one found yet (2026-12-24 web search). growbit.in is a field-operations firm, not confirmed as this company. Left for the night run (Part E).
 - 2026-12-25: posting live on Naukri; filled in Chrome, waiting for Abrar's Submit (tab: UI / UX Designer - Hyderabad - Growbit). Naukri Apply is one click, so nothing was typed; press Apply.
 - 2026-12-26: applied (Abrar pressed Naukri Apply). Proof: Abrar confirmed in chat 2026-12-26 that he pressed Submit.
+- Growbit inbox (hello@growbit.in, their contact page), email, found; prepare once the Gmail queue is below 10

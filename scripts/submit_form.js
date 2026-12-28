@@ -95,7 +95,10 @@ const { chromium } = require('playwright');
     await page.waitForTimeout(f.file ? 2500 : f.click ? 700 : 150);
   }
   await page.screenshot({ path: path.join(dir, 'form_filled.png'), fullPage: true });
-  const invalid = await page.evaluate(() => [...document.querySelectorAll('input,textarea,select')]
+  // Only the form being submitted: other forms on the page (newsletter, other jobs' modals) stay empty.
+  const btn = page.locator(plan.submit).first();
+  const formEl = (await btn.count()) ? await btn.evaluateHandle(e => e.form || e.closest('form') || document) : await page.evaluateHandle(() => document);
+  const invalid = await formEl.evaluate(root => [...root.querySelectorAll('input,textarea,select')]
     .filter(e => e.type !== 'hidden' && e.willValidate && !e.checkValidity()).map(e => e.name || e.id));
   console.log(JSON.stringify({ filled: plan.fields.length, invalid }, null, 1));
   if (!doSubmit) { console.log('Dry run: filled and screenshotted, not submitted.'); await browser.close(); return; }
