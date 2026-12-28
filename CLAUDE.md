@@ -95,6 +95,8 @@ never the same address twice, pause 3 days on any bounce (details: outreach.md "
   websites (Enspirit, built in Framer), a corporate travel platform (Encore) and enterprise dashboards (BMI).
   Lead the headline and summary with what the posting is about; mention dashboards first only when the
   role is dashboard- or data-heavy.
+- Use the UX terms recruiters search for wherever they are true for the work (information architecture, progressive disclosure, visual hierarchy,
+  cognitive load, usability testing, time on task, semantic tokens, design QA), first the ones the posting uses. Abrar asked 2026-12-28. Never user interviews.
 - Keep to one page. Check the rendered PDF.
 - Attach the copy named after Abrar, never `resume.pdf`: `render.js` writes `Syed_Abrar_Ali_Resume.pdf` /
   `Syed_Abrar_Ali_Cover_Letter.pdf` next to `resume.pdf` / `cover_letter.pdf` (recruiters see the file name; Abrar 2026-12-17).
