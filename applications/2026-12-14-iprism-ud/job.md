@@ -27,3 +27,4 @@
 
 ## Outreach
 - searched 2026-12-28: careers page blocks the cloud (403), no public email found; nobody added
+- 2026-12-29: night run: Indeed posting live (0-5 yrs, pay not shown, Adobe XD/Photoshop/Illustrator). 'Apply on company site' goes to iprismtech.com/careers, which has no form: it says send your CV to careers@iprismtech.com (written on the page). Needs an email draft for Abrar's approval; stays approved.

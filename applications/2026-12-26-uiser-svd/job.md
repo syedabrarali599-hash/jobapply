@@ -28,3 +28,7 @@
 
 ## Outreach
 - UiSER inbox (info@uiser.com, their contact page), email, found; prepare once applied and the Gmail queue is below 10
+- 2026-12-29: posting read: 5+ yrs, ₹80,000-1,00,000 a month, hybrid Hyderabad, Figma/Illustrator/Photoshop/After Effects/Webflow. Indeed Apply asked no employer questions (no salary field).
+- 2026-12-29: filled in Chrome, waiting for Abrar's Submit (tab: Review the contents of this job application | Indeed)
+- 2026-12-29: applied (Abrar pressed Submit). Proof: Indeed 'Your application has been submitted!' page in the night run's tab, ~00:05 IST.
+- 2026-12-29: applied (Abrar pressed Submit). Proof: Indeed 'Your application has been submitted!' page in the night run's tab, ~00:05 IST.

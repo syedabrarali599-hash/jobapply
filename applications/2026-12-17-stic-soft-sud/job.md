@@ -29,3 +29,5 @@
 
 ## Outreach
 - searched 2026-12-28: no clean public address (their site shows a garbled one, careers page is down); nobody added
+- 2026-12-29: night run: no Senior UX Designer posting from STIC Soft on Naukri (searched the role + company; company page shows 4 jobs, none design). Closed: posting gone.
+- 2026-12-29: night run: no Senior UX Designer posting from STIC Soft on Naukri (searched the role + company; company page shows 4 jobs, none design). Closed: posting gone.

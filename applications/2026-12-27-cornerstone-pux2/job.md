@@ -32,3 +32,4 @@
 
 ## Outreach
 - Cornerstone careers inbox (careers@csod.com, their careers page), email, found; prepare once applied and the Gmail queue is below 10
+- 2026-12-29: posting live on Shine (2 to 6 yrs, Hyderabad, 'Be an early applicant'). Shine Apply Now is one click (it sends your Shine profile resume); filled in Chrome, waiting for Abrar's Submit (tab: Product (UX) Designer Job in Cornerstone at Hyderabad - Shine.com)

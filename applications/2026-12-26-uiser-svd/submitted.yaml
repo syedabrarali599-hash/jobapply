@@ -1,0 +1,25 @@
+submitted: 2026-12-29 00:05 IST (pressed by Abrar)
+filled: 2026-12-28 23:55 IST
+how: night run, Chrome (Indeed Apply)
+where: https://smartapply.indeed.com/beta/indeedapply/form/review-module (from https://in.indeed.com/viewjob?jk=5f83084e63f43eb5)
+exact: true
+answers:
+  - q: Full name
+    a: Syed Abrar Ali (prefilled)
+  - q: Email
+    a: syedabrarali599@gmail.com (prefilled)
+  - q: Phone number
+    a: +91 91214 78439 (prefilled)
+  - q: City, state/territory
+    a: Hyderabad, Telangana (prefilled)
+  - q: Add a resume
+    a: Syed_Abrar_Ali_Resume.pdf (attached; the tailored Visual Designer copy, replacing the older Indeed upload from 10 Dec)
+  - q: Cover letter
+    a: Apply without a cover letter (picked, because the cover letter PDF is attached below)
+  - q: Additional documents
+    a: Syed_Abrar_Ali_Cover_Letter.pdf (attached)
+  - q: Get email updates for the latest senior visual designer jobs in Hyderabad, Telangana
+    a: off (left as it was)
+  - q: Employer questions
+    a: none asked
+confirmation: Indeed page 'Your application has been submitted! You will get an email confirmation' seen 2026-12-29 ~00:05 IST in the night run's tab
