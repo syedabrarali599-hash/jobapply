@@ -1,5 +1,14 @@
 [
  {
+  "h": "13625e6",
+  "t": "2026-12-28 08:00",
+  "kind": "morning",
+  "run": "2026-12-28",
+  "part": "",
+  "text": "7 found, 0 new to approve, 1 submitted",
+  "body": "Submitted for you\n- Reinvision - UI/UX Designer (74): sent on their own careers form, 07:57 am IST. Their page confirmed \"Your submission is received\".\n\nApprovals collected (5)\n- Reinvision: submitted (above)\n- Cornerstone OnDemand (88): needs your Shine login, the night run fills it. The posting is live, 2-5+ yrs, Hyderabad.\n- STIC Soft, UiSER Innovations, iPrism Technologies: prepared today because you approved them from Jobs found. All need a login. Their full postings could not be read from here, so the night run must check years and pay first.\n\nNot sent although you approved it\n- Innovators Tech Solutions: their own page shows 15,000-30,000 INR for this role, about 1.8-3.6 LPA. That is far below your 6 LPA floor, so it is marked skipped.\n\nStill approved\n- HireDesigners: Shine says you already applied, but there is no proof. Tap Submitted if you did it yourself.\n\nFound\n- AlgoUniversity Ux And Ui Designer (66): 4.8-10 LPA, but not on their own careers page, so it may be filled. Left in Jobs found.\n\nSkipped\n- Amgen, 6 roles from their careers board: Senior Associate Designer, Omnichannel Graphic Designer and Artwork Designer are graphic work; Specialist UX asks 8-13 yrs and is from August; Sr Associate UX is over a year old; Manager UI React is engineering.\n- LinkedIn had 3 posts: Micron and Novartis (you already applied to the same roles) and Kitab (contract).\n- Weekday, Peerlist, Cutshort, Built In and the big-company sites had nothing new for Hyderabad.\n\nOutreach\n- 3 new LinkedIn cards: Faizan Hussain Shaik and Raviteja Puppala (Tide), ShweTha G. (Cognine HR)\n- New addresses saved for later: Reinvision, Cornerstone, UiSER, Growbit, Pirnav\n- No new emails drafted (job people, agencies, studios): 10 are already scheduled in Gmail, the queue limit. No new agency or studio targets added: about 25 of each are on the list.\n- No contact found for STIC Soft, iPrism, HJ Software, Frontend Arts. Not searched again: Swayam Group, reelOn and JPMorgan (nobody found yesterday).\n\nCould not be checked from the cloud\n- Careers boards that failed: Novartis, Wells Fargo, Warner Bros. Discovery\n- Blocked or empty: Infosys, TCS, Oracle, Accenture, Salesforce, LTIMindtree, MSD, TimesJobs, two Shine searches, two Weekday pages, Naukri, Indeed\n\nFixes\n- The submit script now checks only the form it is sending, not other forms on the page.\n- A badly quoted line in Cognine's submitted.yaml stopped the review page from building. Fixed."
+ },
+ {
   "h": "9ca922e",
   "t": "2026-12-28 01:39",
   "kind": "night",
