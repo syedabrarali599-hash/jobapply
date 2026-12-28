@@ -37,3 +37,4 @@
 - 2026-12-23: no public recruiter or designer found by web search; night run Part E to look on LinkedIn
 
 - 2026-12-23: applied. Proof in Gmail (checked 23 Dec evening): MSD Workday "Thank You For Applying!" 21 Dec 12:35, requisition R429665. Our application (filled by the night run / submitted by Abrar 21 Dec).
+- 2026-12-29: assessment from MSD (talentcentral SHL, 28 Dec 18:21): online assessment for Specialist, UX/UI Design, must be finished by 31 Dec 2026 11:59 pm IST. Workday also sent 'Thank you for applying!' (28 Dec) saying the next step is an online assessment.
