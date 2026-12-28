@@ -143,7 +143,7 @@ message and in the final reply.
 8. **Final reply = the notification Abrar reads on his phone.** At most 4 short lines:
    "N new applications to approve: https://claude.ai/artifact/W3x3KpgUHqzpJNJ9gNJNZe",
    then the top 1-3 as "Company - Role (score)", then "M approved, waiting to be submitted"
-   if any, "K LinkedIn messages waiting for you" when followups.py has `you` rows older than 2 days, "N recruiter messages on Naukri" when data/inbox.csv got new ones, and "Emails paused until <date>" while
+   if any, "K LinkedIn messages waiting for you" when followups.py has `you` rows older than 2 days, "N recruiter messages (Naukri + Gmail)" when data/inbox.csv got new ones (`site` naukri or gmail; Gmail rows come from the night run's Part G-inbox), and "Emails paused until <date>" while
    data/email_pause.txt is active. If nothing new:
    "No new strong matches today." Nothing else.
 

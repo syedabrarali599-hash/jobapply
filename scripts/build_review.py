@@ -1002,7 +1002,7 @@ function renderTop() {
     + (ln ? `<span data-tip="${hrs > 30 ? 'No night run saved in the last 30 hours. Is the laptop on at night?' : 'Last night run: job sites, emails, browser applications'}" class="tb tr ${hrs > 30 ? 'bad' : ''}">${I(hrs > 30 ? 'alert' : 'moon')}${esc(rel(ln.t))}, ${esc(ftime(ln.t))}</span>` : '');
   const al = [];
   if (D.pause) al.push(`${I('pause')}Emails paused · ${esc(D.pause)}`);
-  if (D.inbox) al.push(`${I('talk')}${D.inbox} new recruiter message${D.inbox > 1 ? 's' : ''} on Naukri`);
+  if (D.inbox) al.push(`${I('talk')}${D.inbox} new recruiter message${D.inbox > 1 ? 's' : ''} (Naukri + Gmail)`);
   if (hrs > 30 && ln) al.push(`${I('alert')}No night run in the last 30 hours. Is the laptop on at night?`);
   $('alerts').innerHTML = al.map(a => `<div class="alert">${a}</div>`).join('');
 }
