@@ -1,0 +1,38 @@
+headline: UI/UX Designer | Visual UI, Design Systems, B2B Web & Mobile
+summary: UI/UX Designer with 3 years of experience designing polished, accessible (WCAG) UI for complex web and mobile products, for
+  clients including Nike and BMI. Builds and maintains design systems in Figma (components, variants, variables, semantic tokens), brings
+  clear visual hierarchy to dense, data-heavy screens, and reviews builds with developers before release.
+experience_bullet_order:
+- 2
+- 0
+- 4
+- 1
+project_order:
+- bmi
+- nike
+- encore
+- baseline
+project_bullet_order:
+  bmi:
+  - 0
+  - 1
+  - 2
+  nike:
+  - 1
+  - 2
+  encore:
+  - 3
+  - 4
+  baseline:
+  - 0
+skills_order:
+  Design:
+  - UI Design
+  - Visual Design
+  - UI/UX Design
+  - Visual Hierarchy
+  - Accessibility (WCAG)
+  - Responsive Design
+  - Interaction Design
+  - Prototyping
+  - Dashboard Design

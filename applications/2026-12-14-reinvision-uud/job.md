@@ -32,3 +32,4 @@
 
 ## Outreach
 - Reinvision inbox (info@reinvision.com, their site), email, found; prepare once the Gmail queue is below 10
+- Reinvision inbox (info@reinvision.com): email prepared 2026-12-29, waiting for Approve

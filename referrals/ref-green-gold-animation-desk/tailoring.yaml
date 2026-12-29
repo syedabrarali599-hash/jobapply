@@ -1,0 +1,38 @@
+headline: UI/UX Designer | Visual UI, Interactive Flows, Mobile Apps
+summary: UI/UX Designer with 3 years of experience designing visual, interactive products
+  for web and mobile, for clients including Nike and a film industry talent platform.
+  Works end to end, from user flows and wireframes to prototypes, usability testing
+  and polished UI, with clear specs for developers.
+experience_bullet_order:
+- 0
+- 2
+- 3
+- 4
+project_order:
+- seeneemaa
+- nike
+- encore
+- website
+project_bullet_order:
+  seeneemaa:
+  - 0
+  - 2
+  nike:
+  - 1
+  - 0
+  encore:
+  - 2
+  - 4
+  website:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Visual Design
+  - UI Design
+  - Interaction Design
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Usability Testing
+  - Mobile-First Design

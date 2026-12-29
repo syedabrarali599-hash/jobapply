@@ -1,0 +1,39 @@
+headline: Product Designer | AI Products, Web Apps, Design Systems
+summary: Product Designer with 3 years of experience designing web apps, dashboards and mobile-first flows end to end for clients including
+  Nike and BMI. Built an agentic design system that AI agents use to create screens in the team's own style, and works with design tokens,
+  Figma Variables and component libraries. Turns complex workflows into clear, accessible (WCAG), developer-ready products.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 4
+project_order:
+- baseline
+- bmi
+- nike
+- encore
+project_bullet_order:
+  baseline:
+  - 0
+  - 1
+  bmi:
+  - 0
+  - 2
+  nike:
+  - 1
+  - 0
+  encore:
+  - 0
+  - 2
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - UI Design
+  - Visual Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Prototyping
+  - Usability Testing
+  - Accessibility (WCAG)

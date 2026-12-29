@@ -1,0 +1,36 @@
+headline: UI/UX Designer | Websites, Brand Identity, Product UI
+summary: UI/UX Designer with 3 years of experience designing websites, brand identities
+  and digital products for clients including Nike and BMI. Takes projects from requirements
+  and user flows to visual design, prototypes and developer handoff, and builds websites
+  in Framer.
+experience_bullet_order:
+- 0
+- 3
+- 2
+- 4
+project_order:
+- bookmyca
+- website
+- nike
+- empath
+project_bullet_order:
+  bookmyca:
+  - 0
+  - 1
+  website:
+  - 0
+  - 1
+  nike:
+  - 1
+  - 0
+  empath:
+  - 0
+  - 1
+skills_order:
+  Design:
+  - UI/UX Design
+  - Visual Design
+  - UI Design
+  - Responsive Design
+  - User Flows
+  - Prototyping

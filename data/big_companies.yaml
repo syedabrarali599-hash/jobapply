@@ -6,7 +6,7 @@ companies:
   - {name: Microsoft, careers: "https://apply.careers.microsoft.com/careers?query=designer&location=Hyderabad%2C%20Telangana%2C%20India&sort_by=timestamp"}  # jobs.careers.microsoft.com redirects here and drops the location; use this
   - {name: Google, careers: "https://www.google.com/about/careers/applications/jobs/results/?q=UX%20designer&location=Hyderabad%2C%20Telangana%2C%20India"}
   - {name: Amazon, careers: "https://www.amazon.jobs/en/search?base_query=UX&country=IND&city=Hyderabad"}  # amazon.jobs now redirects to atoz.amazon; this form keeps the Hyderabad filter
-  - {name: Salesforce, careers: "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site?q=designer%20hyderabad"}  # q= does not filter place: click the Location facet "India - Hyderabad"
+  - {name: Salesforce, careers: "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site?q=designer%20hyderabad"}  # q= does not filter place: click the Location facet "India - Hyderabad"  ; needs ~15 s wait to list jobs
   - {name: Oracle, careers: "https://careers.oracle.com/en/sites/jobsearch/jobs?keyword=%22UX%20Designer%22&location=India&locationId=300000000106947&locationLevel=country&mode=location"}  # city filter returned 0 (2026-12-18); country + quoted keyword works, needs ~14 s wait
   - {name: ServiceNow, careers: "https://careers.servicenow.com/jobs/?search=designer&location=Hyderabad"}
   - {name: Deloitte, careers: "https://usijobs.deloitte.com/en_US/careersUSI/SearchJobs/designer?listFilterMode=1"}
@@ -21,4 +21,4 @@ companies:
   - {name: Qualcomm, careers: "https://careers.qualcomm.com/careers?query=UX%20designer&location=Hyderabad"}
   - {name: Novartis, careers: "https://www.novartis.com/careers/career-search?search_api_fulltext=UX&country%5B%5D=LOC_IN"}
   - {name: Providence, careers: "https://careers.providence.in/search/?q=UX&locationsearch=Hyderabad"}
-  - {name: MSD (Merck), careers: "https://msd.wd5.myworkdayjobs.com/SearchJobs?q=UX%20Design"}  # Workday; lists Hyderabad (Hitec City Raidurg) UX/UI reqs, works from the cloud (2026-12-19)
+  - {name: MSD (Merck), careers: "https://msd.wd5.myworkdayjobs.com/SearchJobs?q=UX%20Design"}  # Workday; lists Hyderabad (Hitec City Raidurg) UX/UI reqs, works from the cloud (2026-12-19); needs ~15 s wait

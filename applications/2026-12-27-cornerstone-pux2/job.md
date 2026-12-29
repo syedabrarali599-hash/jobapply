@@ -35,3 +35,4 @@
 - 2026-12-29: posting live on Shine (2 to 6 yrs, Hyderabad, 'Be an early applicant'). Shine Apply Now is one click (it sends your Shine profile resume); filled in Chrome, waiting for Abrar's Submit (tab: Product (UX) Designer Job in Cornerstone at Hyderabad - Shine.com)
 - 2026-12-29: Shine is signed out in Chrome (page shows Register/Log In); the Cornerstone tab was reopened at ~01:30 IST, still waiting for Abrar to sign in to Shine and press Apply Now.
 - 2026-12-29: applied (Abrar pressed Submit). Proof: Shine job page shows 'You already applied to this job' (~01:40 IST).
+- Cornerstone careers inbox (careers@csod.com): email prepared 2026-12-29, waiting for Approve

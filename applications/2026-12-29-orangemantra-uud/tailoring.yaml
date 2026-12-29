@@ -1,0 +1,39 @@
+headline: UI/UX Designer | Web & Mobile Apps, Design Systems
+summary: UI/UX Designer with 3 years of experience designing web and mobile products for clients including Nike and BMI, from user flows
+  and wireframes to prototypes, usability testing and developer handoff. Builds accessible (WCAG) design systems with tokens, Figma
+  Variables and reusable components.
+experience_bullet_order:
+- 0
+- 3
+- 2
+- 4
+project_order:
+- nike
+- encore
+- bmi
+- website
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  encore:
+  - 0
+  - 2
+  - 3
+  bmi:
+  - 0
+  - 2
+  website:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - UI Design
+  - Visual Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Prototyping
+  - Usability Testing
+  - Accessibility (WCAG)

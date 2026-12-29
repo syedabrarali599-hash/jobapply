@@ -1,6 +1,6 @@
 # iPrism Technologies: UI Designer
 
-- **Status:** approved (from Jobs found)
+- **Status:** prepared (email, waiting for Approve)
 - **Score:** 58/100 (scored from limited details)
 - **Location:** Hyderabad · Not stated
 - **Posted:** Not dated (Indeed; may be 30+ days old) · **Experience asked:** Not shown · **Salary:** Not disclosed
@@ -28,3 +28,4 @@
 ## Outreach
 - searched 2026-12-28: careers page blocks the cloud (403), no public email found; nobody added
 - 2026-12-29: night run: Indeed posting live (0-5 yrs, pay not shown, Adobe XD/Photoshop/Illustrator). 'Apply on company site' goes to iprismtech.com/careers, which has no form: it says send your CV to careers@iprismtech.com (written on the page). Needs an email draft for Abrar's approval; stays approved.
+- 2026-12-29: morning run read careers@iprismtech.com on https://www.iprismtech.com/careers/careers.aspx (UI Designer is in the list of positions). email.md written; back on the review page as an email card.

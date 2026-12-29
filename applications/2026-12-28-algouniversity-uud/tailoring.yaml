@@ -1,0 +1,38 @@
+headline: UI/UX Designer | Web Products, Mobile-First Flows, Websites
+summary: UI/UX Designer with 3 years of experience designing web products, mobile-first flows and websites for clients including Nike
+  and BMI. Works end to end, from user flows and wireframes to usability testing, polished UI and developer handoff, with a focus on
+  lowering cognitive load and keeping screens simple and accessible (WCAG).
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+project_order:
+- nike
+- encore
+- website
+- bookmyca
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  encore:
+  - 0
+  - 2
+  website:
+  - 0
+  bookmyca:
+  - 0
+  - 1
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - UI Design
+  - Visual Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Prototyping
+  - Usability Testing
+  - Accessibility (WCAG)
