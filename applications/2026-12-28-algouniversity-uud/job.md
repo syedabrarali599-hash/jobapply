@@ -30,3 +30,4 @@
 
 ## Outreach
 - After approval (see docs/runbook/outreach.md).
+- 2026-12-30: night run: Naukri shows 'Job you are looking for is expired'; set closed.
