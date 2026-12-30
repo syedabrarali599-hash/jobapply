@@ -6,8 +6,10 @@ or claims that aren't written here. Tools: **Claude (including Claude Code with 
 
 Core stance: *AI helps me explore possibilities and work faster, but I keep control of the decisions and the final output.*
 
-How he works with AI (Abrar, 2026-12-31): he designs in Figma, then uses Claude Code to turn the designs into working code. Several MCP
-connections link Claude to his tools (Figma is the confirmed example; also an Ultramock server for product videos). He decides what
+How he works with AI (Abrar, 2026-12-31): he designs in Figma, then uses Claude Code to turn the designs into working code. His MCP
+skill is knowing which tool a job needs, connecting it to Claude Code through MCP and making it part of his process, which lifts the quality of
+the output (confirmed examples: Figma, and an Ultramock server for product videos). He also builds quick automations and small tools that
+speed up his own work (confirmed example: Adopt, his Figma plugin; ask him for others before naming any). He decides what
 stays, what goes and what ships. Proof: BookMyCA (live), Baseline, and his own portfolio, https://syed-abrar.vercel.app.
 
 ## Claude

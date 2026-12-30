@@ -121,7 +121,7 @@ skills:
   - group: Tools
     items: [Figma (Variables, Auto Layout, Components, Variants, Prototypes), FigJam, Miro, Framer, Spline, Photoshop, Illustrator, Lottie]
   - group: AI Tools
-    items: [Claude Code, Claude, MCP connections (Figma), ChatGPT, Figma AI]
+    items: [Claude Code, Claude, MCP Integrations, Workflow Automation, ChatGPT, Figma AI]
 
 education:
   - degree: B.Tech, Mechanical Engineering

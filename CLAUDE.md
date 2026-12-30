@@ -109,7 +109,9 @@ never the same address twice, pause 3 days on any bounce (details: outreach.md "
 **A designer who untangles complex products, designs them in Figma, and brings them to life in real code with Claude Code. AI gives speed; he makes the decisions.**
 1. Complex problems first: he understands complex flows and multi-role products and makes them simple.
 2. Taste and experience: 3 years of designing real products in Figma. He is a designer, never "an AI designer" or a developer.
-3. Goes past the mockup: turns his designs into working websites and UI with Claude Code, with MCP connections to tools like Figma.
+3. Goes past the mockup: turns his designs into working websites and UI with Claude Code. He knows which tool a job needs, plugs it into Claude Code
+   through MCP and makes it part of his process. Say it as that skill (choosing and combining tools for a better result), not just "connected to Figma".
+   He also builds quick automations and small tools that speed up his work (example: Adopt, his Figma plugin).
 4. He decides what stays, what goes and when it's ready. Never write it so that AI sounds like the one designing.
 - Show it with proof, don't claim it: BookMyCA (designed in Figma, built with Claude, live), Baseline (design system AI agents build from),
   his portfolio (built in code with Claude Code). Never write "stands out from other designers", "great taste" or "AI expert".
