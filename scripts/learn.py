@@ -85,7 +85,7 @@ def facts(today):
         out.append(dict(id=r["id"], company=r["company"], title=r["title"], status=r["status"], applied=a, heard=heard, days=(heard - a).days if heard else None,
                         own=bool(m.get("own_application")), answered=answered, good=r["status"] in GOOD, ready=(today - a).days >= JUDGE_DAYS,
                         gaps=[g if isinstance(g, str) else "; ".join(f"{k}: {v}" for k, v in g.items()) for g in m.get("gaps") or []],
-                        said=str(m.get("stated_reason") or ""), stage=str(m.get("stage") or ""), years=yrs, age=age, waiting=(today - a).days,
+                        said=str(m.get("stated_reason") or ""), stage=str(m.get("stage") or ""), wrote=ymd(m.get("last_sent")), replied=ymd(m.get("reply")), years=yrs, age=age, waiting=(today - a).days,
                         by={"Where the job was found": src_name(r["source"]), "Title": title_kind(r["title"]),
                             "Level in the title": "Senior in the title" if re.search(r"\b(senior|sr)\b", r["title"], re.I) else "No senior in the title",
                             "Years they ask for": "Not stated" if yrs is None else "0 to 2" if yrs < 3 else "3 to 4" if yrs < 5 else "5 or more",
@@ -183,7 +183,10 @@ def attention(F, today):
         if f["status"] not in GOOD: continue
         log = [ymd(x) for x in re.findall(r"(?m)^- (\d{4}-\d{2}-\d{2})", (ROOT / "applications" / f["id"] / "job.md").read_text())] if (ROOT / "applications" / f["id"] / "job.md").exists() else []
         quiet = (today - max([x for x in log if x and x <= today] or [f["heard"] or f["applied"]])).days
-        if quiet >= 7: out.append(dict(id=f["id"], text=f"{f['company']}: they shortlisted you{' (' + f['stage'] + ')' if f['stage'] else ''}, and nothing has been noted for {quiet} days. Where does it stand?"))
+        if f["wrote"] and f["wrote"] >= (f["replied"] or f["heard"] or f["applied"]):  # the ball is with them: say so, never ask Abrar what he did
+            wait = (today - f["wrote"]).days
+            if wait >= 7: out.append(dict(id=f["id"], text=f"{f['company']}: you last wrote to them on {f['wrote'].day} {f['wrote']:%b} and they have not answered for {wait} days."))
+        elif quiet >= 7: out.append(dict(id=f["id"], text=f"{f['company']}: they shortlisted you{' (' + f['stage'] + ')' if f['stage'] else ''}, and nothing has been noted for {quiet} days. Where does it stand?"))
     refs = [r for r in rows("referrals") if r["channel"] == "linkedin" and r["status"] == "prepared"]
     if len(refs) >= 3:
         old = (today - min(ymd(r["last_update"]) or today for r in refs)).days

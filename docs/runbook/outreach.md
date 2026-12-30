@@ -33,8 +33,8 @@ ever sent without his Approve on the review page.
   next weekday 9:30-10:30 am IST, then sets status `scheduled` and `scheduled_for:` / `followup_due:` (+6 days)
   in meta.yaml. Once the send time has passed and the email shows in Gmail's Sent folder, it sets `applied`
   and `sent: <date>`. Never the same address twice. It also records replies as `reply:` in meta.yaml.
-- **Follow-up**: when `followup_due` <= today, status is `applied`, and meta.yaml has no `reply` and
-  no `followup_sent`, the morning run writes `applications/<id>/followup.md` (same format; a 2-3 line
+- **Follow-up**: when `followup_due` <= today, status is `applied`, and meta.yaml has no `reply`, no
+  `last_sent` (Abrar wrote to them himself, see the night run's GI4b) and no `followup_sent`, the morning run writes `applications/<id>/followup.md` (same format; a 2-3 line
   polite nudge, no new claims). The review page shows a Follow-up card (decision doc `<id>--followup`);
   after Approve the night run replies in the same Gmail thread. At most one follow-up per address.
 

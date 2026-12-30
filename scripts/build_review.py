@@ -66,7 +66,7 @@ for d in sorted((ROOT / "applications").glob("*/meta.yaml")):
     m = yaml.safe_load(d.read_text())
     st = status.get(m["id"], "prepared")
     if m.get("platform") == "email" and st == "applied" and (d.parent / "followup.md").exists() \
-            and not m.get("followup_sent") and not m.get("followup_scheduled") and not m.get("reply"):
+            and not m.get("followup_sent") and not m.get("followup_scheduled") and not m.get("reply") and not m.get("last_sent"):
         e = read_email(d.parent / "followup.md")
         e.setdefault("to", m.get("to", "")); e.setdefault("post", m.get("url", ""))
         jobs.append(dict(id=m["id"] + "--followup", company=m["company"], title=m["title"], score=m.get("score", ""),
@@ -155,7 +155,7 @@ for r in (csv.DictReader(open(ref_csv)) if ref_csv.exists() else []):
                 status=r["status"], since=r["last_update"])
     if r["channel"] == "email":
         follow = (r["status"] == "emailed" and (d / "followup.md").exists()
-                  and not m.get("followup_sent") and not m.get("followup_scheduled") and not m.get("reply"))
+                  and not m.get("followup_sent") and not m.get("followup_scheduled") and not m.get("reply") and not m.get("last_sent"))
         if r["status"] != "prepared" and not follow:
             continue
         e = read_email(d / ("followup.md" if follow else "email.md"))
@@ -225,7 +225,7 @@ for folder in ("applications", "referrals"):
             events.append(dict(date=str(m["sent"]), kind="send", text=label, id=m.get("id", f.parent.name)))
         elif m.get("scheduled_for"):
             events.append(dict(date=str(m["scheduled_for"])[:10], kind="sched", text=label, id=m.get("id", f.parent.name)))
-        if m.get("followup_due") and not m.get("reply") and not m.get("followup_sent") and not m.get("followup_scheduled"):
+        if m.get("followup_due") and not m.get("reply") and not m.get("last_sent") and not m.get("followup_sent") and not m.get("followup_scheduled"):
             events.append(dict(date=str(m["followup_due"]), kind="follow", text=label, id=m.get("id", f.parent.name)))
 events.sort(key=lambda e: e["date"])
 
