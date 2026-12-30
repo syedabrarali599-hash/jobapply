@@ -55,10 +55,6 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
 
 ## Pending fixes (night run: do once, then delete the line)
 
-- [ ] **Naukri portfolio link (Abrar asked 2026-12-31; do this first, next run, whatever the odd/even night):** on his Naukri profile change the
-  portfolio / website link from syedabrar.framer.website to https://syed-abrar.vercel.app everywhere it appears (Accomplishments > Online profile / Work sample,
-  summary, project links), save, reload and check it shows. Rebuild the general resume (`python3 scripts/tailor.py out/general/tailoring.yaml`, then
-  render it), check it is 1 page with the new link, and replace the resume on Naukri with it. Report it in the morning summary.
-- [ ] Same link change on Indeed, foundit, Instahyre, Wellfound, Cutshort and Shine, on their normal profile nights. LinkedIn and Dribbble: Abrar does those himself.
+- [ ] Same link change still to do: Shine (next even night). Done 2026-12-31: Naukri, foundit (summary + resume), Instahyre (links + resume), Wellfound (website). Indeed: no link field; its stored PDF (FinalLayer resume) still shows the old link and Replace needs the Mac file dialog (Abrar). Cutshort: the quick editor has no portfolio field. LinkedIn and Dribbble: Abrar does those himself.
 
 (none; 2026-12-12 night run: block lists re-checked on Naukri, foundit and Instahyre for "Enspirit", "Enspirit Technology Services", "EnterPi", "Enterpi Software Solutions": no other matching company names exist on those sites. Naukri notice already "15 Days or less", foundit notice already "15 days", "Immediately looking" kept on. Remote preferences removed on Instahyre, Wellfound and the foundit summary; Indeed was already on-site/hybrid only.)
