@@ -1,4 +1,5 @@
-filled: 2026-12-31 00:28 IST
+submitted: 2026-12-31 00:44 IST (pressed by Abrar)
+filled_by_night_run: 2026-12-31 00:28 IST
 how: night run, Chrome (LinkedIn Easy Apply)
 where: https://www.linkedin.com/jobs/view/4507014833/apply/
 exact: true
@@ -13,3 +14,4 @@ answers:
     a: NOT DONE - LinkedIn's Upload button opens the Mac file picker, which the night run can't use. Please click "Upload resume" and pick ~/Downloads/Syed_Abrar_Ali_Resume_Marriott.pdf (same file as this folder's Syed_Abrar_Ali_Resume.pdf; LinkedIn shows it under that name), then Review and Submit. The preselected JoinOneInfo resume is for another job.
   - q: Review (page 3 of 3)
     a: not reached yet
+confirmation: LinkedIn job page 'Application submitted' + Gmail 'Syed, your application was sent to Marriott Tech Accelerator' (31 Dec 00:44; LinkedIn dates it Dec 30). Resume attached by Abrar himself (the night run could not attach it).

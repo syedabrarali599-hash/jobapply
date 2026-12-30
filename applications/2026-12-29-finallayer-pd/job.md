@@ -33,3 +33,4 @@
 ## Outreach
 - After approval (see docs/runbook/outreach.md).
 - 2026-12-31: filled in Chrome, waiting for Abrar's Submit (tab: Review the contents of this job application | Indeed).
+- 2026-12-31: applied (Abrar pressed Submit). Proof: Indeed page 'Your application has been submitted!' + Gmail 'Indeed Application: Product Designer' (31 Dec 00:44)
