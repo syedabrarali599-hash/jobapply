@@ -31,3 +31,4 @@
 
 ## Outreach
 - After approval (see docs/runbook/outreach.md).
+- 2026-12-31: night run opened the Instahyre listing: OrangeMantra UI/UX Designer is in Noida, 5-9 yrs. Not Hyderabad, so skipped (not filled).

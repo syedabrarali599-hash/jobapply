@@ -1,0 +1,43 @@
+submitted: 2026-12-31 00:29 IST (pressed by Abrar)
+filled_by_night_run: 2026-12-31 00:17 IST
+how: night run, Chrome (Keka careers form)
+where: https://hr.keka.com/careers/applyjob/146621
+exact: true
+answers:
+  - q: Upload resume *
+    a: Syed_Abrar_Ali_Resume.pdf (attached)
+  - q: First Name *
+    a: Syed
+  - q: Middle Name
+    a: Abrar
+  - q: Last Name *
+    a: Ali
+  - q: Mobile Phone *
+    a: India (+91) 9121478439
+  - q: Email *
+    a: syedabrarali599@gmail.com (prefilled from resume)
+  - q: Gender *
+    a: Male
+  - q: Additional Documents
+    a: Syed_Abrar_Ali_Cover_Letter.pdf (attached)
+  - q: Experience
+    a: 3 Years, 0 Months
+  - q: Current Salary
+    a: INR 4,20,000
+  - q: Expected Salary
+    a: INR 9,00,000
+  - q: Available To Join (in days)
+    a: '20'
+  - q: Preferred Location
+    a: Hyderabad
+  - q: Current Location
+    a: Hyderabad (prefilled from resume)
+  - q: Skills
+    a: Collaboration, Cross-Functional Collaboration, Stakeholder Communication, Information Architecture, Requirements Gathering, Mobile-First Design, Android App Design, Interaction Design, Responsive Design, Usability Testing, Dashboard Design, Customer-Facing, Design Language, Design Systems, Product Design, Documentation, Visual Design, UI/UX Design, Prototyping, App Design, Analytics, Animation, Photoshop, UI Design, Codebase, ChatGPT, Figma, B2B, IOS, AI, QA, UX (prefilled from resume)
+  - q: Last Working Day
+    a: (left blank, optional)
+  - q: By applying, you hereby accept the data processing terms under the Privacy Policy and give consent to processing of the data as part of this job application.
+    a: ticked
+  - q: Captcha
+    a: (left for you to type)
+confirmation: Keka page 'Application Submitted! Thank you for submitting your application.' (hr.keka.com/careers/success/146621), seen 2026-12-31 00:29 IST

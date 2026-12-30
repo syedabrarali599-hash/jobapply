@@ -1,0 +1,23 @@
+filled: 2026-12-31 00:24 IST
+how: night run, Chrome (Indeed Apply)
+where: https://smartapply.indeed.com/beta/indeedapply/form/review-module (from https://in.indeed.com/viewjob?jk=6012c66cffd1e464)
+exact: true
+answers:
+  - q: Full name
+    a: Syed Abrar Ali (prefilled)
+  - q: Email
+    a: syedabrarali599@gmail.com (prefilled)
+  - q: Phone number
+    a: +91 91214 78439 (prefilled)
+  - q: City, state/territory
+    a: Hyderabad, Telangana (prefilled)
+  - q: Resume
+    a: Syed_Abrar_Ali_Resume.pdf (attached; this job's tailored resume, replacing the older general one saved on Indeed)
+  - q: Cover letter
+    a: Apply without a cover letter (the written box; the PDF is attached below instead)
+  - q: Additional documents
+    a: Syed_Abrar_Ali_Cover_Letter.pdf (attached)
+  - q: Get email updates for the latest product designer jobs in Hyderabad, Telangana
+    a: off (left as it was)
+  - q: Employer questions
+    a: none asked

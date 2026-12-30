@@ -36,3 +36,4 @@
 
 ## Outreach
 - No public email or named recruiter found on 30 Dec. The night run can look for people on LinkedIn. Contact them after you apply.
+- 2026-12-31: night run filled Easy Apply page 1 (contact, prefilled); resume step needs Abrar: attach ~/Downloads/Syed_Abrar_Ali_Resume_Marriott.pdf, then Review and Submit. Tab left open on the resume step (waiting for Abrar's Submit).
