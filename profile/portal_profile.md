@@ -40,7 +40,7 @@ UI/UX Design, Product Design, UX Design, UI Design, Figma, Design Systems, User 
   an older photo (its cropper wouldn't save); Indeed has none (its picker needs the Mac file dialog).
 - Desired roles: Product Designer, UI/UX Designer, UX Designer, UI Designer, Design Systems Designer
 
-## Privacy state (set 2026-12-10; the night run keeps it this way)
+## Privacy state (set 2026-12-10; the night run checks it once a week since 2026-12-31, and after any privacy change)
 
 | Site | How Enspirit/Enterpi are kept out | Visibility |
 |---|---|---|

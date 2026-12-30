@@ -6,9 +6,9 @@ Each portal's search page was opened without signing in (`scripts/fetch_page.js`
 Two different things can stop a search:
 - **Sign-in wall**: even a person in a browser must log in to see jobs.
 - **Script block (403/429)**: the site shows jobs to a person in a browser but refuses scripts and the
-  cloud. These still need *no sign-in*, but only the night run (Abrar's Dia browser) can search them.
+  cloud. These still need *no sign-in*, but only the night run (Abrar's Chrome browser) can search them.
 
-"Used now": **morning** = 7:45 am cloud run · **night** = night run in Dia (odd/even = odd/even-date nights) ·
+"Used now": **morning** = 7:45 am cloud run · **night** = night run in Chrome (odd/even = odd/even-date nights) ·
 **alerts** = only via job-alert emails in Gmail · **no** = not used yet.
 
 ## 1. Need sign-in to search and find jobs
@@ -17,7 +17,7 @@ Two different things can stop a search:
 |---|---|---|
 | [Instahyre](https://www.instahyre.com) | Search page shows only Login / Signup, no jobs. Jobs are matched to your profile after login. | night (every night) |
 | [Glassdoor India](https://www.glassdoor.co.in) | Shows a few jobs, then a sign-in wall; also blocks scripts (403). | alerts |
-| [Wellfound](https://wellfound.com/role/l/ui-ux-designer/hyderabad) | Partly open: a short public list (9 Hyderabad UI/UX results), full search and filters need login. | night (odd) |
+| [Wellfound](https://wellfound.com/role/l/ui-ux-designer/hyderabad) | Partly open: a short public list (9 Hyderabad UI/UX results), full search and filters need login. | night (weekly) |
 
 ## 2. No sign-in needed to search and find jobs
 
@@ -29,12 +29,12 @@ Sign-in is still needed to **apply** on most of these, but anyone can search.
 |---|---|---|
 | [Shine](https://www.shine.com/job-search/ux-designer-jobs-in-hyderabad) | 200, full list (638 UX jobs, Hyderabad) | morning + night (odd) |
 | [Cutshort](https://cutshort.io/jobs/user-experience-ux-design-jobs-in-hyderabad) | 200, full list with designer roles | morning |
-| [TimesJobs](https://www.timesjobs.com/candidate/job-search.html?searchType=personalizedSearch&from=submit&txtKeywords=ux+designer&txtLocation=Hyderabad) | 200, full list (Google Hyderabad UX role on page 1) | morning |
+| [TimesJobs](https://www.timesjobs.com/candidate/job-search.html?searchType=personalizedSearch&from=submit&txtKeywords=ux+designer&txtLocation=Hyderabad) | 200, full list (Google Hyderabad UX role on page 1) | no (empty page since 2026-12-19) |
 | [Peerlist Jobs](https://peerlist.io/jobs/role/product-designer/India) | 200, full list of product designer roles (`?location=Hyderabad` works) | morning |
 | [Built In](https://builtin.com/jobs/as/india/hyderabad/design-ux) | 200, Hyderabad design/UX list (links to company sites) | morning |
 | [Weekday](https://www.weekday.works/jobs) | 200, list shows; apply needs login | morning |
 | [Hirist.tech](https://www.hirist.tech/k/ux-designer-jobs) | 200, but jobs load by JavaScript; open in a browser | night (even) + alerts |
-| [Dribbble Jobs](https://dribbble.com/jobs) | 200, list loads by JavaScript; open in a browser | night (even) |
+| [Dribbble Jobs](https://dribbble.com/jobs) | 200, list loads by JavaScript; open in a browser | night (weekly) |
 | [Google Jobs](https://www.google.com/search?q=ux+designer+jobs+hyderabad&ibp=htl;jobs) | No sign-in for a person, but blocks scripts with a robot check ("unusual traffic") | morning web search only |
 
 ### 2b. Block scripts, but no sign-in in a browser (night run only)
@@ -69,10 +69,11 @@ Sign-in is still needed to **apply** on most of these, but anyone can search.
 Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Teamtailor, Keka, Darwinbox, Zoho Recruit (apply
 directly, usually no login) and Workday (one account per company). Big companies: `data/big_companies.yaml`.
 
-## Who searches what (since 2026-12-17)
+## Who searches what (since 2026-12-31)
 
-- **Morning cloud run:** LinkedIn, Shine, Cutshort, Peerlist, Weekday, TimesJobs, Built In, plus web search.
-- **Night run in Dia:** Naukri, Indeed, Instahyre (every night); foundit, Wellfound, Shine (odd nights); Hirist, Dribbble (even nights).
+- **Morning cloud run:** LinkedIn, Shine, Cutshort, Peerlist, Weekday (product designer page), Built In, plus web search.
+- **Night run in Chrome:** Naukri, Indeed, Instahyre (every night); foundit, Shine (odd nights); Hirist (even nights); Wellfound, Dribbble (once a week).
+- **Known blocked sites**, skipped until their retest date: `data/blocked_sites.yaml`.
 - **Job-alert emails only:** Glassdoor.
 
 Sources: Internshala, Keka, Weekday, Apna, CareerFoundry, Uxcel and ADPList roundups of Indian and

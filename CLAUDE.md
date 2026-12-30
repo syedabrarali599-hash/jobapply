@@ -24,7 +24,10 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `scripts/pause.sh` | Night run's human pacing: `scripts/pause.sh MIN MAX` sleeps an uneven random gap (own speed each night, some quick, some long; Bash timeout 600000) |
 | `scripts/shuffle.sh` | Random order of sites/keywords each night, so the night run has no pattern |
 | `scripts/watch_careers.py` | Careers-page watcher over `data/companies.yaml`: `--check`, `--list`, `--add` (morning run), `--alert` (Mac launchd, 6x a day) |
+| `data/blocked_sites.yaml` | Sites that block the cloud: the morning run skips them until their `retest` date |
 | `scripts/followups.py` | Follow-up queue: next step to reach a person for every applied job (find / prepare / you / waiting / next); morning run works it, review page shows it |
+| `scripts/status.py` | The one way to change a job's or `ref-*` person's status: `python3 scripts/status.py <id> <status> --note/--proof/--at/--set`. Writes the csv row, job.md log, meta.yaml and submitted.yaml together, checks the YAML, refuses `applied` without proof. |
+| `docs/night-run/` | Copy of the night run's rules (they run from `~/.claude/scheduled-tasks/night-login-applications/` and `~/.jobapply_night/rules/` on the Mac). After changing those: `scripts/night_gate.sh save-rules` |
 | `scripts/notify.sh` | Phone alert via the ntfy app: `scripts/notify.sh "msg" [high]`. Topic is private, in `~/.jobapply_night/ntfy_topic` (never in this public repo) |
 | `applications/<id>/submitted.yaml` | What was entered on a submitted form: every question as worded and the exact answer, plus confirmation. Written by `submit_form.js --submit` and by the night run before each Submit; shown on the review page as "What I entered" (Abrar asked 2026-12-13) |
 | `applications/<id>/email.md` | Email jobs only (LinkedIn hiring posts): To/Subject/Post lines, then `## Body`. `followup.md` same format |
@@ -63,7 +66,8 @@ Sources: LinkedIn / company sites from the morning run; `night:<site>` (job site
 
 Everything that enters a session is re-sent on every later step, so keep sessions lean, but never skip work for it.
 - Never read `data/jobs.csv` or `data/referrals.csv` whole: use `python3 scripts/csvq.py jobs|refs find|status|id|counts ...`
-  and `python3 scripts/csvq.py email <address>` (never-twice check). Change rows with a short Python csv snippet.
+  and `python3 scripts/csvq.py email <address>` (never-twice check). Add new rows with a short Python csv snippet;
+  change a status ONLY with `scripts/status.py` (never by hand).
 - Web pages: `scripts/fetch_page.js <url> 6000` first (default 12000); browser tools: get_page_text with max_chars,
   `find` / read_page filter "interactive" to locate controls, screenshots only when text can't answer (scale 0.5).
 - Read each file once, only the part you need (grep / offset+limit for big ones); keep Bash output short (-q, | tail).

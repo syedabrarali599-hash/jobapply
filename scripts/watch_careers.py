@@ -16,9 +16,14 @@ Boards: greenhouse, lever, ashby, smartrecruiters, workday, amazon (public JSON,
 (any other careers page: visible text via scripts/fetch_page.js, design-looking lines are the jobs).
 A board that fails is reported and skipped; one bad company never stops the rest.
 `pause: true` in companies.yaml skips a company (not `off`: YAML reads `off` as false).
+
+Workday often answers with a robot check (HTTP 429, "cf-mitigated: challenge"). Never try to get around it: at the first
+one the run stops calling Workday and lists the companies it did not reach. LinkedIn and Naukri searches cover them.
+Each run starts at a different company, and `--alert` takes a third of them, so each gets its turn.
 """
 import csv, json, re, subprocess, sys, time, urllib.error, urllib.request, urllib.parse
-from datetime import date
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime
 from pathlib import Path
 import yaml
 
@@ -38,21 +43,27 @@ NOT_DESIGN = re.compile(r"\b(instructional|graphic designer intern|chip|asic|soc
 HYD = re.compile(r"hyderabad|telangana|hitec", re.I)
 
 
-def get(url, data=None, tries=2):
-    for t in range(tries):  # Workday answers 429 to quick back-to-back calls: wait and try again
-        try:
-            return _get(url, data)
-        except urllib.error.HTTPError as e:
-            if e.code != 429 or t == tries - 1:
-                raise
-            time.sleep(12)
+WORKDAY_GAP = 10      # seconds between two Workday calls (only one thread calls Workday)
+_last_workday = [0.0]
 
 
-def _get(url, data=None):
+class RobotCheck(Exception):
+    """The site asked for a robot check: stop calling it, never work around it."""
+
+
+def get(url, data=None):
+    if "myworkdayjobs.com" in url:
+        time.sleep(max(0, _last_workday[0] + WORKDAY_GAP - time.time()))
+        _last_workday[0] = time.time()
     req = urllib.request.Request(url, data=json.dumps(data).encode() if data else None,
                                  headers={**UA, **({"Content-Type": "application/json"} if data else {})})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return json.loads(r.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as e:
+        if e.headers.get("cf-mitigated") == "challenge" or (e.code == 429 and "myworkdayjobs.com" in url):
+            raise RobotCheck("robot check") from None
+        raise
 
 
 def board(c):
@@ -143,22 +154,50 @@ def main():
         return
     only = {x.strip().lower() for x in sys.argv[2].split(",")} if len(sys.argv) > 2 else None  # optional: "Name1,Name2"
     companies = yaml.safe_load(open(ROOT / "data/companies.yaml"))["companies"]
-    found, errors = [], []
+    todo = []
     for c in companies:
         if c["board"] == "page" and not (ROOT / "scripts/fetch_page.js").exists():
             continue  # the launchd copy has no browser; the morning run covers careers pages
         if c.get("pause") or (only and c["name"].lower() not in only):
             continue
-        time.sleep(4 if c["board"] == "workday" else 1)
+        todo.append(c)
+    workday = [c for c in todo if c["board"] == "workday"]
+    if mode == "--alert" and not only:  # launchd runs at 8, 11, 14, 17, 20, 23: a third of the companies each time
+        workday = [c for i, c in enumerate(workday) if i % 3 == (datetime.now().hour // 3) % 3]
+
+    def one(c):
+        """(company, result, error); result is a job count for --check, else the matching jobs."""
         try:
-            if mode == "--check":
-                print(f'{c["name"]:28} {c["board"]:15} ok, {len(board(c))} jobs')
-                continue
-            found += matches(c)
+            return c, (len(board(c)) if mode == "--check" else matches(c)), None
         except Exception as e:
+            return c, None, e
+
+    unreached = []
+
+    def run_workday():
+        res, k = [], date.today().toordinal() % max(1, len(workday))
+        order = workday[k:] + workday[:k]
+        for i, c in enumerate(order):
+            r = one(c)
+            if isinstance(r[2], RobotCheck):
+                unreached.extend(x["name"] for x in order[i:])
+                break
+            res.append(r)
+        return res
+
+    with ThreadPoolExecutor(4) as pool:
+        wd = pool.submit(run_workday)
+        results = list(pool.map(one, [c for c in todo if c["board"] != "workday"])) + wd.result()
+    found, errors = [], []
+    for c, res, err in results:
+        if err:
             errors.append(c["name"])
-            if mode == "--check":
-                print(f'{c["name"]:28} {c["board"]:15} FAILED {str(e)[:70]}')
+        elif mode != "--check":
+            found += res
+        if mode == "--check":
+            print(f'{c["name"]:28} {c["board"]:15} ' + (f"FAILED {str(err)[:70]}" if err else f"ok, {res} jobs"))
+    if unreached:
+        print(f'Workday asked for a robot check; not reached this time (expected, not a problem): {", ".join(unreached)}')
     if mode == "--check":
         return
     rows, urls, keys, key = known()

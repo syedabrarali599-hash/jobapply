@@ -1,0 +1,12 @@
+# Sites that refuse the morning cloud run or give it nothing usable (Abrar 2026-12-31: stop checking them every day).
+# The morning run SKIPS every row whose `retest` date is in the future and does not list it as a problem.
+# On or after `retest`: try the site once. Works again -> delete the row. Still blocked -> set `retest` 30 days ahead.
+# Add a row when a site has failed 3 runs in a row. `covered_by` says what still finds that company's or site's jobs.
+sites:
+  - {name: Infosys careers, url: "https://career.infosys.com/joblist", why: "403, blocks the cloud", since: 2026-12-18, retest: 2027-01-31, covered_by: "LinkedIn, Naukri, web search"}
+  - {name: TCS careers, url: "https://ibegin.tcs.com/iBegin/jobs/search", why: "blocks the cloud", since: 2026-12-18, retest: 2027-01-31, covered_by: "LinkedIn, Naukri, web search"}
+  - {name: Novartis careers page, url: "https://www.novartis.com/careers/career-search", why: "403 / robot check", since: 2026-12-23, retest: 2027-01-31, covered_by: "LinkedIn, Naukri, web search"}
+  - {name: LTIMindtree careers, url: "https://ltm.ripplehire.com/candidate/", why: "blank page from the cloud", since: 2026-12-23, retest: 2027-01-31, covered_by: "LinkedIn, Naukri, web search"}
+  - {name: TimesJobs, url: "https://www.timesjobs.com/candidate/job-search.html", why: "empty page", since: 2026-12-19, retest: 2027-01-31, covered_by: "Naukri, Indeed, Shine"}
+  - {name: Weekday ux-designer page, url: "https://www.weekday.works/jobs/ux-designer-jobs-in-hyderabad", why: "404", since: 2026-12-19, retest: 2027-01-31, covered_by: "Weekday product-designer page"}
+  - {name: Weekday ui-ux-designer page, url: "https://www.weekday.works/jobs/ui-ux-designer-jobs-in-hyderabad", why: "404", since: 2026-12-19, retest: 2027-01-31, covered_by: "Weekday product-designer page"}

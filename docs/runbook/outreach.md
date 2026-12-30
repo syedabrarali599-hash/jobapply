@@ -29,7 +29,7 @@ ever sent without his Approve on the review page.
   Abrar" and his phone. No cover letter, no answers.yaml. Status `prepared`.
 - **Review page** shows it as an Email card: recipient, post link, subject, full text, Approve email /
   Skip, and a note box (a note is an edit to the email, applied before sending).
-- **Night run** (Part A) schedules approved emails from his Gmail in Dia, resume attached, for the
+- **Night run** (Part A) schedules approved emails from his Gmail in Chrome, resume attached, for the
   next weekday 9:30-10:30 am IST, then sets status `scheduled` and `scheduled_for:` / `followup_due:` (+6 days)
   in meta.yaml. Once the send time has passed and the email shows in Gmail's Sent folder, it sets `applied`
   and `sent: <date>`. Never the same address twice. It also records replies as `reply:` in meta.yaml.
@@ -59,7 +59,7 @@ email_source, channel, status, last_update, notes.
   LinkedIn: `sent` → `accepted` → `nudged` → `replied` / `referred` · side exits `skipped`, `no_reply`, `closed`, `bounced` (see "Email safety").
 
 Morning run, "Referrals" step (after preparing jobs, before publishing):
-1. Copy decisions for `ref-*` docs into referrals.csv (`decision` → status; `<decision>_at` → last_update;
+1. Copy decisions for `ref-*` docs into referrals.csv with `python3 scripts/status.py <ref id> <status>` (`decision` → status; `<decision>_at` → last_update;
    `--followup` docs as for job emails). Email `applied` → `emailed`. Apply any `note`: if it says he was
    referred, set `referred`, and add "referred by <name> (<date>)" to that job's job.md log and jobs.csv notes.
 2. Prepare up to 5-10 `found` people a day (open role first, at most 2 per company). In `referrals/<id>/`:

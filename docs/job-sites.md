@@ -1,6 +1,6 @@
 # Job sites to log in to
 
-Log in to these **in Dia** (the browser where the Claude extension runs and the night run fills applications).
+Log in to these **in Chrome** (the browser where the Claude extension runs and the night run fills applications).
 Before you start, complete your profile on each one: same headline, resume PDF, portfolio link,
 notice period and expected CTC everywhere. Recruiters search these profiles too.
 
