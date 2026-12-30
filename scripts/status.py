@@ -6,8 +6,10 @@
 
   --note "text"      why / what happened, one line (required for skipped, closed, bounced)
   --proof "text"     what proves it (required for applied and emailed: confirmation page, email, Gmail Sent)
-  --at "YYYY-MM-DD HH:MM"   scheduled: when Gmail sends it (also sets followup_due, 6 days later) · applied/emailed: when it went out
-  --set key=value    also set this line in meta.yaml, e.g. --set reply=2026-12-31 (repeatable)
+  --at "YYYY-MM-DD HH:MM"   scheduled: when Gmail sends it (also sets followup_due, 6 days later) · applied/emailed: when it went out ·
+                     interview/rejected/offer: when they answered (kept as heard_on, for scripts/learn.py)
+  --set key=value    also set this line in meta.yaml, e.g. --set reply=2026-12-31 (repeatable);
+                     for answers also stage="design brief" and stated_reason="their words, short"
   --dry-run          show what would change, write nothing
   --force            allow a step backwards (e.g. applied -> approved after a mistake)
 
@@ -100,7 +102,7 @@ def main():
     changed = a.status and new != old
     if a.status and not changed and not (note or proof or a.at or a.set):
         print(f"{a.id} is already {new}: nothing to do"); return
-    day = a.at[:10] if a.at and new in ("applied", "emailed") else today
+    day = a.at[:10] if a.at and new in ("applied", "emailed", "interview", "rejected", "offer") else today
     what = {"skipped": f"skipped {today}: {note}"}.get(new) if changed else None
     if not what:
         bits = [new + (f" for {a.at} IST" if new == "scheduled" and a.at else "")] if a.status else []
@@ -124,6 +126,8 @@ def main():
     is_email = bool(re.search(r"(?m)^platform:\s*['\"]?email\b", mtext)) or (ref and row.get("channel") == "email")
     if changed and new in ("applied", "emailed") and is_email:
         meta["sent"] = (a.at or today)[:10]
+    if changed and new in ("interview", "rejected", "offer") and mtext and not re.search(r"(?m)^heard_on:", mtext):
+        meta["heard_on"] = day  # learn.py: how fast each company answers
     for kv in a.set:
         k, sep, v = kv.partition("=")
         if not sep or not re.fullmatch(r"[a-z_]+", k):

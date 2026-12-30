@@ -179,50 +179,7 @@ import re, os, subprocess
 from datetime import datetime, timezone, timedelta
 IST = timezone(timedelta(hours=5, minutes=30))
 
-SOURCES = [("watch:", "Careers watcher"), ("post:linkedin", "LinkedIn posts"), ("gmail:", "Job alerts"), ("naukri", "Naukri"), ("indeed", "Indeed"),
-           ("instahyre", "Instahyre"), ("foundit", "foundit"), ("wellfound", "Wellfound"), ("cutshort", "Cutshort"), ("shine", "Shine"), ("peerlist", "Peerlist"), ("weekday", "Weekday"), ("timesjobs", "TimesJobs"), ("builtin", "Built In"), ("hirist", "Hirist"), ("dribbble", "Dribbble"),
-           ("linkedin", "LinkedIn"), ("greenhouse", "Company sites"), ("lever", "Company sites"), ("keka", "Company sites"),
-           ("teamtailor", "Company sites"), ("ashby", "Company sites"), ("workable", "Company sites"),
-           ("company site", "Company sites"), ("careers", "Company sites"), ("amazon.jobs", "Company sites")]
-SRC_SEG = re.compile(r"^(naukri|indeed|instahyre|foundit|wellfound|shine|linkedin|hirist|cutshort)\b[^,]{0,40}$", re.I)
-def _clip(t, n=100):
-    t = re.sub(r"\bAbrar wants\b", "you want", re.sub(r"\bAbrar is\b", "You are", t.strip().rstrip(".")))
-    t = t[0].upper() + t[1:] if t else t
-    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
-def skip_reason(n, score=""):
-    """One line on why a skipped job was skipped, from its notes (newest 'skipped ...:' line wins)."""
-    n = (n or "").strip(); low = n.lower()
-    m = re.findall(r"skipped(?: \d{4}-\d{2}-\d{2})?\s*:\s*([^|]+)", n, re.I)
-    if m: return _clip(m[-1])
-    yrs = re.search(r"(?:needs|min(?:imum)?|requires?)\s*(\d+)\s*(?:-\s*(\d+))?\+?\s*yrs|(\d+)\s*(?:-\s*(\d+)|\+)?\s*yrs", low)
-    rules = [
-        (r"(not (a )?design|developer role|coding role|ui developer|front-end engineering|frontend engineering|development role|engineering role|requires react)", "A developer role, not design"),
-        (r"(over the 45|>\s*45|months? ago|year ago|\(stale\))", "Posting too old (over 45 days)"),
-        (r"(closed|expired|no longer|not visible)", "Posting looks closed"),
-        (r"(outside hyderabad|bengaluru|bangalore|pune|mumbai|chennai|gurugram|gurgaon|noida|delhi)", "Not in Hyderabad"),
-        (r"\b(remote|work from home)\b", "Remote role; you want Hyderabad only"),
-        (r"(contract|consultant|freelance|part[- ]time)", "Contract or part-time, not full-time"),
-        (r"(intern\b|fresher|entry level|entry-level|0-[12] yrs|junior)", "Entry level; pay likely too low"),
-        (r"(\bsenior\b|\blead\b|\bstaff\b|principal|head of|director|manager)", "Too senior a title"),
-        (r"(staffing|unnamed client)", "Staffing firm for an unnamed client"),
-        (r"((below|under)[^;]{0,20}(floor|lpa|pay|range)|pay (far|likely) below)", "Pay below your range"),
-        (r"(duplicate|dupe)", "Duplicate of another posting"),
-    ]
-    for i, (pat, why) in enumerate(rules):
-        if i == 2 and yrs and int([x for x in yrs.groups() if x][0]) >= 5:
-            g = [x for x in yrs.groups() if x]; return f"Needs {'-'.join(g[:2])}+ yrs; you have 3" if len(g) == 1 else f"Needs {g[0]}-{g[1]} yrs; you have 3"
-        if re.search(pat, low): return why
-    if yrs and int([x for x in yrs.groups() if x][0]) >= 5:
-        g = [x for x in yrs.groups() if x]; return f"Needs {g[0]}+ yrs; you have 3" if len(g) == 1 else f"Needs {g[0]}-{g[1]} yrs; you have 3"
-    for seg in re.split(r"[;|]", n):
-        seg = seg.strip()
-        if seg and re.search(r"\b(not|needs|requires?|only|already|says|wants|asks)\b", seg, re.I) and not re.search(r"check|captured", seg, re.I):
-            return _clip(seg)
-    return f"Low match score ({score})" if score else "Low match score"
-
-def src_name(s):
-    s = (s or "").lower()
-    return next((v for k, v in SOURCES if k in s), "Other sites")
+from jobtext import skip_reason, src_name, title_kind
 
 def load_entered(i):
     """applications/<id>/submitted.yaml: what was typed on the submitted form (shown as "What I entered")."""
@@ -300,13 +257,6 @@ LOG.write_text(json.dumps(runs, indent=1, ensure_ascii=False) + "\n")
 SENT_ST = {"applied", "interview", "rejected", "offer"}
 replied_ids = {e["id"] for e in events if e["kind"] == "reply"}
 reached = {r["company"].strip().lower() for r in people if r["status"] in ("emailed", "sent", "replied")}
-def title_kind(t):
-    t = t.lower()
-    for k, v in (("product design", "Product Designer"), ("ui/ux", "UI/UX Designer"), ("ui ux", "UI/UX Designer"),
-                 ("ux", "UX / Experience"), ("experience", "UX / Experience"), ("visual", "Visual / UI"), ("ui", "Visual / UI")):
-        if k in t:
-            return v
-    return "Other titles"
 def size_kind(i):
     f = ROOT / "applications" / i / "answers.yaml"
     m = re.search(r"expected_ctc:\s*['\"]?([\d.]+)", f.read_text()) if f.exists() else None
@@ -333,6 +283,12 @@ for name, key in funnel_groups:
         a[1] += 1; a[2] += heard(r); a[3] += r["status"] in ("interview", "offer")
     funnel["groups"].append(dict(name=name, rows=sorted(g.values(), key=lambda x: -x[1])))
 
+import learn as learning  # what the results say, the market, suggestions waiting for Abrar's yes
+try:
+    learned = learning.build()
+except (SystemExit, Exception) as e:  # a mistake in the learning files must never stop the page
+    learned = None
+    print(f"WARNING: Insights left out, fix this: {e}")
 from followups import queue as fu_queue  # follow-up engine: next step to reach a person for every sent job
 follow = [x for x in fu_queue() if x["step"] != "done"]
 
@@ -342,7 +298,7 @@ if (ROOT / "data/inbox.csv").exists():
     inbox_new = sum(1 for r in csv.DictReader(open(ROOT / "data/inbox.csv")) if r.get("status") == "new")
 
 data = json.dumps(dict(jobs=jobs, others=others, approved=approved, refs=refs, total=len(rows), date=date,
-                       all=all_jobs, people=people, events=events, runs=runs, replies=replies, sent=sent, funnel=funnel, follow=follow,
+                       all=all_jobs, people=people, events=events, runs=runs, replies=replies, sent=sent, funnel=funnel, follow=follow, learn=learned,
                        pause=pause, inbox=inbox_new, built=datetime.now(IST).strftime("%Y-%m-%d %H:%M")),
                   ensure_ascii=False).replace("<", "\\u003c")
 
@@ -629,6 +585,9 @@ a.kpi{text-decoration:none}
 .fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding:4px 16px 16px}
 .fun h3{font-size:12px;font-weight:600;color:var(--faint);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
 .fun table{width:100%;border-collapse:collapse;font-size:13px}.fun td,.fun th{padding:3px 4px;text-align:right}.fun td:first-child,.fun th:first-child{text-align:left}
+.sugs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;padding:4px 16px 16px}.sug{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:14px}.sug h3{font-size:15px;margin:0}.sug p{margin:0}.sug .acts{margin-top:auto;padding-top:6px}.sug .m{color:var(--mute)}
+.alert a{color:inherit}
+.lrn{padding:0 16px 12px;font-size:14px}.lrn>div{padding:10px 0;border-top:1px solid var(--line)}.lrn>div:first-child{border-top:0}.lrn p{margin:4px 0 0;color:var(--mute)}.lrn .chip,.sug .chip{align-self:flex-start;display:inline-block}
 .fun th{font-weight:500;color:var(--faint);font-size:11px}.fun .hi{color:var(--ok);font-weight:600}.fun .lo{color:var(--faint)}
 .fu{padding:4px 16px 16px}.fu .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.fu .chip{border:1px solid var(--line,#ddd);border-radius:999px;padding:3px 10px;font-size:12px}
 .fu table{width:100%;border-collapse:collapse;font-size:13px}.fu td{padding:5px 4px;border-top:1px solid var(--line,#eee);vertical-align:top}.fu .y{color:var(--acc);font-weight:600}.fu .lo{color:var(--faint)}
@@ -682,6 +641,12 @@ a.kpi{text-decoration:none}
 
 <section class="page" id="p-insights" aria-labelledby="t-insights" hidden>
   <div class="phead"><h1 id="t-insights">Insights</h1><p class="find" id="i-find"></p></div>
+  <section class="panel mb" aria-labelledby="h-sug"><div class="ph"><h2 id="h-sug">Suggested changes <span class="c" id="c-sug"></span></h2></div><p class="lede">What your results point to. Nothing changes until you approve it, and each change is checked after 3 weeks.</p><div class="sugs" id="sugs"></div></section>
+  <div class="two">
+    <section class="panel" aria-labelledby="h-lrn"><div class="ph"><h2 id="h-lrn">What it has learned</h2></div><div class="lrn" id="lrn"></div></section>
+    <section class="panel" aria-labelledby="h-rej"><div class="ph"><h2 id="h-rej">Why companies said no</h2></div><div class="lrn" id="rej"></div></section>
+  </div>
+  <section class="panel mb" aria-labelledby="h-mkt"><div class="ph"><h2 id="h-mkt">What jobs are asking for <span class="c" id="c-mkt"></span></h2></div><div class="fun" id="mkt"></div></section>
   <section class="panel mb" aria-labelledby="h-work"><div class="ph"><h2 id="h-work">What's working <span class="c" id="c-work"></span></h2></div><p class="lede">Only jobs that really went out. Heard back = any answer: interview, rejection or a reply. Green marks what gets answers well above the average.</p><div class="fun" id="work"></div></section>
   <div class="stats">
     <section class="panel st" aria-labelledby="h-week"><div class="ph" style="padding:0 0 8px"><h2 id="h-week">Jobs found per day</h2></div><div class="cols" id="perday"></div></section>
@@ -991,7 +956,7 @@ function route() {
   const a = $('tabs').querySelector('[aria-current]'); if (a) $('tabs').scrollLeft = a.offsetLeft - $('tabs').offsetLeft - 16;
 }
 function renderNav(need) {
-  const b = {approve: cntG(need, 'app') + cntG(need, 'ask'), outreach: cntG(need, 'mail') + cntG(need, 'li'), jobs: D.all.length};
+  const b = {approve: cntG(need, 'app') + cntG(need, 'ask'), outreach: cntG(need, 'mail') + cntG(need, 'li'), jobs: D.all.length, insights: sugOpen().length};
   $('tabs').innerHTML = PAGES.map(([k, l, ic]) => `<a href="#${k}"${page === k ? ' aria-current="page"' : ''}>${I(ic)}${l}${b[k] ? `<span class="bdg${k === 'jobs' ? ' q' : ''}">${b[k]}</span>` : ''}</a>`).join('');
 }
 function renderTop() {
@@ -1003,6 +968,7 @@ function renderTop() {
   const al = [];
   if (D.pause) al.push(`${I('pause')}Emails paused · ${esc(D.pause)}`);
   if (D.inbox) al.push(`${I('talk')}${D.inbox} new recruiter message${D.inbox > 1 ? 's' : ''} (Naukri + Gmail)`);
+  if (sugOpen().length) al.push(`${I('bolt')}<a href="#insights">${sugOpen().length} suggested change${sugOpen().length > 1 ? 's' : ''} to look at</a>`);
   if (hrs > 30 && ln) al.push(`${I('alert')}No night run in the last 30 hours. Is the laptop on at night?`);
   $('alerts').innerHTML = al.map(a => `<div class="alert">${a}</div>`).join('');
 }
@@ -1166,7 +1132,36 @@ function renderJobs() {
 }
 
 /* ---------- insights ---------- */
+const SUGS = () => (D.learn || {}).suggestions || [];
+const sugOpen = () => SUGS().filter(s => { const d = (decisions[s.id] || {}).decision; return (s.status === 'proposed' && !d) || (s.due && !['kept', 'undone'].includes(d)); });
+const SURE = {clear: ['Clear pattern', 'auto'], 'early sign': ['Early sign', 'br'], 'a test': ['Worth testing', 'em']};
+const sureChip = s => { const [l, c] = SURE[s] || [s, '']; return `<span class="chip ${c}">${esc(l)}</span>`; };
+function sugHtml(s) {
+  const d = (decisions[s.id] || {}).decision, b = (v, l, c) => `<button class="b ${c || ''}" data-id="${esc(s.id)}" data-d="${v}">${l}</button>`;
+  let foot;
+  if (s.status === 'active') foot = ['kept', 'undone'].includes(d) ? `<div class="state"><span>${d === 'kept' ? 'Keeping it ✓' : 'Will be undone'}</span></div>` : `<p class="m">${esc(s.progress || '')}</p>` + (s.due ? `<div class="acts">${b('kept', 'Keep it', 'ok')}${b('undone', 'Undo it')}</div>` : `<p class="m">Running since ${esc(fday(s.active_since))}. First check ${esc(fday(s.check_on))}.</p>`);
+  else if (d === 'approved' || d === 'skipped') foot = `<div class="state"><span>${d === 'approved' ? 'Approved ✓ Starts with the next run' : 'Not doing this'}</span>${b('', 'Change my mind')}</div>`;
+  else foot = `<div class="acts">${b('approved', 'Approve', 'ok')}${b('skipped', 'Not now')}</div>`;
+  return `<article class="sug">${sureChip(s.strength)}<h3>${esc(s.title)}</h3><p class="m">${esc(s.why)}</p><p><b>What changes:</b> ${esc(s.change)}</p>${foot}</article>`;
+}
+function renderLearned() {
+  const L = D.learn; if (!L) return;
+  const show = SUGS().filter(s => ['proposed', 'active'].includes(s.status)), open = sugOpen().length;
+  $('c-sug').textContent = open ? `${open} waiting for you` : '';
+  $('sugs').innerHTML = show.map(sugHtml).join('') || none('No suggestions right now. New ones appear when the results point to something.');
+  $('lrn').innerHTML = `<div>${L.ready} of ${L.sent} applications are old enough to judge (10 days). ${L.answered} of those got an answer.</div>`
+    + L.findings.map(f => `<div>${sureChip(f.sure)}<p>${esc(f.text)}</p></div>`).join('') + L.attention.map(a => `<div><span class="chip br">Needs a look</span><p>${esc(a.text)}</p></div>`).join('')
+    + (L.lessons.length ? `<div><b>Lessons from the runs</b>${L.lessons.slice().reverse().slice(0, 6).map(x => `<p>${esc(x.lesson)}</p>`).join('')}</div>` : '');
+  $('rej').innerHTML = (L.quick[1] ? `<div>${L.quick[0]} of ${L.quick[1]} rejections came within 3 days. That usually means a first filter, not a close look at your work. Companies rarely say why, so these are possible reasons.</div>` : '')
+    + (L.rejections.map(r => `<div><b>${esc(r.company)}</b> · ${esc(r.title)}${r.own ? ' <span class="chip">You applied yourself</span>' : ''}${r.why.filter(w => w[0] !== 'Clue').map(w => `<p>${esc(w[0])}: ${esc(w[1])}</p>`).join('') || '<p>No clear reason in the posting.</p>'}</div>`).join('') || none('No rejections recorded.'));
+  const m = L.market, tb = (h, hd, rs) => `<div><h3>${esc(h)}</h3><table><tr>${hd.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${rs}</table></div>`;
+  $('c-mkt').textContent = `${m.now} jobs found in the last 7 days, ${m.before} the week before`;
+  $('mkt').innerHTML = m.groups.map(g => tb(g.name, ['', 'This week', 'Week before'], g.rows.map(([k, a, b]) => `<tr><td>${esc(k)}</td><td>${a}</td><td class="lo">${b}</td></tr>`).join(''))).join('')
+    + tb(`Skills in ${m.read} postings (30 days)`, ['', 'Asked', 'On your resume'], m.skills.slice(0, 14).map(([k, n, h]) => `<tr><td>${esc(k)}</td><td>${n}</td><td class="${h ? 'hi' : 'lo'}">${h ? 'Yes' : 'No'}</td></tr>`).join(''))
+    + tb('Outreach', ['', 'Sent', 'Replied'], L.outreach.map(([k, a, b]) => `<tr><td>${esc(k)}</td><td>${a}</td><td class="${b ? 'hi' : 'lo'}">${b}</td></tr>`).join(''));
+}
 function renderInsights() {
+  renderLearned();
   $('i-find').innerHTML = finding() || 'The numbers fill in as applications get answers.';
   const bars = (el, pairs, color, attr) => { const mx = Math.max(1, ...pairs.map(p => p[1]));
     $(el).innerHTML = pairs.map(([l, v]) => `<${attr ? `button class="bar fbtn" ${attr}="${esc(l)}"` : 'div class="bar"'}><span>${esc(l)}</span><span class="tr"><i style="width:${v / mx * 100}%${color ? ';background:' + color : ''}"></i></span><b>${v}</b></${attr ? 'button' : 'div'}>`).join(''); };

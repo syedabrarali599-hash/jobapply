@@ -27,6 +27,8 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `data/blocked_sites.yaml` | Sites that block the cloud: the morning run skips them until their `retest` date |
 | `scripts/followups.py` | Follow-up queue: next step to reach a person for every applied job (find / prepare / you / waiting / next); morning run works it, review page shows it |
 | `scripts/status.py` | The one way to change a job's or `ref-*` person's status: `python3 scripts/status.py <id> <status> --note/--proof/--at/--set`. Writes the csv row, job.md log, meta.yaml and submitted.yaml together, checks the YAML, refuses `applied` without proof. |
+| `scripts/learn.py` | The learning step: what gets answers, why companies say no, what the market asks for, what went quiet. `brief` at the start of every run, `save` at the end, `lesson` for something new. No tokens |
+| `data/suggestions.yaml`, `data/lessons.csv`, `data/learning_log.json` | Suggested changes (Abrar approves each on the Insights page), lessons from runs, numbers after each run |
 | `docs/night-run/` | Copy of the night run's rules (they run from `~/.claude/scheduled-tasks/night-login-applications/` and `~/.jobapply_night/rules/` on the Mac). After changing those: `scripts/night_gate.sh save-rules` |
 | `scripts/notify.sh` | Phone alert via the ntfy app: `scripts/notify.sh "msg" [high]`. Topic is private, in `~/.jobapply_night/ntfy_topic` (never in this public repo) |
 | `applications/<id>/submitted.yaml` | What was entered on a submitted form: every question as worded and the exact answer, plus confirmation. Written by `submit_form.js --submit` and by the night run before each Submit; shown on the review page as "What I entered" (Abrar asked 2026-12-13) |
@@ -78,6 +80,7 @@ Everything that enters a session is re-sent on every later step, so keep session
 | Doing this | Read first, in full |
 |---|---|
 | The morning run (scheduled or by hand), finding/verifying/scoring/preparing jobs, the review page, submitting approved jobs, the night run's rules | `docs/runbook/daily-run.md` |
+| The Monday learning review, writing or applying a suggested change, "why no replies?" questions | `docs/runbook/learning.md` |
 | Any email (hiring-post, follow-up, recruiter, referral, studio, agency), referrals, outreach people, LinkedIn cards, Gmail safety | `docs/runbook/outreach.md` |
 
 The morning run reads BOTH files before step 1 and follows them fully ("never skip a step").

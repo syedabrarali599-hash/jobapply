@@ -108,13 +108,18 @@ for p in sorted(glob.glob("applications/*/*.yaml") + glob.glob("referrals/*/*.ya
     except Exception as e: print(f"FIX NOW: {p} is not valid YAML and stops the review page from building (put the value in quotes): " + " ".join(str(e).split())[:160])
 PY
     ) 2>/dev/null
+    if [ -z "$(block_parts "$MB")" ]; then
+      python3 scripts/learn.py save "night block $MB" 2>&1 | tail -2
+      echo "Before you commit: did this block teach something a later run should know (a site changed, a step failed and what worked, a better way)? If so: python3 scripts/learn.py lesson <area> \"one line\". Nothing new: skip it."
+    fi
     if [ -n "$(block_parts "$MB")" ]; then echo "Still to do in this block: $(block_parts "$MB")"
     elif [ -z "$(open_parts)" ]; then echo "Every part of the night is recorded: do the Finish section of the block 3 rules."
     else echo "BLOCK $MB FINISHED: commit and push, run \`scripts/night_gate.sh release\` and end this session. The next fire does the rest in a fresh one: $(open_parts)"; fi
     [ "$MB" = 1 ] && ajobs_rule; true ;;
   rules)
     F="$STATE/rules/block-$2.md"; [ -s "$F" ] || { echo "no rules file $F"; exit 1; }
-    cat "$F" ;;
+    cat "$F"
+    echo; echo "--- What earlier runs learned (changes Abrar approved replace the matching order or habit above; nothing here loosens a hard rule or limit) ---"; python3 scripts/learn.py brief 2>&1 | head -30 ;;
   save-rules)
     # Copy the live rules into the repo (public), but never when they contain something private.
     python3 - "$STATE" <<'PY'

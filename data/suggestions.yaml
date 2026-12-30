@@ -1,0 +1,27 @@
+- id: sug-linkedin-first
+  title: Put LinkedIn jobs first
+  why: Jobs found on LinkedIn answered 6 of 13 times, including both interviews. All other sources together answered 1 of 37.
+  change: In the morning run, search LinkedIn 5 pages deep instead of 3 and prepare good LinkedIn jobs before jobs from other sites. When a job found elsewhere is also on LinkedIn, use the LinkedIn posting. Still at most a few LinkedIn applications a day, a few minutes apart.
+  undo: Go back to 3 pages and prepare jobs by match score only.
+  area: sources
+  strength: clear
+  status: proposed
+  created: 2026-12-31
+- id: sug-degree-must
+  title: Ask you before preparing jobs that require a design degree
+  why: Both jobs that required a design degree (Deloitte and Quin) said no within 3 days. Your degree is in engineering. It is only two cases, so this is an early sign.
+  change: When a posting says a design degree is a must, don't prepare it. Leave it in Jobs found with the note "needs a design degree", so you can still tap Prepare. Postings that only prefer a degree, or accept equal experience, go ahead as normal.
+  undo: Prepare these jobs like any other.
+  area: applying
+  strength: early sign
+  status: proposed
+  created: 2026-12-31
+- id: sug-named-people
+  title: Email real people before shared inboxes
+  why: 17 emails to shared inboxes such as hr@ or careers@ got no reply, and one bounced. Only 6 emails went to a named person, also with no reply yet, so this is a test and not a proven fix.
+  change: Of the 5 emails a night, send those to a named person first, and at most 2 to shared inboxes. The 5 a night limit, public addresses only and never the same address twice all stay.
+  undo: Send approved emails oldest first, whoever they go to.
+  area: outreach
+  strength: a test
+  status: proposed
+  created: 2026-12-31

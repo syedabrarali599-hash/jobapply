@@ -68,7 +68,8 @@ strong, concrete reason (a hard rule forbids it, a limit is reached, a site bloc
 exists); "to save time" or "nothing new" is never one. Write each skipped step and its reason in the commit
 message and in the final reply.
 
-1. Setup: `cd` into the repo, `npm install`.
+1. Setup: `cd` into the repo, `npm install`. Then `python3 scripts/learn.py brief`: what earlier runs learned and the changes
+   Abrar approved; follow them. On **Mondays** also do the weekly review in `docs/runbook/learning.md` (after step 2, before searching).
 2. **Collect decisions**: `db_list` slug `eb426da7-3953-4b57-aec9-0b2de8942d31`, collection `decisions`.
    `approved` on a job that was never prepared (status `found`, `shortlisted`, `unverified` or `skipped`: Abrar
    tapped Approve in the Applications page's "Jobs found" panel, set 2026-12-27) = his approval as is, whatever
@@ -76,6 +77,9 @@ message and in the final reply.
    was approved from Jobs found), set status `approved` and submit it in step 6 with no second review. Hard rules
    still stop it (pay below his floor, Enspirit, a question answers.yaml doesn't cover): then tell Abrar.
    Keep that decision doc (the page shows it under "Being submitted").
+   Docs `sug-*` are his answers to suggested changes: `python3 scripts/learn.py decide <sug-id> <decision>` for each, then do what it
+   prints (idempotent; leave the doc). At the end of the run, before the page is built and committed: `python3 scripts/learn.py save "morning"`, and one
+   `learn.py lesson` if the run taught something new.
    Write each with `python3 scripts/status.py <id> <status> --note/--proof` (never edit statuses by hand; it logs to job.md too): `approved` → status `approved`, `applied` → `applied`
    (log the date in job.md), `skipped` → `skipped`,
    `prepare` → prepare that job in step 5 (also for a `found`, `unverified` or `skipped` job: Abrar tapped

@@ -1,0 +1,17 @@
+[
+ {
+  "t": "2026-12-31 03:47",
+  "run": "setup",
+  "sent": 80,
+  "ready": 50,
+  "heard": 9,
+  "interviews": 2,
+  "findings": [
+   "Where the job was found: LinkedIn [clear, better]",
+   "Title: UI/UX Designer [early sign, worse]",
+   "Project shown first: bmi [early sign, worse]"
+  ],
+  "emails": 32,
+  "replies": 0
+ }
+]

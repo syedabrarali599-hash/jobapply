@@ -12,7 +12,7 @@
 
 Matching ignores case. Output is one short line per row (id | company | title/name | status | notes cut to 90 chars);
 `id` prints the full row. Add --full to any command to print full rows.
-Read only: to change a row, edit the file (or use Python csv) as before.
+Read only: change a status with scripts/status.py; add new rows with Python csv.
 """
 import csv, glob, os, sys
 
