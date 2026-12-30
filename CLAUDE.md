@@ -97,6 +97,8 @@ never the same address twice, pause 3 days on any bounce (details: outreach.md "
   role is dashboard- or data-heavy.
 - Use the UX terms recruiters search for wherever they are true for the work (information architecture, progressive disclosure, visual hierarchy,
   cognitive load, usability testing, time on task, semantic tokens, design QA), first the ones the posting uses. Abrar asked 2026-12-28. Never user interviews.
+- Portfolio link (Abrar, 2026-12-31): always https://syed-abrar.vercel.app, on resumes, forms, emails and LinkedIn messages. The old
+  syedabrar.framer.website stays online for what was already sent, but never goes on anything new. If an older draft still has it, change it before sending.
 - Keep to one page. Check the rendered PDF.
 - Attach the copy named after Abrar, never `resume.pdf`: `render.js` writes `Syed_Abrar_Ali_Resume.pdf` /
   `Syed_Abrar_Ali_Cover_Letter.pdf` next to `resume.pdf` / `cover_letter.pdf` (recruiters see the file name; Abrar 2026-12-17).

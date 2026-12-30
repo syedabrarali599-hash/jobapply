@@ -30,3 +30,4 @@
 - 2026-12-28: night run: Shine shows 'You already applied to this job'. Checking Gmail for the confirmation.
 - 2026-12-28: Gmail: Shine's 21 Dec applications email doesn't list HireDesigners; no proof found, so it stays approved. If you applied earlier yourself, tap Submitted.
 - 2026-12-30: night run: Gmail search 'HireDesigners' finds no confirmation (only an old 2023 Indeed feed). Shine says already applied, so nothing to fill; stays approved. If you applied yourself, tap Submitted on the review page.
+- 2026-12-31: portfolio link changed to syed-abrar.vercel.app; resume and cover letter re-rendered. Any copy in ~/Downloads and the review page PDFs are the older ones: upload these again.

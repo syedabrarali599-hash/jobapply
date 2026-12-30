@@ -6,10 +6,10 @@ Job: https://www.linkedin.com/jobs/view/4499824457
 Hi Prachet, I'm a product designer in Hyderabad and I just applied for the Senior Product Designer role at coursefinder.ai. I'd love to connect with you.
 
 ## No note
-Hi Prachet, thanks for connecting. I applied for the Senior Product Designer (UI/UX) role at coursefinder.ai on 14 Dec. I'm a product designer at Enspirit in Hyderabad, 3 years in. Portfolio: https://syedabrar.framer.website
+Hi Prachet, thanks for connecting. I applied for the Senior Product Designer (UI/UX) role at coursefinder.ai on 14 Dec. I'm a product designer at Enspirit in Hyderabad, 3 years in. Portfolio: https://syed-abrar.vercel.app
 
 ## After accept
-Thanks for accepting, Prachet. I applied for the Senior Product Designer role at coursefinder.ai (https://www.linkedin.com/jobs/view/4499824457) on 14 Dec. A platform that matches students with courses is close to Seeneemaa, a project I did at Enspirit that connects casting teams with actors and performers. I owned it end to end, both the user and admin sides, and reworked the client's early screens into cleaner flows with fewer clicks. Portfolio: https://syedabrar.framer.website. Would you be open to a quick chat, or pointing me to whoever is hiring for this role? I can join by early January.
+Thanks for accepting, Prachet. I applied for the Senior Product Designer role at coursefinder.ai (https://www.linkedin.com/jobs/view/4499824457) on 14 Dec. A platform that matches students with courses is close to Seeneemaa, a project I did at Enspirit that connects casting teams with actors and performers. I owned it end to end, both the user and admin sides, and reworked the client's early screens into cleaner flows with fewer clicks. Portfolio: https://syed-abrar.vercel.app. Would you be open to a quick chat, or pointing me to whoever is hiring for this role? I can join by early January.
 
 ## Referral blurb
 Syed Abrar Ali, Product Designer in Hyderabad, 3 years at Enspirit.

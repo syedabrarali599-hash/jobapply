@@ -6,10 +6,10 @@ Job: https://www.naukri.com/job-listings-ux-and-ui-designer-tata-consultancy-ser
 Hi Geetha, I'm a UI/UX designer in Hyderabad too. I've applied for a UX and UI Designer role at TCS (mobile gaming) and would love to connect with a designer there.
 
 ## No note
-Hi Geetha, thanks for connecting. I've applied on Naukri for the UX and UI Designer role at TCS, the mobile gaming one. I'm at Enspirit now, 3 years in UI/UX. My work: https://syedabrar.framer.website
+Hi Geetha, thanks for connecting. I've applied on Naukri for the UX and UI Designer role at TCS, the mobile gaming one. I'm at Enspirit now, 3 years in UI/UX. My work: https://syed-abrar.vercel.app
 
 ## After accept
-Thanks, Geetha. The TCS role I applied for is UX and UI Designer, mobile gaming and esports: https://www.naukri.com/job-listings-ux-and-ui-designer-tata-consultancy-services-hyderabad-bengaluru-6-to-9-years-211226021520. My closest work is Seeneemaa, a film industry talent platform I designed end to end with a dark, spotlight look, and a mobile-first flow for Nike. Portfolio: https://syedabrar.framer.website. Does TCS take internal referrals for this, and would you be open to referring me?
+Thanks, Geetha. The TCS role I applied for is UX and UI Designer, mobile gaming and esports: https://www.naukri.com/job-listings-ux-and-ui-designer-tata-consultancy-services-hyderabad-bengaluru-6-to-9-years-211226021520. My closest work is Seeneemaa, a film industry talent platform I designed end to end with a dark, spotlight look, and a mobile-first flow for Nike. Portfolio: https://syed-abrar.vercel.app. Does TCS take internal referrals for this, and would you be open to referring me?
 
 ## Referral blurb
 Syed Abrar Ali, UI/UX designer in Hyderabad, 3 years at Enspirit.

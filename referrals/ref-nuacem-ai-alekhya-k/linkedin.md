@@ -6,10 +6,10 @@ Job: https://in.indeed.com/viewjob?jk=682529da6f8743df
 Hi Alekhya, I'm a UI/UX designer in Hyderabad and I applied for the UI/UX Designer role at Nuacem AI this week. Happy to connect.
 
 ## No note
-Hi Alekhya, thanks for connecting. I applied for the UI/UX Designer role at Nuacem AI on 17 Dec. I'm a UI/UX designer at Enspirit in Hyderabad, 3 years in. Portfolio: https://syedabrar.framer.website
+Hi Alekhya, thanks for connecting. I applied for the UI/UX Designer role at Nuacem AI on 17 Dec. I'm a UI/UX designer at Enspirit in Hyderabad, 3 years in. Portfolio: https://syed-abrar.vercel.app
 
 ## After accept
-Thanks for accepting, Alekhya. I applied for the UI/UX Designer role at Nuacem AI on 17 Dec. Since your product is AI-first, the closest thing I've done is Baseline at Enspirit: a design system that AI agents use to build screens in our own style, now used on an internal project. I've also designed Nike's athlete flow and its admin platform. Portfolio: https://syedabrar.framer.website. Could you let me know if my profile fits, or who I should speak to about the role? I can join by early January.
+Thanks for accepting, Alekhya. I applied for the UI/UX Designer role at Nuacem AI on 17 Dec. Since your product is AI-first, the closest thing I've done is Baseline at Enspirit: a design system that AI agents use to build screens in our own style, now used on an internal project. I've also designed Nike's athlete flow and its admin platform. Portfolio: https://syed-abrar.vercel.app. Could you let me know if my profile fits, or who I should speak to about the role? I can join by early January.
 
 ## Referral blurb
 Syed Abrar Ali, UI/UX designer in Hyderabad, 3 years at Enspirit.

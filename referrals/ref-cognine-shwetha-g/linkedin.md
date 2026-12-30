@@ -6,10 +6,10 @@ Job: https://www.linkedin.com/jobs/view/4501480595
 Hi ShweTha, I've applied for the UX Designer role at Cognine through your Keka page. I'm a UI/UX designer in Hyderabad with 3 years of experience and can join in 15-20 days. Would be glad to connect.
 
 ## No note
-Hi ShweTha, thanks for connecting. I applied for the UX Designer role at Cognine on your Keka careers page. I'm a UI/UX designer at Enspirit, Hyderabad. Portfolio: https://syedabrar.framer.website
+Hi ShweTha, thanks for connecting. I applied for the UX Designer role at Cognine on your Keka careers page. I'm a UI/UX designer at Enspirit, Hyderabad. Portfolio: https://syed-abrar.vercel.app
 
 ## After accept
-Thanks, ShweTha. A little about me for the UX Designer role: 3 years at Enspirit, working on business apps and dashboards. For BMI I designed a royalty dashboard and the design system behind it. Portfolio: https://syedabrar.framer.website. Could you tell me if my application reached the right person, and what the next step is? I can share my resume here too.
+Thanks, ShweTha. A little about me for the UX Designer role: 3 years at Enspirit, working on business apps and dashboards. For BMI I designed a royalty dashboard and the design system behind it. Portfolio: https://syed-abrar.vercel.app. Could you tell me if my application reached the right person, and what the next step is? I can share my resume here too.
 
 ## Referral blurb
 Syed Abrar Ali, UI/UX designer in Hyderabad, 3 years at Enspirit.

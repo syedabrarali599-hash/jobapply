@@ -12,7 +12,7 @@ I looked through your products, like piHappiness and piCRM. Business software wi
 
 I've been a UI/UX designer at Enspirit in Hyderabad for 3 years, working from wireframes to developer handoff. I can join within 15-20 days. Could you forward this to the person handling the role?
 
-Portfolio: https://syedabrar.framer.website
+Portfolio: https://syed-abrar.vercel.app
 Resume attached.
 
 Thanks,

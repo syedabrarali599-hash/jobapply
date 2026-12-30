@@ -12,7 +12,7 @@ Your site talks about lining up business, user experience and technical design f
 
 I'm a UI/UX designer in Hyderabad with 3 years of experience, and I can join within 15-20 days. Is the role still open, and who would be the right person to talk to?
 
-Portfolio: https://syedabrar.framer.website
+Portfolio: https://syed-abrar.vercel.app
 Resume attached.
 
 Thanks,

@@ -6,10 +6,10 @@ Job: (no open role; their careers page: https://f1studioz.com)
 Hi Dhayan, I'm a UI/UX designer in Hyderabad. I read your interview on f1studioz turning 13 and designing UX for AI. I've been building an AI-driven design system at work, so it hit home. Would be glad to connect.
 
 ## No note
-Hi Dhayan, thanks for connecting. I'm a UI/UX designer at Enspirit in Hyderabad, 3 years in, mostly enterprise and client product work. Portfolio: https://syedabrar.framer.website
+Hi Dhayan, thanks for connecting. I'm a UI/UX designer at Enspirit in Hyderabad, 3 years in, mostly enterprise and client product work. Portfolio: https://syed-abrar.vercel.app
 
 ## After accept
-Thanks for accepting, Dhayan. Your point about designing AI products that anticipate what users need stuck with me. At Enspirit I built Baseline, a design system an AI agent uses to make screens in our own style: a Figma library, matching coded components and docs that tell the agent how to use each one. I've also built a Tonic + MUI design system for BMI's royalty dashboard. I sent my resume to your job enquiries inbox on 15 Dec. Portfolio: https://syedabrar.framer.website. Would you be open to a quick chat, or pointing me to the right person for design hiring? I can join by early January.
+Thanks for accepting, Dhayan. Your point about designing AI products that anticipate what users need stuck with me. At Enspirit I built Baseline, a design system an AI agent uses to make screens in our own style: a Figma library, matching coded components and docs that tell the agent how to use each one. I've also built a Tonic + MUI design system for BMI's royalty dashboard. I sent my resume to your job enquiries inbox on 15 Dec. Portfolio: https://syed-abrar.vercel.app. Would you be open to a quick chat, or pointing me to the right person for design hiring? I can join by early January.
 
 ## Referral blurb
 Syed Abrar Ali, UI/UX designer in Hyderabad, 3 years at Enspirit (client work).

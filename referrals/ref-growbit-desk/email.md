@@ -12,7 +12,7 @@ Your posting asks for original product design and not templates, across apps, da
 
 I'm in Hyderabad, have 3 years of experience and can join within 15-20 days. Happy to walk you through any of these projects.
 
-Portfolio: https://syedabrar.framer.website
+Portfolio: https://syed-abrar.vercel.app
 Resume attached.
 
 Thanks,

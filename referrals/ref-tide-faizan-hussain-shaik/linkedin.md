@@ -6,10 +6,10 @@ Job: https://job-boards.greenhouse.io/tide/jobs/8203048003
 Hi Faizan, I'm a UI/UX designer in Hyderabad too, 3 years at Enspirit. I've just applied for the Product Designer opening at Tide (Lead, open to Senior) and would love to connect with someone who designs there.
 
 ## No note
-Hi Faizan, thanks for connecting. I've just applied for the Lead Product Designer opening at Tide, the one that's also open to Senior level. I'm a UI/UX designer at Enspirit in Hyderabad. My work: https://syedabrar.framer.website
+Hi Faizan, thanks for connecting. I've just applied for the Lead Product Designer opening at Tide, the one that's also open to Senior level. I'm a UI/UX designer at Enspirit in Hyderabad. My work: https://syed-abrar.vercel.app
 
 ## After accept
-Thanks, Faizan. This is the role I applied for: https://job-boards.greenhouse.io/tide/jobs/8203048003. The closest thing I've done is Encore, a corporate travel platform with an admin side and an employee side; I designed the iOS app, which is live, and the desktop dashboard. Portfolio: https://syedabrar.framer.website. If it looks like a fit to you, would you be open to referring me, or telling me who handles design hiring in Hyderabad?
+Thanks, Faizan. This is the role I applied for: https://job-boards.greenhouse.io/tide/jobs/8203048003. The closest thing I've done is Encore, a corporate travel platform with an admin side and an employee side; I designed the iOS app, which is live, and the desktop dashboard. Portfolio: https://syed-abrar.vercel.app. If it looks like a fit to you, would you be open to referring me, or telling me who handles design hiring in Hyderabad?
 
 ## Referral blurb
 Syed Abrar Ali, UI/UX designer in Hyderabad, 3 years at Enspirit.

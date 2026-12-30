@@ -12,7 +12,7 @@ I saw that you build AI-led products for enterprises. At Enspirit I built Baseli
 
 I also design enterprise dashboards and admin tools, including BMI's royalty dashboard. I have 3 years of experience, I'm based in Hyderabad, and I can join within 15-20 days.
 
-Portfolio: https://syedabrar.framer.website
+Portfolio: https://syed-abrar.vercel.app
 Resume attached.
 
 Thanks,

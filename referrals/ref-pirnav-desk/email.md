@@ -12,7 +12,7 @@ The role covers web and mobile, from research to developer handoff. The closest 
 
 I have 3 years of experience, which is less than the 5 you ask for, but I've owned projects end to end and led client calls. I'm in Hyderabad and can join within 15-20 days. Would you be open to a short call?
 
-Portfolio: https://syedabrar.framer.website
+Portfolio: https://syed-abrar.vercel.app
 Resume attached.
 
 Thanks,
