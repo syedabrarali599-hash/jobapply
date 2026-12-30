@@ -35,3 +35,5 @@
 
 ## Outreach
 - After approval (see docs/runbook/outreach.md).
+- 2026-12-31: email scheduled to careers@codeleapsolutions.com for 2026-12-31 09:52 IST
+- Follow-up due: 2027-01-06
