@@ -21,24 +21,21 @@ Date of birth is kept only on this Mac, in `profile/private.yaml` (gitignored, s
   "St. Marys College of Engineering & Technology", 2017-2020)
 
 ## Long bio (About me)
-I'm Syed Abrar Ali, a UI/UX and Product Designer based in Hyderabad, India. I enjoy turning
-complex ideas, requirements and workflows into clear, intuitive digital experiences. My work spans
-product design, UX, interface design, design systems, dashboards, responsive websites and
-multi-role platforms, for brands and businesses including Nike and BMI. I work closely with
-developers, stakeholders and clients, from understanding requirements and exploring concepts to
-refining interfaces and preparing designs for development. I'm especially interested in
-simplifying complicated workflows, building scalable design systems, and using AI to improve the
-design process through rapid prototyping and reusable systems.
+I'm Syed Abrar Ali, a UI/UX and Product Designer based in Hyderabad, India. I like complex products: dense
+dashboards, multi-role platforms, flows with too many steps. I work out what people are trying to get done, map the
+flow, and decide what stays and what has to go. My work covers mobile apps, web apps, dashboards, design systems and
+websites, for clients including Nike and BMI. I design in Figma, and I don't stop there: with Claude Code connected to
+tools like Figma, I turn my designs into working websites and UI. AI helps me move faster, but the design decisions
+are mine. I work closely with developers and clients, from the first requirement to the shipped screen.
 
 ## Short bio
-I'm Syed Abrar Ali, a UI/UX and Product Designer based in Hyderabad, India. I design intuitive
-digital experiences, simplify complex workflows and build scalable design systems. My work
-includes enterprise platforms, dashboards, customer-facing products and responsive websites, and
-I'm interested in combining thoughtful UX, strong visual design and AI-assisted workflows.
+I'm Syed Abrar Ali, a UI/UX and Product Designer based in Hyderabad, India. I untangle complex workflows, design them
+in Figma, and bring them to life in code with Claude Code. My work includes apps, dashboards, design systems and
+websites for clients like Nike and BMI. AI makes me faster; the design decisions stay mine.
 
 ## One line
-UI/UX and Product Designer from Hyderabad, focused on intuitive experiences, simpler workflows and
-scalable design systems.
+UI/UX and Product Designer from Hyderabad who untangles complex products, designs them in Figma and brings them to life
+in code with Claude Code.
 
 ## Interests (for "areas of interest" fields)
 UI/UX and product design · interaction design · design systems and component libraries · Figma

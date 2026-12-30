@@ -104,6 +104,19 @@ never the same address twice, pause 3 days on any bounce (details: outreach.md "
   `Syed_Abrar_Ali_Cover_Letter.pdf` next to `resume.pdf` / `cover_letter.pdf` (recruiters see the file name; Abrar 2026-12-17).
   `submit_form.js` picks the named copy itself. Keep `resume.pdf` as the internal name (review assets use it).
 
+## How Abrar is presented (set by Abrar 2026-12-31; applies to everything: resumes, emails, cover letters, form answers, bios, portfolio)
+
+**A designer who untangles complex products, designs them in Figma, and brings them to life in real code with Claude Code. AI gives speed; he makes the decisions.**
+1. Complex problems first: he understands complex flows and multi-role products and makes them simple.
+2. Taste and experience: 3 years of designing real products in Figma. He is a designer, never "an AI designer" or a developer.
+3. Goes past the mockup: turns his designs into working websites and UI with Claude Code, with MCP connections to tools like Figma.
+4. He decides what stays, what goes and when it's ready. Never write it so that AI sounds like the one designing.
+- Show it with proof, don't claim it: BookMyCA (designed in Figma, built with Claude, live), Baseline (design system AI agents build from),
+  his portfolio (built in code with Claude Code). Never write "stands out from other designers", "great taste" or "AI expert".
+- How much: the resume summary and AI Tools line always carry it. In emails, cover letters and answers one natural sentence is enough;
+  give it more room when the posting mentions AI, prototyping in code, startups or websites. The matching project still leads.
+- Limits: say "built with Claude" / "with Claude Code". Never claim hand-written code, production engineering, a programming language, or MCP servers he built himself.
+
 ## Matching projects (set by Abrar 2026-12-12)
 
 Every application text points to the project of Abrar's that is closest to what the company does,

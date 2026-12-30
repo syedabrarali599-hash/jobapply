@@ -2,10 +2,13 @@
 
 Facts Abrar provided on 2026-12-09. Use them for any form or interview question about AI tools,
 together with `profile/resume.yaml`. Pick the 1–2 examples that fit the role best. Don't add numbers
-or claims that aren't written here. Tools: **Claude, ChatGPT, Figma AI**.
+or claims that aren't written here. Tools: **Claude (including Claude Code with MCP connections), ChatGPT, Figma AI**.
 
-Core stance: *AI helps me explore possibilities and work faster, but I keep control of the design
-decisions and the final output.*
+Core stance: *AI helps me explore possibilities and work faster, but I keep control of the decisions and the final output.*
+
+How he works with AI (Abrar, 2026-12-31): he designs in Figma, then uses Claude Code to turn the designs into working code. Several MCP
+connections link Claude to his tools (Figma is the confirmed example; also an Ultramock server for product videos). He decides what
+stays, what goes and what ships. Proof: BookMyCA (live), Baseline, and his own portfolio, https://syed-abrar.vercel.app.
 
 ## Claude
 

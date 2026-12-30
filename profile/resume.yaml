@@ -28,8 +28,8 @@ summary: >-
   UI/UX and Product Designer with 3 years of experience in User Experience (UX) and
   User Interface (UI) design across web apps, mobile-first consumer flows, websites,
   a corporate travel platform and enterprise dashboards, with clients including Nike and BMI. Turns complex
-  workflows into clear, accessible (WCAG), developer-ready interfaces and builds design systems
-  (design tokens, Figma Variables, component libraries).
+  workflows into clear, accessible (WCAG) interfaces, builds design systems (design tokens, Figma Variables,
+  component libraries), and brings Figma designs to life as working websites and UI with Claude Code.
 
 experience:
   - title: UI/UX Designer
@@ -121,7 +121,7 @@ skills:
   - group: Tools
     items: [Figma (Variables, Auto Layout, Components, Variants, Prototypes), FigJam, Miro, Framer, Spline, Photoshop, Illustrator, Lottie]
   - group: AI Tools
-    items: [Claude, ChatGPT, Figma AI]
+    items: [Claude Code, Claude, MCP connections (Figma), ChatGPT, Figma AI]
 
 education:
   - degree: B.Tech, Mechanical Engineering
