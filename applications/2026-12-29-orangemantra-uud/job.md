@@ -32,3 +32,5 @@
 ## Outreach
 - After approval (see docs/runbook/outreach.md).
 - 2026-12-31: night run opened the Instahyre listing: OrangeMantra UI/UX Designer is in Noida, 5-9 yrs. Not Hyderabad, so skipped (not filled).
+- 2026-12-31: correction: Instahyre has two OrangeMantra UI/UX Designer cards; the Hyderabad one (3-7 yrs, Adobe XD/Figma/Illustrator/Photoshop/Sketch) is this job, so the skip above is undone. Status back to approved.
+- 2026-12-31: night run opened the apply page (orange-mantra.greythr.com/hire/jobs/uiux-designer_hyderabad_motherson, Job ID 1064): Job Type is Contract (UI/UX Designer_Hyderabad_Motherson, 3-7 yrs). You want full-time only, so it was NOT filled. Stays approved: tap Skip on the review page, or tell me to fill it anyway.
