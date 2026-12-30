@@ -1,6 +1,6 @@
 # iPrism Technologies: UI Designer
 
-- **Status:** prepared (email, waiting for Approve)
+- **Status:** approved (email, waiting for Approve)
 - **Score:** 58/100 (scored from limited details)
 - **Location:** Hyderabad · Not stated
 - **Posted:** Not dated (Indeed; may be 30+ days old) · **Experience asked:** Not shown · **Salary:** Not disclosed
@@ -24,6 +24,7 @@
 ## Application log
 - 2026-12-28: Abrar approved it in "Jobs found" on the review page (tapped 2026-12-27: prepare and submit, no second review). Prepared by the morning run.
 - 2026-12-28: browser job: the night run reads the posting first (live, under 8 yrs, pay 6 LPA or more), then fills it; Abrar presses Submit.
+- 2026-12-30: Approve collected (tapped 29 Dec); email job, night run sends it from Gmail.
 
 ## Outreach
 - searched 2026-12-28: careers page blocks the cloud (403), no public email found; nobody added

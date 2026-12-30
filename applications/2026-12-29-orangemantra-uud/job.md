@@ -1,6 +1,6 @@
 # OrangeMantra: UI/UX Designer
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 80/100 (role_fit 28, skills_and_domain 21, seniority_fit 15, location_fit 8, pay_fit 5, company_and_freshness 3)
 - **Location:** Hyderabad · Not stated
 - **Posted:** Instahyre, seen 2026-12-29 · **Experience asked:** 3-7 yrs · **Salary:** Not stated
@@ -27,6 +27,7 @@
 
 ## Application log
 - 2026-12-29: found by the night run on Instahyre (2026-12-29), scored from its notes and prepared by the morning run. Confirm it is a Hyderabad role before filling; if not, skip it.
+- 2026-12-30: Approve collected (tapped 29 Dec); browser job, night run fills it.
 
 ## Outreach
 - After approval (see docs/runbook/outreach.md).

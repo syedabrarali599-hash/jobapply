@@ -1,0 +1,40 @@
+headline: Product Designer | End-to-End UX/UI, Design Systems, Travel Products
+summary: Product Designer with 3 years of experience designing end-to-end UX and UI in Figma for web and mobile products, including
+  a corporate travel platform with a live iOS app, and client work for Nike and BMI. Applies and extends enterprise design systems (semantic
+  tokens, Figma Variables, components), supports usability testing, and hands off accessible (WCAG), developer-ready designs. Uses Claude,
+  ChatGPT and Figma AI in design work.
+experience_bullet_order:
+- 0
+- 2
+- 4
+- 3
+project_order:
+- encore
+- bmi
+- nike
+- baseline
+project_bullet_order:
+  encore:
+  - 0
+  - 2
+  - 3
+  bmi:
+  - 0
+  - 1
+  nike:
+  - 1
+  - 2
+  baseline:
+  - 0
+skills_order:
+  Design:
+  - Product Design
+  - UI/UX Design
+  - Interaction Design
+  - Visual Design
+  - Information Architecture
+  - User Flows
+  - Wireframing
+  - Prototyping
+  - Usability Testing
+  - Accessibility (WCAG)

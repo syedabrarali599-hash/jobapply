@@ -1,6 +1,6 @@
 # FinalLayer Technologies: Product Designer
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 90/100 (role_fit 28, skills_and_domain 22, seniority_fit 15, location_fit 10, pay_fit 10, company_and_freshness 5)
 - **Location:** Hyderabad · Onsite
 - **Posted:** Indeed, seen 2026-12-29 · **Experience asked:** 3-5 yrs · **Salary:** 15-20 LPA
@@ -28,6 +28,7 @@
 
 ## Application log
 - 2026-12-29: found by the night run on Indeed (2026-12-29), scored from its notes and prepared by the morning run. Read the full posting before filling.
+- 2026-12-30: Approve collected (tapped 29 Dec); browser job, night run fills it.
 
 ## Outreach
 - After approval (see docs/runbook/outreach.md).

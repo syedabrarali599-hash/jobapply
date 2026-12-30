@@ -1,6 +1,6 @@
 # Keka Technologies: Visual / UI Designer
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 92/100 (role_fit 28, skills_and_domain 24, seniority_fit 15, location_fit 10, pay_fit 7, company_and_freshness 8)
 - **Location:** Hyderabad · Onsite (Indeed); own page lists Hyderabad or Bengaluru
 - **Posted:** Indeed, seen 2026-12-29; live on Keka's own careers page · **Experience asked:** 3-6 yrs (page header says 2-4) · **Salary:** Not stated
@@ -33,6 +33,7 @@
 
 ## Application log
 - 2026-12-29: night run saw it on Indeed; the morning run found the original on Keka's own careers page, read it and prepared it. The form has an image captcha, so no submit_plan.json. Optional field "Last Working Day": leave blank. Preferred location: Hyderabad.
+- 2026-12-30: Approve collected (tapped 29 Dec); browser job, night run fills it.
 
 ## Outreach
 - After approval (see docs/runbook/outreach.md).

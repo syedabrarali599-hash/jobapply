@@ -1,6 +1,6 @@
 # Codeleap Techno Solutions: UI/UX Designer
 
-- **Status:** prepared
+- **Status:** approved
 - **Score:** 82/100 (role_fit 28, skills_and_domain 21, seniority_fit 15, location_fit 9, pay_fit 4, company_and_freshness 5)
 - **Location:** Hyderabad · Hyderabad / Remote
 - **Posted:** 2026-12-28 (LinkedIn) · **Experience asked:** 3+ yrs · **Salary:** Not stated
@@ -31,6 +31,7 @@
 
 ## Application log
 - 2026-12-29: found on LinkedIn (4506835477), read on Codeleap's own careers page, which takes applications by email. Prepared by the morning run, waiting for Approve.
+- 2026-12-30: Approve collected (tapped 29 Dec); email job, night run sends it from Gmail.
 
 ## Outreach
 - After approval (see docs/runbook/outreach.md).

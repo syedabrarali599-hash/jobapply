@@ -30,3 +30,6 @@
 - 2026-12-23: Approve collected (tapped 2026-12-19). Browser job: the night run fills it.
 - 2026-12-24: GS SPEC's own job board (hire.gsspec.com) lists only developer roles, no UX role. Check the Shine posting is still live before filling.
 - 2026-12-26: applied 2026-12-21. Proof: Shine email "Your applications on Shine for 21 December 2026" (21 Dec 12:50) lists it; applied 2026-12-21 on Shine, not by a night run (no fill logged), so most likely Abrar himself. Shine job page shows "You already applied to this job" (checked for Trigent).
+
+## Outreach
+- 2026-12-30: GS SPEC inbox · email · prepared, waiting for approval.

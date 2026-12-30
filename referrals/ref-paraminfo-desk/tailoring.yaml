@@ -1,0 +1,26 @@
+headline: UI/UX Designer | Web & Mobile Apps, Enterprise Software
+summary: UI/UX Designer with 3 years of experience designing web and mobile products from user flows and wireframes to developer handoff,
+  for clients including Nike and BMI. Turns data-heavy business software into clear, accessible (WCAG) interfaces with strong information
+  architecture, and builds design systems in Figma (tokens, variables, components).
+experience_bullet_order:
+- 0
+- 1
+- 4
+- 3
+project_order:
+- bmi
+- encore
+- nike
+- website
+project_bullet_order:
+  bmi:
+  - 2
+  - 0
+  encore:
+  - 0
+  - 2
+  nike:
+  - 0
+  - 1
+  website:
+  - 0
