@@ -1,3 +1,4 @@
 date,area,lesson
 2026-12-31,email,"Before drafting any follow-up or saying a company went quiet, check Gmail Sent: Abrar writes to companies himself (TinyPal, 22 Dec)."
 2026-12-31,sources,"Weekday's Hyderabad list has pages 2 to 5 (add -2, -3 to the url); page 1 alone misses jobs. Shine job pages fail when opened quickly one after another."
+2027-01-01,sources,Instahyre and Indeed: get_page_text misses results (Instahyre's hidden status modal; Indeed's date filter needs the Update button) - use find/JS card lists and click Update after picking Last 3 days
