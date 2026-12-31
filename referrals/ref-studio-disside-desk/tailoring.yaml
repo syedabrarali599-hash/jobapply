@@ -1,0 +1,26 @@
+headline: UI/UX Designer | Brand Identity & Websites
+summary: UI/UX Designer with 3 years of experience across brand identity, websites and digital products for clients including Nike and
+  BMI. Takes a brand from logo and visual style through to the finished website, designs in Figma, and brings designs to life as working
+  websites with Claude Code and Framer.
+project_order:
+- bookmyca
+- empath
+- website
+- nike
+project_bullet_order:
+  bookmyca:
+  - 0
+  - 1
+  empath:
+  - 0
+  - 1
+  website:
+  - 0
+  - 1
+  nike:
+  - 1
+experience_bullet_order:
+- 0
+- 3
+- 2
+- 4

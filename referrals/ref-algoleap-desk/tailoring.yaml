@@ -1,0 +1,27 @@
+headline: UI/UX Designer | Enterprise Web Apps, Design Systems
+summary: UI/UX Designer with 3 years of experience designing enterprise web apps, dashboards and mobile-first flows for clients including
+  Nike and BMI. Turns complex workflows into clear, accessible (WCAG) interfaces, builds design systems with tokens and Figma Variables,
+  and brings designs to life as working UI with Claude Code.
+project_order:
+- nike
+- bmi
+- encore
+- website
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 0
+  - 2
+  encore:
+  - 0
+  - 2
+  - 3
+  website:
+  - 0
+experience_bullet_order:
+- 0
+- 3
+- 2
+- 4

@@ -1,0 +1,41 @@
+headline: Product Designer | Enterprise Products, Design Systems
+summary: Product Designer with 3 years of experience taking complex enterprise and consumer products from user flows and information
+  architecture to shipped UI, for clients including Nike and BMI. Leads client discussions, writes design specs, reviews builds before
+  release, and builds design systems with semantic tokens and Figma Variables. Brings designs to life as working UI with Claude Code.
+experience_bullet_order:
+- 0
+- 3
+- 2
+- 4
+project_order:
+- encore
+- nike
+- bmi
+- baseline
+project_bullet_order:
+  encore:
+  - 0
+  - 2
+  - 3
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 0
+  - 2
+  baseline:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - UI Design
+  - Visual Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Wireframing
+  - Prototyping
+  - Usability Testing
+  - Dashboard Design
+  - Accessibility (WCAG)

@@ -87,7 +87,7 @@ message and in the final reply.
    invent facts, and say in job.md why it was prepared), then DELETE its `prepare` decision doc (`db_write` op delete)
    so the page shows it as a fresh card to approve (a leftover `prepare` doc hides it as already decided).
    Apply any `note` to that job's files.
-3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 3` (searches
+3. **Find**: `python3 scripts/search_linkedin.py search --days 3 --pages 5` (Abrar approved 5 pages 2026-12-30; prepare good LinkedIn jobs first; searches
    Hyderabad only), plus web search for the target titles + Hyderabad on
    company career pages / Greenhouse / Lever / Ashby / Workable. Skip postings older than 45 days.
    **Known blocked sites** (Abrar 2026-12-31): read `data/blocked_sites.yaml` first. Skip every site there whose

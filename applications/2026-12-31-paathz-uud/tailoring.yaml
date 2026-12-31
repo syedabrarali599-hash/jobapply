@@ -1,0 +1,41 @@
+headline: UI/UX Designer | Product Flows, Two-Sided Platforms, Dashboards
+summary: UI/UX Designer with 3 years of experience making complex, multi-role products simple, from user flows and information architecture
+  to polished UI and developer handoff. Designed both sides of a film talent platform, a corporate travel product and Nike's athlete
+  customization flow. Works in Figma with design systems and tokens, and brings designs to life as working UI with Claude Code.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3
+- 4
+project_order:
+- seeneemaa
+- encore
+- nike
+- baseline
+project_bullet_order:
+  seeneemaa:
+  - 0
+  - 1
+  encore:
+  - 0
+  - 2
+  nike:
+  - 1
+  - 0
+  baseline:
+  - 0
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - UI Design
+  - Visual Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Wireframing
+  - Prototyping
+  - Usability Testing
+  - Dashboard Design
+  - Accessibility (WCAG)

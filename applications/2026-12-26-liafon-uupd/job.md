@@ -34,3 +34,4 @@
 - 2026-12-27: email scheduled to hr@liafon.com for 2026-12-28 10:08 IST (night run, Gmail Schedule send)
 - Follow-up due: 2027-01-03
 - 2026-12-29: confirmed in Gmail Sent (went 2026-12-28)
+- searched 2026-12-31, no public email or named person found

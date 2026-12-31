@@ -1,0 +1,41 @@
+headline: UI/UX Designer | Complex Workflows, Web & Mobile
+summary: UI/UX Designer with 3 years of experience leading client calls and turning complex workflows into clear user flows, wireframes
+  and polished UI for clients including Nike and BMI. Owns design end to end, from requirements to developer handoff and design QA.
+  Built a design system AI agents use to create screens, and brings Figma designs to life as working UI with Claude Code.
+experience_bullet_order:
+- 0
+- 3
+- 2
+- 4
+project_order:
+- encore
+- baseline
+- nike
+- bmi
+project_bullet_order:
+  encore:
+  - 0
+  - 2
+  - 3
+  baseline:
+  - 0
+  - 1
+  nike:
+  - 1
+  - 0
+  bmi:
+  - 2
+skills_order:
+  Design:
+  - UI/UX Design
+  - Product Design
+  - UI Design
+  - Visual Design
+  - User Flows
+  - Interaction Design
+  - Information Architecture
+  - Wireframing
+  - Prototyping
+  - Usability Testing
+  - Dashboard Design
+  - Accessibility (WCAG)

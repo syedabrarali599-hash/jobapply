@@ -32,3 +32,4 @@
 - 2026-12-28: night run: hydjobs' 'Original posting' now points to myjobb.ai (an AI-apply aggregator), and Hirist's AlgoLeap search shows no UI/UX role. Not filled; left approved.
 - 2026-12-28: found on Hirist search (hirist.com/j/algoleap-technologies-ui-ux-designer-1688262). Filled in Chrome, waiting for Abrar's Submit (tab: AlgoLeap Technologies - UI/UX Designer | hirist.com; one-click Apply)
 - 2026-12-28: applied (Abrar pressed Submit). Proof: Hirist "Job Applied" page (hirist.com/job/applied?jobId=1688262)
+- AlgoLeap inbox (contact@algoleap.com), email, prepared 2026-12-31

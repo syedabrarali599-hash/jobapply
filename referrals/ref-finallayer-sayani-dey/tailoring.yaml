@@ -1,0 +1,27 @@
+headline: Product Designer | AI Products, Web Apps, Design Systems
+summary: Product Designer with 3 years of experience turning complex workflows into simple web and mobile products for clients including
+  Nike and BMI. Built a design system that AI agents use to create screens in the team's own style. Works in Figma with tokens and reusable
+  components, and brings designs to life as working UI with Claude Code.
+project_order:
+- baseline
+- nike
+- encore
+- bmi
+project_bullet_order:
+  baseline:
+  - 0
+  - 1
+  nike:
+  - 1
+  - 0
+  encore:
+  - 0
+  - 2
+  bmi:
+  - 0
+  - 2
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 3

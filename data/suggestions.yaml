@@ -5,8 +5,12 @@
   undo: Go back to 3 pages and prepare jobs by match score only.
   area: sources
   strength: clear
-  status: proposed
+  status: active
   created: 2026-12-31
+  decided: &id001 2026-12-31
+  active_since: *id001
+  check_on: 2027-01-21
+  baseline: 7 of 50 answered, 2 interviews
 - id: sug-degree-must
   title: Ask you before preparing jobs that require a design degree
   why: Both jobs that required a design degree (Deloitte and Quin) said no within 3 days. Your degree is in engineering. It is only two cases, so this is an early sign.

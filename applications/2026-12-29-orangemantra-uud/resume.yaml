@@ -7,8 +7,8 @@ contact:
   phone: +91 9121478439
 links:
 - label: Portfolio
-  url: https://syedabrar.framer.website
-  text: syedabrar.framer.website
+  url: https://syed-abrar.vercel.app
+  text: syed-abrar.vercel.app
 - label: LinkedIn
   url: https://linkedin.com/in/syedabrar23
   text: linkedin.com/in/syedabrar23
@@ -110,7 +110,10 @@ skills:
   - Lottie
 - group: AI Tools
   items:
+  - Claude Code
   - Claude
+  - MCP Integrations
+  - Workflow Automation
   - ChatGPT
   - Figma AI
 education:

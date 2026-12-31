@@ -28,3 +28,4 @@
 - 2026-12-27: Abrar tapped Approve in "Jobs found" on the review page (03:3x am IST: prepare and submit, no second review). Prepared by the morning run the same day. Weekend hold: nothing sent. Browser job: the night run confirms the posting is live, then fills it; Abrar presses Submit.
 - 2026-12-28: filled in Chrome, waiting for Abrar's Submit (tab: Naukri listing UI/UX Designer - Quantum Cyber; one-click Apply)
 - 2026-12-28: applied (Abrar pressed Submit). Proof: Naukri Apply Confirmation page, apply response 200
+- searched 2026-12-31, no public email or named person found
