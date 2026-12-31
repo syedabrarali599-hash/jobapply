@@ -28,5 +28,20 @@
   ],
   "emails": 32,
   "replies": 0
+ },
+ {
+  "t": "2027-01-01 02:03",
+  "run": "night block 1",
+  "sent": 81,
+  "ready": 50,
+  "heard": 9,
+  "interviews": 2,
+  "findings": [
+   "Where the job was found: LinkedIn [clear, better]",
+   "Title: UI/UX Designer [early sign, worse]",
+   "Project shown first: bmi [early sign, worse]"
+  ],
+  "emails": 34,
+  "replies": 0
  }
 ]
