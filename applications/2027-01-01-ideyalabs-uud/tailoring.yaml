@@ -1,0 +1,39 @@
+headline: UI/UX Designer | Web & Mobile Apps
+summary: UI/UX Designer with 3 years of experience designing web apps, mobile apps and dashboards for clients including Nike and BMI,
+  from user flows and wireframes to prototypes, usability testing and developer handoff. Turns complex workflows into clear, accessible
+  (WCAG) interfaces, builds design systems with reusable Figma components, and brings designs to life as working UI with Claude Code.
+experience_bullet_order:
+- 0
+- 3
+- 2
+- 4
+project_order:
+- encore
+- nike
+- seeneemaa
+- bmi
+project_bullet_order:
+  encore:
+  - 0
+  - 2
+  - 3
+  nike:
+  - 1
+  - 0
+  seeneemaa:
+  - 1
+  bmi:
+  - 2
+skills_order:
+  Design:
+  - UI/UX Design
+  - Wireframing
+  - Usability Testing
+  - User Flows
+  - Product Design
+  - UI Design
+  - Interaction Design
+  - Information Architecture
+  - Prototyping
+  - Dashboard Design
+  - Accessibility (WCAG)

@@ -32,3 +32,5 @@
 
 ## Outreach
 - After approval (see docs/runbook/outreach.md).
+- 2027-01-01: approved; approved on the review page 2026-12-31
+- 2027-01-01: outreach 2027-01-01: founder Ayush Soota; hiring platform for hotels and restaurants; no readable email, their site was down

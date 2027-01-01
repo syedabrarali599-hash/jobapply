@@ -3,3 +3,5 @@ date,area,lesson
 2026-12-31,sources,"Weekday's Hyderabad list has pages 2 to 5 (add -2, -3 to the url); page 1 alone misses jobs. Shine job pages fail when opened quickly one after another."
 2027-01-01,sources,Instahyre and Indeed: get_page_text misses results (Instahyre's hidden status modal; Indeed's date filter needs the Update button) - use find/JS card lists and click Update after picking Last 3 days
 2027-01-01,sources,Naukri drops the Freshness filter on most new searches and every keyword shows the same small Hyderabad 7-day pool; set Role 'UI / UX' + Last 7 days once
+2027-01-01,sources,"Shine can list ads the company has already closed (Drucare): before preparing a Shine job, check the company's own hiring page; if it has one and the role is missing, close it."
+2027-01-01,sources,"MSD, Salesforce and Oracle careers pages are blank in fetch_page.js but list jobs after an 18 s wait (one browser, three tabs)."

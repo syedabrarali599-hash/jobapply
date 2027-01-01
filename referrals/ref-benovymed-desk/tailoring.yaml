@@ -1,0 +1,35 @@
+headline: Product Designer | Prototyping, Web & Mobile Apps
+summary: Product Designer with 3 years of experience designing and prototyping web apps, mobile apps and dashboards for clients including
+  Nike and BMI. Turns complex, multi-role workflows into clear, accessible (WCAG) interfaces, builds design systems with reusable Figma
+  components, and brings designs to life as working UI with Claude Code.
+experience_bullet_order:
+- 0
+- 1
+- 2
+- 4
+project_order:
+- nike
+- encore
+- bmi
+- bookmyca
+project_bullet_order:
+  nike:
+  - 1
+  - 0
+  encore:
+  - 0
+  - 2
+  - 3
+  bmi:
+  - 2
+  bookmyca:
+  - 0
+skills_order:
+  Design:
+  - Product Design
+  - UI/UX Design
+  - Prototyping
+  - Wireframing
+  - User Flows
+  - Usability Testing
+  - Interaction Design
