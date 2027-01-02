@@ -8,8 +8,8 @@ const dir = __dirname, out = path.join(dir, '../../out/case-studies/itna');
 const img = (n, w, extra = '') => `<img src="assets/${n}.png" style="width:${w}px;${extra}" alt="">`;
 const slides = [
   // 1 cover (phone is a background image: an <img> that crosses the page edge is dropped from the PDF)
-  `<h1 class="xl">I scrapped my budget app 37 minutes after building it.</h1>
-   <p class="lead">Itna, the app I made to manage my own money.</p>
+  `<h1 class="xl">I designed and built my own app in <em>under 18 hours.</em></h1>
+   <p class="lead">Itna, a budget app for my own money.<br>Just me, Figma and Claude Code.</p>
    <div class="phone" style="left:120px;top:706px;width:840px;height:644px;border-radius:76px 76px 0 0;background:#fafafa url(assets/home-light.png) top/840px auto no-repeat"></div>`,
   // 2 problem
   `<h2>My bank balance never told me what I could spend.</h2>
@@ -73,7 +73,7 @@ const slides = [
   // 12 how
   `<h2>Designed in Figma. Built with Claude Code.</h2>
    <p class="body">Fast building gave me room to try an idea, see it on a real screen and change my mind.</p>
-   <div class="time"><div><b>0 min</b><span>First version done</span></div><div><b>37 min</b><span>Scrapped, rebuilt around one number</span></div><div><b>Under 18 hours</b><span>An Android app that logs bank SMS</span></div><div><b>3 days</b><span>The version you see here</span></div></div>`,
+   <div class="time"><div><b>0 min</b><span>First version done</span></div><div><b>37 min</b><span>Scrapped, rebuilt around one number</span></div><div><b>Under 18 hours</b><span>A working Android app that logs bank SMS</span></div><div><b>3 days</b><span>The version you see here</span></div></div>`,
   // 13 end
   `<h2>What I’m taking into my next project</h2>
    <p class="body" style="font-size:54px;line-height:1.34;margin-top:56px">Find the one question a screen has to answer. Make that answer the biggest thing on it. Then be ready to delete good work that gets in the way.</p>
@@ -94,7 +94,7 @@ section:last-child{break-after:auto}
 section.dark{background:#000;color:#fff}
 img{display:block}
 h1,h2{font-weight:700;letter-spacing:-.022em;text-wrap:balance}
-h1{font-size:98px;line-height:1.04}
+h1{font-size:108px;line-height:1.05}h1 em{font-style:normal;color:#f06b29;white-space:nowrap}
 h2{font-size:76px;line-height:1.1}
 .lead{font-size:38px;line-height:1.4;color:#5c5c5c;margin-top:24px}
 .body{font-size:39px;line-height:1.42;color:#3d3d3d;margin-top:32px;text-wrap:pretty}

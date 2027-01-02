@@ -5,7 +5,9 @@ Document title: `Itna: a budget app that shows one number`
 
 ## Post text
 
-I scrapped my budget app 37 minutes after building it.
+I designed and built my own app in under 18 hours. Just me, Figma and Claude Code.
+
+And 37 minutes in, I threw the first version away.
 
 It worked. It had separate funds, a bill planner, a salary planner, charts and a chat. It was also confusing to read.
 
@@ -33,5 +35,6 @@ More of my work: https://syed-abrar.vercel.app
 ## Before posting
 
 - Don't share the app link or the repository.
-- Amounts on the slides are sample numbers. The times (37 minutes, under 18 hours, 3 days) come from the commit history.
+- Amounts on the slides are sample numbers. The times come from the commit history. "Under 18 hours" = first saved version to a
+  working Android app that logs bank SMS (17 h 42 min on the clock, not hours worked). Savings goals and polish came after, by day 3.
 - If someone asks: it has one user (Abrar). No claims about downloads, money saved or user research.

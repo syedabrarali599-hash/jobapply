@@ -127,6 +127,8 @@ fact-checked source file, the app's code and its commit history. The name was pi
   Android app logs the real amount from the bank SMS.
 - The app and its AI coach (Gemini) only suggest; he taps Apply. The app does the maths and the AI gets finished numbers.
 - Web app (works offline) + Android app (own phone, not on the Play Store). Light and dark modes.
+- Hook Abrar chose (2027-01-02): "I designed and built my own app in under 18 hours. Just me, Figma and Claude Code." Always name Claude Code
+  with it. It means first saved version to a working Android app, on the clock; savings goals and polish came after.
 - Safe numbers, from the commit history: rebuilt after 37 minutes; an Android app that logs bank SMS in under 18 hours; about 3 days
   from first commit to the current version. Nothing else.
 - Never claim: users, downloads, ratings, money saved, user research or testing, SMS accuracy across banks, "nothing leaves your phone"
