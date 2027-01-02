@@ -17,13 +17,23 @@ It worked. It had separate funds, a bill planner, a salary planner, charts and a
 
 That became Barkath. It's the Hindi and Urdu word for money that goes further than it should.
 
-There's an AI coach inside too. I can ask how to make the most of my salary, and it answers from my own balance, bills and spending: how much I can spend, and where I can save. It can only suggest. Nothing changes until I tap Apply.
+Here's what it does for me:
+
+→ Gives me a weekly budget, and shows what's left for the week and for today
+→ Splits my money into three parts: this month's bills and spending, savings, and a buffer for surprises
+→ Plans my savings every month, and breaks a big goal into three smaller steps
+→ Keeps track of upcoming bills, so I don't spend that money by mistake
+→ Logs my payments by itself from the bank's SMS
+→ Warns me when I'm spending too fast, and suggests a better weekly limit
+→ Has an AI coach I can ask how much to spend, where to save and how to make the most of my salary
+
+It only suggests. Nothing changes until I tap Apply.
 
 Two things I'd tell another designer:
 
 1. A bank balance is a true number, but not a useful one. The design work was getting from that number to the one you can act on.
 
-2. A blocker can show you a simpler flow. I wanted to start payments from my app, and Google Pay declined many of them. Now I pay the way I always do, and the app logs it from the bank's SMS.
+2. A blocker can show you a simpler flow. I wanted to start payments from my app, and Google Pay declined many of them. So now I pay the way I always do, and the bank's SMS does the logging.
 
 I designed the Home cards in Figma and built the app with Claude Code. AI did the building. The thinking and decisions stayed mine: what the app should answer, how it should look, and what to delete.
 
