@@ -102,11 +102,12 @@ extra_projects:
     name: Itna
     subtitle: Budget App, Web and Android (Personal Project)
     # Personal project, not Enspirit work (2027-01-02). `personal: true` makes tailor.py change projects_intro so the heading stays true.
+    # 4 bullets: use 2-3 (project_bullet_order) so the resume stays one page.
     personal: true
     bullets:
       - Designed a budget app around one number, what is left to spend this week, and built it for web and Android with Claude Code.
-      - Scrapped a feature-heavy first version and rebuilt the information architecture so the main answer comes first and details are a tap away.
-      - Designed an AI money coach (Google Gemini) into the app that suggests how much to spend and save, with every change waiting for the user's approval.
+      - Scrapped a feature-heavy first version and rebuilt the information architecture to put the main answer first.
+      - Designed its AI money coach (Google Gemini), which suggests what to spend and save and acts only when the user approves.
       - "Replaced a payment flow that Google Pay kept declining with a simpler one: pay as usual, and the app logs it from the bank's SMS."
   - id: tepigo
     name: Tepigo
