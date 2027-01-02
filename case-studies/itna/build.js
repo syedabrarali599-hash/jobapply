@@ -7,10 +7,10 @@ const dir = __dirname, out = path.join(dir, '../../out/case-studies/itna');
 
 const img = (n, w, extra = '') => `<img src="assets/${n}.png" style="width:${w}px;${extra}" alt="">`;
 const slides = [
-  // 1 cover
+  // 1 cover (phone is a background image: an <img> that crosses the page edge is dropped from the PDF)
   `<h1 class="xl">I scrapped my budget app 37 minutes after building it.</h1>
    <p class="lead">Itna, the app I made to manage my own money.</p>
-   <div class="phone" style="left:120px;top:706px;width:840px;height:700px">${img('home-light', 840)}</div>`,
+   <div class="phone" style="left:120px;top:706px;width:840px;height:644px;border-radius:76px 76px 0 0;background:#fafafa url(assets/home-light.png) top/840px auto no-repeat"></div>`,
   // 2 problem
   `<h2>My bank balance never told me what I could spend.</h2>
    <div class="ledger">
