@@ -111,6 +111,31 @@ businesses; main competitor IndiaFilings. Website: https://www.bookmyca.com/
 visuals, app screens shown through the page.
 Matches: sports and consumer apps, websites.
 
+## Personal project (not Enspirit): Itna
+
+**Itna**: a budget app for India that answers one question, "how much can I spend this week?" Added 2027-01-02 from Abrar's
+fact-checked source file, the app's code and its commit history. The name was picked 2027-01-02 ("itna" = "this much", the answer to
+"kitna?", how much?); the app itself still says "Money" inside. Case study: `case-studies/itna/` (LinkedIn carousel + post text).
+- **His own personal project, built for his own money. Never say "at Enspirit" or "for a client" about it.** One user: him.
+- Role: he decided what it does, designed the Home cards in Figma and chose what stayed and what went. Built with Claude Code.
+  Say "designed it and built it with Claude Code", never that he wrote the code by hand.
+- Problem: a bank balance doesn't say how much is safe to spend (bills, two banks, month runs salary to salary).
+- Story: version one had separate funds, bill and salary planners, charts and a chat. It was too confusing, so 37 minutes after the
+  first commit he rebuilt it from zero around one number, "Left this week", with 16 bars that turn orange as the money is spent.
+- Money is split into Balance, Savings and Buffer. Savings goals are split into 3 steps; only the current one has a progress bar.
+- Setback: Google Pay declined many payments started from his app. New flow: pick the category, pay in Google Pay as usual, and the
+  Android app logs the real amount from the bank SMS.
+- The app and its AI coach (Gemini) only suggest; he taps Apply. The app does the maths and the AI gets finished numbers.
+- Web app (works offline) + Android app (own phone, not on the Play Store). Light and dark modes.
+- Safe numbers, from the commit history: rebuilt after 37 minutes; an Android app that logs bank SMS in under 18 hours; about 3 days
+  from first commit to the current version. Nothing else.
+- Never claim: users, downloads, ratings, money saved, user research or testing, SMS accuracy across banks, "nothing leaves your phone"
+  (the AI coach sends budget data to Google if used; the SMS text is never sent).
+- Never share the app link or its repository, his real amounts or his bank names.
+- Icons are from thiings.co (non-commercial licence): credit them wherever the screens are posted.
+- Matches: fintech, payments, banking, personal finance, consumer mobile apps, Android, AI products, startups, jobs asking for
+  side projects, designers who build, or 0-to-1 work.
+
 **Wording rule:** keep it simple. Plain sentences with a few design terms (user flows, information
 architecture, design system...), never a wall of jargon. And a term only goes in if he really did it:
 Seeneemaa's research was looking into the industry and the existing screens, not user interviews.

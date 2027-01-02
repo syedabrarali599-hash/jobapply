@@ -9,7 +9,7 @@ tailoring.yaml keys (all optional):
   experience_bullet_order: [2, 0, 1, 3]      # indexes into the master bullets of the first job
   project_order: [bmi, nike, encore, website] # project ids; any left out are dropped. May also name
                                               # ids from the master's extra_projects (seeneemaa, bookmyca,
-                                              # baseline, empath); keep 4 at most for one page.
+                                              # baseline, empath, itna); keep 4 at most for one page.
   project_bullet_order: {nike: [1, 0, 2]}     # per-project bullet order (indexes); omitted = keep
   skills_order: {Design: [UX Design first...]} # items must already exist in the master group
 
@@ -45,6 +45,9 @@ def main(path):
         if unknown:
             sys.exit(f"project_order names projects not in the master resume: {unknown}")
         r["projects"] = [by_id[i] for i in t["project_order"]]
+    # a personal project isn't Enspirit work, so the line above the projects has to say so
+    if any(p.pop("personal", False) for p in r["projects"]):
+        r["projects_intro"] = "Client and product work delivered at Enspirit, plus a personal project"
     for pid, order in (t.get("project_bullet_order") or {}).items():
         p = next(p for p in r["projects"] if p["id"] == pid)
         orig = next(p for p in pool if p["id"] == pid)["bullets"]

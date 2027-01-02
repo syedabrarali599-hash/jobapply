@@ -98,6 +98,15 @@ extra_projects:
     bullets:
       - "Built a design system that AI agents use to create screens in the team's own style: a Figma library, matching coded components and documentation for the agent."
       - Now in use at Enspirit on an internal project, so small UI changes no longer need a designer.
+  - id: itna
+    name: Itna
+    subtitle: Budget App, Web and Android (Personal Project)
+    # Personal project, not Enspirit work (2027-01-02). `personal: true` makes tailor.py change projects_intro so the heading stays true.
+    personal: true
+    bullets:
+      - Designed a budget app around one number, what is left to spend this week, and built it for web and Android with Claude Code.
+      - Scrapped a feature-heavy first version and rebuilt the information architecture so the main answer comes first and details are a tap away.
+      - "Replaced a payment flow that Google Pay kept declining with a simpler one: pay as usual, and the app logs it from the bank's SMS."
   - id: tepigo
     name: Tepigo
     subtitle: Food Delivery, Android App (In Progress)
