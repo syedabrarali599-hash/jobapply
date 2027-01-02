@@ -30,5 +30,6 @@
 - 2027-01-01: found by the night run on Shine, scored and prepared by the morning run, waiting for Approve.
 
 ## Outreach
-- After approval (see docs/runbook/outreach.md). No email is shown on their contact or careers page (checked 2027-01-01).
+- ideyaLabs inbox (info@ideyalabs.com, on their contact page, found 2027-01-02): email, found. Write after the job is applied and the Gmail queue has room.
 - 2027-01-01: prepared; 76: IT services company, client web + OTT apps; 0-4 yrs, pay not shown; only the Shine card could be read; Shine, browser
+- 2027-01-02: approved; Abrar approved 2027-01-01 on the review page

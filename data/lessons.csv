@@ -5,3 +5,4 @@ date,area,lesson
 2027-01-01,sources,Naukri drops the Freshness filter on most new searches and every keyword shows the same small Hyderabad 7-day pool; set Role 'UI / UX' + Last 7 days once
 2027-01-01,sources,"Shine can list ads the company has already closed (Drucare): before preparing a Shine job, check the company's own hiring page; if it has one and the role is missing, close it."
 2027-01-01,sources,"MSD, Salesforce and Oracle careers pages are blank in fetch_page.js but list jobs after an 18 s wait (one browser, three tabs)."
+2027-01-02,sources,Cutshort's Hyderabad design list is nearly all old ads (newest Sept 2026 on 2 Jan); ixdf.org links from web search are mostly dead: check the company's own board instead.

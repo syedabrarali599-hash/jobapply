@@ -38,3 +38,4 @@
 - 2026-12-31: email scheduled to careers@codeleapsolutions.com for 2026-12-31 09:52 IST
 - Follow-up due: 2027-01-06
 - 2026-12-31: applied; proof: in Gmail Sent (31 Dec, to careers@codeleapsolutions.com)
+- 2027-01-02: outreach 2027-01-02: already emailed careers@; no second person named on their site or in web search

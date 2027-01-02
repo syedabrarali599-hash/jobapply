@@ -40,3 +40,4 @@
 - 2026-12-31: portfolio link changed to syed-abrar.vercel.app; resume and cover letter re-rendered. Any copy in ~/Downloads and the review page PDFs are the older ones: upload these again.
 - 2026-12-31: applied (Abrar pressed Submit). Proof: LinkedIn job page 'Application submitted' + Gmail 'Syed, your application was sent to Marriott Tech Accelerator' (31 Dec 00:44; LinkedIn dates it Dec 30). Resume attached by Abrar himself (the night run could not attach it).
 - 2027-01-01: 2026-12-31: Talent500 email asks to answer a few questions to complete the application (needs Abrar)
+- 2027-01-02: outreach 2027-01-02: no recruiter or design person named in web search; no public email

@@ -43,3 +43,4 @@
 - 2026-12-26: Nikhil Anudeep, Senior Interaction Designer (UI/UX) at AbhiBus, LinkedIn, card prepared for Abrar to send.
 - 2026-12-26: Sundeep Reddy, Principal UX Designer at AbhiBus, LinkedIn, card prepared for Abrar to send.
 - 2026-12-28: Nikhil Anudeep accepted the connection; message ready for Abrar to send
+- 2027-01-02: same job re-advertised on LinkedIn 2026-12-31 (4507575748); their careers page has only this one UI/UX opening; already applied, nothing to do

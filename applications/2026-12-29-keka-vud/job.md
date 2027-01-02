@@ -39,3 +39,4 @@
 - After approval (see docs/runbook/outreach.md).
 - 2026-12-31: filled in Chrome, waiting for Abrar's Submit (tab: Keka careers, Visual / UI Designer). Captcha left for him.
 - 2026-12-31: applied (Abrar pressed Submit). Proof: Keka success page 'Application Submitted! Thank you for submitting your application.'
+- 2027-01-02: outreach 2027-01-02: no design person with a public email; the Keka recruiter was already emailed (Dec)
