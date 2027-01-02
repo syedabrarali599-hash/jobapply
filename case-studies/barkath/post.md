@@ -17,7 +17,7 @@ It worked. It had separate funds, a bill planner, a salary planner, charts and a
 
 That became Barkath. It's the Hindi and Urdu word for money that goes further than it should.
 
-Here's what it does for me:
+Here's what it does for me now, after three days of building:
 
 → Gives me a weekly budget, and shows what's left for the week and for today
 → Splits my money into three parts: this month's bills and spending, savings, and a buffer for surprises
@@ -27,7 +27,7 @@ Here's what it does for me:
 → Warns me when I'm spending too fast, and suggests a better weekly limit
 → Has an AI coach I can ask how much to spend, where to save and how to make the most of my salary
 
-It only suggests. Nothing changes until I tap Apply.
+When it suggests a change, nothing happens until I tap Apply.
 
 Two things I'd tell another designer:
 
