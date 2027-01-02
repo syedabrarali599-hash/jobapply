@@ -36,7 +36,7 @@ prepares tailored applications, and applies **only after Abrar approves each one
 | `data/referrals.csv` | Referral targets and people, one row each; never delete rows (see "Referrals") |
 | `referrals/<id>/` | Drafts per person: `meta.yaml` (`why`), `email.md` + `resume.pdf` (email) or `linkedin.md` (LinkedIn) |
 | `data/review_assets.json` | PDF urls on the review page |
-| `case-studies/itna/` | Itna case study: `Itna_Case_Study.pdf` (LinkedIn carousel), `post.md` (post text), `node case-studies/itna/build.js` rebuilds it |
+| `case-studies/barkat/` | Barkat case study: `Barkat_Case_Study.pdf` (LinkedIn carousel), `post.md` (post text), `node case-studies/barkat/build.js` rebuilds it |
 | `docs/job-sites.md` | Sites Abrar logs in to. |
 
 Setup in a fresh session: `npm install` (Lato font, js-yaml; Playwright + Chromium are preinstalled).
@@ -122,7 +122,7 @@ never the same address twice, pause 3 days on any bounce (details: outreach.md "
    He also builds quick automations and small tools that speed up his work (example: Adopt, his Figma plugin).
 4. He decides what stays, what goes and when it's ready. Never write it so that AI sounds like the one designing.
 - Show it with proof, don't claim it: BookMyCA (designed in Figma, built with Claude, live), Baseline (design system AI agents build from),
-  his portfolio (built in code with Claude Code), Itna (his own budget app, designed by him and built with Claude Code). Never write "stands out from other designers", "great taste" or "AI expert".
+  his portfolio (built in code with Claude Code), Barkat (his own budget app, designed by him and built with Claude Code). Never write "stands out from other designers", "great taste" or "AI expert".
 - How much: the resume summary and AI Tools line always carry it. In emails, cover letters and answers one natural sentence is enough;
   give it more room when the posting mentions AI, prototyping in code, startups or websites. The matching project still leads.
 - Limits: say "built with Claude" / "with Claude Code". Never claim hand-written code, production engineering, a programming language, or MCP servers he built himself.
@@ -132,21 +132,21 @@ never the same address twice, pause 3 days on any bounce (details: outreach.md "
 Every application text points to the project of Abrar's that is closest to what the company does,
 not Nike/BMI by default. Read the company's product, industry and (for studios) their own case
 studies, then pick from `profile/projects.md` using each project's `Matches:` line:
-media/entertainment or marketplaces → Seeneemaa · fintech, payments, personal finance, 0-to-1, "designers who build" → Itna ·
+media/entertainment or marketplaces → Seeneemaa · fintech, payments, personal finance, 0-to-1, "designers who build" → Barkat ·
 legal, B2B services, logos → BookMyCA (also fintech) ·
 design systems, AI tools → Baseline or BMI Tonic + MUI · branding → Empath, BookMyCA, Seeneemaa ·
 travel/booking → Encore (screens private), Empath · consumer/mobile, e-commerce → Nike · data,
 dashboards, enterprise → BMI · websites → Enspirit website, BookMyCA, Sportster.
 - Emails, cover letters, form answers, referral and studio emails: any project in the bank, said as
-  Enspirit work ("at Enspirit" / "for a client at Enspirit"), only what the bank says is safe. Exception: **Itna is his own
+  Enspirit work ("at Enspirit" / "for a client at Enspirit"), only what the bank says is safe. Exception: **Barkat is his own
   personal project**, never Enspirit work; never share its app link or repository.
 - Resume: the 4 default projects plus the optional `extra_projects` in `profile/resume.yaml`
-  (Seeneemaa, BookMyCA, Baseline, Empath, Itna); `project_order` picks 3-4. With an optional project in,
+  (Seeneemaa, BookMyCA, Baseline, Empath, Barkat); `project_order` picks 3-4. With an optional project in,
   trim with `project_bullet_order` (about 7-8 project bullets in all) so it stays one page. Projects not in resume.yaml
   (Sportster, Landeed Vault...) never go on a resume.
 - Wording: simple sentences, a design term only here and there (user flows, information
   architecture, design system...), never a wall of jargon. No numbers except Nike's 6+ min → ~2 min
-  (and Itna's build times in projects.md).
+  (and Barkat's build times in projects.md).
   Never write an NDA line ("I can't share numbers because of NDA"): Abrar said no (2026-12-12).
 
 ## Applying rules

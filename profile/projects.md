@@ -111,11 +111,11 @@ businesses; main competitor IndiaFilings. Website: https://www.bookmyca.com/
 visuals, app screens shown through the page.
 Matches: sports and consumer apps, websites.
 
-## Personal project (not Enspirit): Itna
+## Personal project (not Enspirit): Barkat
 
-**Itna**: a budget app for India that answers one question, "how much can I spend this week?" Added 2027-01-02 from Abrar's
-fact-checked source file, the app's code and its commit history. The name was picked 2027-01-02 ("itna" = "this much", the answer to
-"kitna?", how much?); the app itself still says "Money" inside. Case study: `case-studies/itna/` (LinkedIn carousel + post text).
+**Barkat**: a budget app for India that answers one question, "how much can I spend this week?" Added 2027-01-02 from Abrar's
+fact-checked source file, the app's code and its commit history. Abrar chose the name 2027-01-02 (Hindi/Urdu "barkat": the blessing
+that makes money last and go further; he rejected "Itna", so never use it); the app itself still says "Money" inside. Case study: `case-studies/barkat/` (LinkedIn carousel + post text).
 - **His own personal project, built for his own money. Never say "at Enspirit" or "for a client" about it.** One user: him.
 - Role: he decided what it does, designed the Home cards in Figma and chose what stayed and what went. Built with Claude Code.
   Say "designed it and built it with Claude Code", never that he wrote the code by hand.

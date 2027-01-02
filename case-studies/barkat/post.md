@@ -1,7 +1,7 @@
-# LinkedIn post: Itna
+# LinkedIn post: Barkat
 
-Upload `Itna_Case_Study.pdf` as a **document** (LinkedIn: Start a post → + → Add a document).
-Document title: `Itna: a budget app that shows one number`
+Upload `Barkat_Case_Study.pdf` as a **document** (LinkedIn: Start a post → + → Add a document).
+Document title: `Barkat: a budget app that shows one number`
 
 ## Post text
 
@@ -13,7 +13,7 @@ It worked. It had separate funds, a bill planner, a salary planner, charts and a
 
 So I started again with one question: how much can I spend this week?
 
-That became Itna. In Hindi and Urdu, "kitna?" means "how much?". "Itna" means "this much".
+That became Barkat. It's the Hindi and Urdu word for money that goes further than it should.
 
 There's an AI coach inside too. I can ask how to make the most of my salary, and it answers from my own balance, bills and spending: how much I can spend, and where I can save. It can only suggest. Nothing changes until I tap Apply.
 

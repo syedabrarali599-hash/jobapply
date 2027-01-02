@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Builds the Itna LinkedIn carousel: node case-studies/itna/build.js
-// -> Itna_Case_Study.pdf (upload this to LinkedIn) and out/case-studies/itna/NN.png (previews, gitignored)
+// Builds the Barkat LinkedIn carousel: node case-studies/barkat/build.js
+// -> Barkat_Case_Study.pdf (upload this to LinkedIn) and out/case-studies/barkat/NN.png (previews, gitignored)
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const dir = __dirname, out = path.join(dir, '../../out/case-studies/itna');
+const dir = __dirname, out = path.join(dir, '../../out/case-studies/barkat');
 
 const img = (n, w, extra = '') => `<img src="assets/${n}.png" style="width:${w}px;${extra}" alt="">`;
 const slides = [
   // 1 cover (phone is a background image: an <img> that crosses the page edge is dropped from the PDF)
   `<h1 class="xl">I designed and built my own app in <em>under 18 hours.</em></h1>
-   <p class="lead">Itna, a budget app for my own money.<br>Just me, Figma and Claude Code.</p>
+   <p class="lead">Barkat, a budget app for my own money.<br>Just me, Figma and Claude Code.</p>
    <div class="phone" style="left:120px;top:706px;width:840px;height:644px;border-radius:76px 76px 0 0;background:#fafafa url(assets/home-light.png) top/840px auto no-repeat"></div>`,
   // 2 problem
   `<h2>My bank balance never told me what I could spend.</h2>
@@ -31,8 +31,8 @@ const slides = [
   // 4 one question
   { dark: 1, html: `<h2>The new version answers one question: how much can I spend this week?</h2>
    ${img('hero-dark', 912, 'margin-top:64px')}
-   <div class="cap"><p>16 bars. They turn orange as the week’s money gets spent.</p></div>
-   <div class="name"><p><b>Kitna?</b> is “how much?” in Hindi and Urdu.</p><p><b>Itna</b> is the answer: “this much.”</p></div>` },
+   <div class="cap"><p>16 bars turn orange as I spend the week’s money.</p></div>
+   <div class="name"><p>I named it <b>Barkat</b>: the Hindi and Urdu word for money that goes further than it should.</p></div>` },
   // 5 three parts
   `<h2>Behind that number, every rupee has one of three jobs.</h2>
    ${img('tiles', 912, 'margin-top:60px')}
@@ -83,7 +83,7 @@ const slides = [
   `<h2>What I’m taking into my next project</h2>
    <p class="body" style="font-size:54px;line-height:1.34;margin-top:56px">Find the one question a screen has to answer. Make that answer the biggest thing on it. Then be ready to delete good work that gets in the way.</p>
    <div class="end"><p><b>Syed Abrar Ali</b><br>UI/UX and Product Designer, Hyderabad</p><p class="url">syed-abrar.vercel.app</p>
-   <p class="note" style="position:static;margin-top:44px">Itna is a personal project with one user: me. 3D icons by thiings.co.</p></div>`,
+   <p class="note" style="position:static;margin-top:44px">Barkat is a personal project with one user: me.<br>3D icons by thiings.co.</p></div>`,
 ];
 
 const meter = (i) => `<div class="meter">${slides.map((_, k) => `<i${k <= i ? ' class="on"' : ''}></i>`).join('')}</div>`;
@@ -129,7 +129,7 @@ dl{margin-top:52px}dl div{display:flex;padding:24px 0;border-bottom:2px solid #e
 .end{position:absolute;left:84px;right:84px;bottom:84px}.end p{font-size:38px;line-height:1.45}.end .url{font-size:56px;font-weight:700;margin-top:26px;letter-spacing:-.015em}
 .end .note{font-size:28px}
 `;
-const html = `<!doctype html><html lang="en"><meta charset="utf-8"><base href="file://${dir}/"><title>Itna: a case study by Syed Abrar Ali</title><style>${css}</style><body>${slides
+const html = `<!doctype html><html lang="en"><meta charset="utf-8"><base href="file://${dir}/"><title>Barkat: a case study by Syed Abrar Ali</title><style>${css}</style><body>${slides
   .map((s, i) => `<section class="${s.dark ? 'dark' : ''}">${meter(i)}${s.html || s}</section>`).join('')}</body></html>`;
 
 (async () => {
@@ -146,7 +146,7 @@ const html = `<!doctype html><html lang="en"><meta charset="utf-8"><base href="f
     s.querySelectorAll('p,li,img,dd,b,h1,h2').forEach((e) => { if (!e.closest('.phone:not(.full)')) max = Math.max(max, e.getBoundingClientRect().bottom - r.top); });
     return `${i + 1}:${Math.round(max)}`;
   }).join(' ')));
-  await p.pdf({ path: path.join(dir, 'Itna_Case_Study.pdf'), width: '1080px', height: '1350px', printBackground: true });
+  await p.pdf({ path: path.join(dir, 'Barkat_Case_Study.pdf'), width: '1080px', height: '1350px', printBackground: true });
   let i = 0;
   for (const s of await p.locator('section').all()) await s.screenshot({ path: path.join(out, String(++i).padStart(2, '0') + '.png') });
   await b.close();

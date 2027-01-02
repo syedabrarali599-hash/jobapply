@@ -9,7 +9,7 @@ tailoring.yaml keys (all optional):
   experience_bullet_order: [2, 0, 1, 3]      # indexes into the master bullets of the first job
   project_order: [bmi, nike, encore, website] # project ids; any left out are dropped. May also name
                                               # ids from the master's extra_projects (seeneemaa, bookmyca,
-                                              # baseline, empath, itna); keep 4 at most for one page.
+                                              # baseline, empath, barkat); keep 4 at most for one page.
   project_bullet_order: {nike: [1, 0, 2]}     # per-project bullet order (indexes); omitted = keep
   skills_order: {Design: [UX Design first...]} # items must already exist in the master group
 
