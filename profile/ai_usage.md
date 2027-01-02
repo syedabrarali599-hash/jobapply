@@ -10,7 +10,7 @@ How he works with AI (Abrar, 2026-12-31): he designs in Figma, then uses Claude 
 skill is knowing which tool a job needs, connecting it to Claude Code through MCP and making it part of his process, which lifts the quality of
 the output (confirmed examples: Figma, and an Ultramock server for product videos). He also builds quick automations and small tools that
 speed up his own work (confirmed example: Adopt, his Figma plugin; ask him for others before naming any). He decides what
-stays, what goes and what ships. Proof: BookMyCA (live), Baseline, Barkat (his own budget app), and his own portfolio, https://syed-abrar.vercel.app.
+stays, what goes and what ships. Proof: BookMyCA (live), Baseline, Barkath (his own budget app), and his own portfolio, https://syed-abrar.vercel.app.
 
 ## Claude
 
@@ -42,7 +42,7 @@ stays, what goes and what ships. Proof: BookMyCA (live), Baseline, Barkat (his o
   When a Lottie animation broke on mobile, I used Claude to trace it to the exact frame and fixed
   it without redoing the animation."
 
-### Barkat: his own budget app, built with Claude Code (personal project, not Enspirit)
+### Barkath: his own budget app, built with Claude Code (personal project, not Enspirit)
 - He set the direction and designed the Home cards in Figma; Claude Code wrote the code (web app and Android app).
 - Best story for "how do you work with AI?": the first version came out fast and did too much, so he scrapped it 37 minutes after the
   first commit and had it rebuilt around one number. AI made building quick; deciding what to remove was his job.
@@ -50,7 +50,7 @@ stays, what goes and what ships. Proof: BookMyCA (live), Baseline, Barkat (his o
   finished numbers, because AI can get maths wrong.
 - Line: "I built my own budget app with Claude Code. The first version did too much, so I threw it away after 37 minutes and started
   again with one question: how much can I spend this week?"
-- Limits and what never to share: see Barkat in `projects.md`.
+- Limits and what never to share: see Barkath in `projects.md`.
 
 ### Tenet: design-governance web app (UX and information architecture)
 - Product line: "Generative tools create. Tenet governs." His role in the app is Approver.
