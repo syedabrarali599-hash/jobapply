@@ -15,6 +15,8 @@ So I started again with one question: how much can I spend this week?
 
 That became Itna. In Hindi and Urdu, "kitna?" means "how much?". "Itna" means "this much".
 
+There's an AI coach inside too. I can ask how to make the most of my salary, and it answers from my own balance, bills and spending: how much I can spend, and where I can save. It can only suggest. Nothing changes until I tap Apply.
+
 Two things I'd tell another designer:
 
 1. A bank balance is a true number, but not a useful one. Some of it is already rent, bills and savings. The design work was getting from that number to the one you can act on.
@@ -37,4 +39,6 @@ More of my work: https://syed-abrar.vercel.app
 - Don't share the app link or the repository.
 - Amounts on the slides are sample numbers. The times come from the commit history. "Under 18 hours" = first saved version to a
   working Android app that logs bank SMS (17 h 42 min on the clock, not hours worked). Savings goals and polish came after, by day 3.
+- The AI coach chat on slide 8 is the app's real screen with an example answer and sample numbers. To use one of your own chats,
+  take the screenshot with sample data, never your real amounts.
 - If someone asks: it has one user (Abrar). No claims about downloads, money saved or user research.

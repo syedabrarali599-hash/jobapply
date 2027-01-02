@@ -125,7 +125,9 @@ fact-checked source file, the app's code and its commit history. The name was pi
 - Money is split into Balance, Savings and Buffer. Savings goals are split into 3 steps; only the current one has a progress bar.
 - Setback: Google Pay declined many payments started from his app. New flow: pick the category, pay in Google Pay as usual, and the
   Android app logs the real amount from the bank SMS.
-- The app and its AI coach (Gemini) only suggest; he taps Apply. The app does the maths and the AI gets finished numbers.
+- **AI coach inside the app (Google Gemini)**: a chat in English, Hindi or Hinglish that sees his balance, bills and spending and tells him
+  how much he can spend and how to make the most of his salary, plus one tip a day and a monthly review. Abrar wants this mentioned (2027-01-02).
+  It only suggests, as cards; nothing changes until he taps Apply, and there is Undo. The app does the maths and gives the AI finished numbers.
 - Web app (works offline) + Android app (own phone, not on the Play Store). Light and dark modes.
 - Hook Abrar chose (2027-01-02): "I designed and built my own app in under 18 hours. Just me, Figma and Claude Code." Always name Claude Code
   with it. It means first saved version to a working Android app, on the clock; savings goals and polish came after.

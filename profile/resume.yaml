@@ -106,6 +106,7 @@ extra_projects:
     bullets:
       - Designed a budget app around one number, what is left to spend this week, and built it for web and Android with Claude Code.
       - Scrapped a feature-heavy first version and rebuilt the information architecture so the main answer comes first and details are a tap away.
+      - Designed an AI money coach (Google Gemini) into the app that suggests how much to spend and save, with every change waiting for the user's approval.
       - "Replaced a payment flow that Google Pay kept declining with a simpler one: pay as usual, and the app logs it from the bank's SMS."
   - id: tepigo
     name: Tepigo

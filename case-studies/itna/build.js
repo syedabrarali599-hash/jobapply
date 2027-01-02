@@ -52,29 +52,34 @@ const slides = [
      <div><p>The bank’s SMS arrives. The app reads it on the phone and logs the real amount.</p>${img('toast', 640, 'border-radius:34px')}</div>
      <div><p>The week updates. I typed nothing.</p>${img('hero-after', 640)}</div>
    </div>`,
-  // 8 suggests
+  // 8 AI coach (real chat screen; the answer is an example, its numbers are the app's own)
+  `<h2>An AI coach helps me plan my salary.</h2>
+   <p class="body">It tells me how much I can spend, and how to make the most of what I earn.</p>
+   <div style="margin:36px -13px 0">${img('coach', 840)}</div>
+   <p class="note">Example chat with sample numbers.</p>`,
+  // 9 suggests
   `<h2>The app can suggest. Only I can decide.</h2>
    ${img('suggest', 912, 'margin-top:60px')}
    <p class="body" style="margin-top:60px">Moving leftover money, changing the weekly limit, ideas from the AI coach: each one waits for my tap.</p>
    <p class="body">AI can get maths wrong, so the app does the calculations and hands the AI finished numbers.</p>
    <p class="body">The AI never gets the text of my bank messages.</p>`,
-  // 9 goal
+  // 10 goal
   `<h2>A big goal is shown one step at a time.</h2>
    <div style="margin:44px -52px 0">${img('goal', 1016)}</div>
    <p class="body" style="margin-top:36px">₹60,000 feels far away. ₹6,000 to go doesn’t.</p>
    <p class="body">Only the current step gets a progress bar. The later ones stay grey until it’s their turn.</p>`,
-  // 10 deleted
+  // 11 deleted
   { dark: 1, html: `<h2>Finished work I deleted to keep it simple</h2>
    <ul class="cut"><li>The whole first version</li><li>Four of the five themes</li><li>Four sets of icons</li><li>QR scanning in the Android app</li></ul>` },
-  // 11 who did what
+  // 12 who did what
   `<h2>AI did the building. The thinking and decisions stayed mine.</h2>
    <div class="split"><div><h3>Claude Code</h3><p>Wrote the code</p><p>Wrote the tests</p><p>Packaged the Android app</p></div>
    <div class="me"><h3>Me</h3><p>Which question the app should answer</p><p>Scrapping version one</p><p>Home cards, in Figma</p><p>What to keep and what to delete</p><p>When the app must ask me first</p></div></div>`,
-  // 12 how
+  // 13 how
   `<h2>Designed in Figma. Built with Claude Code.</h2>
    <p class="body">Fast building gave me room to try an idea, see it on a real screen and change my mind.</p>
    <div class="time"><div><b>0 min</b><span>First version done</span></div><div><b>37 min</b><span>Scrapped, rebuilt around one number</span></div><div><b>Under 18 hours</b><span>A working Android app that logs bank SMS</span></div><div><b>3 days</b><span>The version you see here</span></div></div>`,
-  // 13 end
+  // 14 end
   `<h2>What I’m taking into my next project</h2>
    <p class="body" style="font-size:54px;line-height:1.34;margin-top:56px">Find the one question a screen has to answer. Make that answer the biggest thing on it. Then be ready to delete good work that gets in the way.</p>
    <div class="end"><p><b>Syed Abrar Ali</b><br>UI/UX and Product Designer, Hyderabad</p><p class="url">syed-abrar.vercel.app</p>
