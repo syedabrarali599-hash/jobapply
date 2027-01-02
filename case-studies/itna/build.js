@@ -66,11 +66,15 @@ const slides = [
   // 10 deleted
   { dark: 1, html: `<h2>Finished work I deleted to keep it simple</h2>
    <ul class="cut"><li>The whole first version</li><li>Four of the five themes</li><li>Four sets of icons</li><li>QR scanning in the Android app</li></ul>` },
-  // 11 how
+  // 11 who did what
+  `<h2>AI did the building. The thinking and decisions stayed mine.</h2>
+   <div class="split"><div><h3>Claude Code</h3><p>Wrote the code</p><p>Wrote the tests</p><p>Packaged the Android app</p></div>
+   <div class="me"><h3>Me</h3><p>Which question the app should answer</p><p>Scrapping version one</p><p>Home cards, in Figma</p><p>What to keep and what to delete</p><p>When the app must ask me first</p></div></div>`,
+  // 12 how
   `<h2>Designed in Figma. Built with Claude Code.</h2>
-   <p class="body">I decided what it should do, designed the Home cards in Figma and chose what stayed. Claude Code wrote the code.</p>
+   <p class="body">Fast building gave me room to try an idea, see it on a real screen and change my mind.</p>
    <div class="time"><div><b>0 min</b><span>First version done</span></div><div><b>37 min</b><span>Scrapped, rebuilt around one number</span></div><div><b>Under 18 hours</b><span>An Android app that logs bank SMS</span></div><div><b>3 days</b><span>The version you see here</span></div></div>`,
-  // 12 end
+  // 13 end
   `<h2>What I’m taking into my next project</h2>
    <p class="body" style="font-size:54px;line-height:1.34;margin-top:56px">Find the one question a screen has to answer. Make that answer the biggest thing on it. Then be ready to delete good work that gets in the way.</p>
    <div class="end"><p><b>Syed Abrar Ali</b><br>UI/UX and Product Designer, Hyderabad</p><p class="url">syed-abrar.vercel.app</p>
@@ -113,6 +117,9 @@ dl{margin-top:52px}dl div{display:flex;padding:24px 0;border-bottom:2px solid #e
 .flow .x{background:#0a0a0a;border-color:#0a0a0a;color:#f06b29;margin:0}
 .steps{margin-top:54px}.steps>div{margin-bottom:46px}.steps p{font-size:36px;line-height:1.38;color:#3d3d3d;margin-bottom:24px}
 .cut{list-style:none;margin-top:90px}.cut li{font-size:56px;font-weight:600;padding:44px 0;color:#a3a3a3;border-bottom:2px solid #2b2b2b;text-decoration:line-through;text-decoration-color:#f06b29;text-decoration-thickness:6px}
+.split{display:flex;gap:28px;margin-top:60px;align-items:stretch}.split>div{flex:1;border-radius:52px;padding:46px 40px;background:#fff;border:2px solid #e2e2e2}
+.split>.me{flex:1.45;background:#0a0a0a;border-color:#0a0a0a;color:#fff}.split h3{font-size:44px;letter-spacing:-.02em;margin-bottom:22px}
+.split p{font-size:37px;line-height:1.32;padding:22px 0;border-top:2px solid #ececec;color:#3d3d3d;text-wrap:balance}.split .me p{border-color:#2e2e2e;color:#fff}
 .time{margin-top:64px}.time div{padding:36px 0;border-top:2px solid #dedede}.time b{display:block;font-size:58px;letter-spacing:-.02em}.time span{font-size:37px;color:#5c5c5c;display:block;margin-top:8px}
 .end{position:absolute;left:84px;right:84px;bottom:84px}.end p{font-size:38px;line-height:1.45}.end .url{font-size:56px;font-weight:700;margin-top:26px;letter-spacing:-.015em}
 .end .note{font-size:28px}

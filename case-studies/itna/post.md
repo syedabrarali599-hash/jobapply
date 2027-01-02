@@ -19,7 +19,7 @@ Two things I'd tell another designer:
 
 2. A blocker can show you a simpler flow. I wanted to start payments from my app, and Google Pay declined many of them. Now I pay the way I always do, and the app logs it from the bank's SMS.
 
-I designed the Home cards in Figma and built the app with Claude Code. The code came fast. Deciding what to delete was my job.
+I designed the Home cards in Figma and built the app with Claude Code. AI did the building. The thinking and decisions stayed mine: what the app should answer, how it should look, and what to delete.
 
 The full story is in the slides. Which app on your phone shows you too much?
 
