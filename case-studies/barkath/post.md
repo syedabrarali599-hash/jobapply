@@ -7,11 +7,13 @@ Document title: `Barkath: a budget app that shows one number`
 
 I designed and built my own app in under 18 hours. Just me, Figma and Claude Code.
 
-And 37 minutes in, I threw the first version away.
+I started it because I couldn't answer a simple question about my own money: how much can I spend this week?
 
-It worked. It had separate funds, a bill planner, a salary planner, charts and a chat. It was also confusing to read.
+My salary comes once a month and has to last until the next one. My money sits in two bank accounts, and part of it already belongs to rent and bills. Small daily spends added up without me noticing. And I only saved whatever happened to be left.
 
-So I started again with one question: how much can I spend this week?
+So I built a budget app. And 37 minutes in, I threw the first version away.
+
+It worked. It had separate funds, a bill planner, a salary planner, charts and a chat. It was also confusing to read. So I started again, with just that one question.
 
 That became Barkath. It's the Hindi and Urdu word for money that goes further than it should.
 
@@ -19,7 +21,7 @@ There's an AI coach inside too. I can ask how to make the most of my salary, and
 
 Two things I'd tell another designer:
 
-1. A bank balance is a true number, but not a useful one. Some of it is already rent, bills and savings. The design work was getting from that number to the one you can act on.
+1. A bank balance is a true number, but not a useful one. The design work was getting from that number to the one you can act on.
 
 2. A blocker can show you a simpler flow. I wanted to start payments from my app, and Google Pay declined many of them. Now I pay the way I always do, and the app logs it from the bank's SMS.
 
